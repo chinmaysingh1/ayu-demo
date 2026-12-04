@@ -1,0 +1,5 @@
+# API layer (CPU parts). The GPU model runtime is installed by install_gpu.sh on the pod.
+fastapi==0.162.5
+uvicorn[standard]==0.54.0
+pydantic==2.13.5
+numpy>=1.26

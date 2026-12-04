@@ -1,0 +1,572 @@
+Ayu Voice Intake: Build, Buy and Demo Plan
+
+Nov 18, 2026 · @Chinmay Singh
+
+Recommendation
+
+Build the demo as an iPhone app (Expo) that talks to your fine-tuned
+Gemma 4 E4B running on a rented RunPod GPU, and keep training in Colab.
+Expected spend is about $35 to $45.
+
+-   Buy Colab Pay As You Go ($9.99 for 100 compute units). It runs the
+    three notebooks you already have, with no porting.
+
+-   Buy about $25 of RunPod credit. It hosts the model behind the app
+    for development, rehearsals and demo day.
+
+-   Optional: $10 of OpenRouter credit. Use it only to compare your
+    model against a large audio model on the same test clips.
+
+-   Unsloth Desktop is free but adds nothing here. It trains on whatever
+    computer you install it on, and your notebooks already use the same
+    library on Colab's GPUs.
+
+-   Skip Base44. Its iPhone builds wrap a web page, and it cannot host
+    your model.
+
+-   Skip the paid Apple Developer Program unless you want TestFlight;
+    the demo does not need it.
+
+Three answers would firm up the dates: the demo date, how many teammates
+are building, and whether someone has a Mac for the final iPhone build.
+
+Target architecture
+
+The phone never runs the model. It records each answer and sends the
+clip to a small API on a rented GPU, and that API runs the same Python
+that notebook 3 runs today. The protocol engine keeps the final say: the
+model proposes an answer, the engine checks it against the protocol, and
+the health worker confirms it. That split is the main design point to
+make in class.
+
+[demo architecture · phone, GPU pod, training pipeline]
+
+demo architecture · phone, GPU pod, training pipeline
+
+  --------------------------------------------------------------------------
+  Part        What it is             Why this choice
+  ----------- ---------------------- ---------------------------------------
+  iPhone app  Expo (React Native)    Runs on your own iPhone with no Apple
+              app, opened in the     Developer account. The expo-audio
+              free Expo Go app       library records the microphone and
+                                     ships inside Expo Go.
+
+  API service FastAPI wrapping       Reuses code you have already tested.
+              ayu_engine.py and      Four routes: start a session, send an
+              ayu_infer.py           answer, confirm or correct it, get the
+                                     handoff.
+
+  GPU host    RunPod pod with a 24   Billed per second. Each exposed port
+              GB GPU (RTX A5000, L4  gets an HTTPS address like
+              or A40)                https://POD_ID-8000.proxy.runpod.net,
+                                     so the app has one fixed URL per pod.
+
+  Model store Private Hugging Face   The pod downloads it at startup, so
+              repo holding the LoRA  nothing depends on Google Drive.
+              adapter                
+
+  Training    Colab notebooks 1 and  They already work. Moving them costs
+              2                      time and buys nothing.
+  --------------------------------------------------------------------------
+
+Why not serve from Colab? The URL changes every session, free sessions
+disconnect, and the free tier restricts using a notebook mainly as the
+backend for a web UI. Colab is fine for development and wrong for a live
+demo.
+
+What the API does
+
+-   POST /sessions takes complaint, age, sex and language, and returns a
+    session id and the first question.
+
+-   POST /sessions/{id}/answer takes the audio clip and returns the
+    model's proposal. The iPhone records AAC; the server converts it to
+    16 kHz mono with ffmpeg, the same way notebook 3 already does.
+
+-   POST /sessions/{id}/confirm takes the accepted or corrected answer
+    and returns the next question, or done.
+
+-   GET /sessions/{id}/handoff returns the structured note, the HPI
+    draft and any red flags.
+
+-   Every request carries an API key header. The server logs timing per
+    turn, and keeps no audio, which gives you the latency numbers in
+    section 5.
+
+-   The model loads once at startup, the same way notebook 3 loads it
+    (4-bit base plus adapter, offload_embedding=False). A 24 GB card has
+    plenty of room for that.
+
+On-device is the stretch goal, not the demo. Google runs Gemma 4 E4B on
+iPhone through its LiteRT-LM runtime, and it documents converting
+fine-tuned safetensors into the .litertlm format. Doing that for your
+model means a merged checkpoint, a native Swift module built in Xcode on
+a Mac, and an iPhone with at least 8 GB of RAM (iPhone 15 Pro or newer).
+Put it on the next-steps slide as the path to Intelehealth's offline
+setting. If someone has a Mac and spare time in the last week, convert
+the model and run it with the LiteRT-LM command-line tool as a bonus,
+after first checking that the converter keeps the audio encoder.
+
+Purchase decisions
+
+Prices were checked in November 2026. They change often (RunPod raised
+its Secure Cloud rates twice this fall), so check again before paying.
+
+  ----------------------------------------------------------------------------
+  Option       Current price        What it does for this project  Verdict
+  ------------ -------------------- ------------------------------ -----------
+  Colab Pay As $9.99 for 100        Gets notebooks 1 and 2 past    Buy now
+  You Go       compute units, which the free-tier GPU lockouts     
+               expire after 90      with no code changes.          
+               days. A T4 uses                                     
+               about 1.2 units an                                  
+               hour and an L4 about                                
+               1.7, so roughly 84                                  
+               T4 hours or 58 L4                                   
+               hours.                                              
+
+  Colab Pro    $9.99 a month for    The same units, but it renews  Only if you
+               100 units, plus      every month.                   will keep
+               higher-memory                                       using Colab
+               runtimes                                            after the
+                                                                   course
+
+  Colab free   $0                   Notebook 1 data generation and Keep for
+  tier                              TTS run fine on CPU.           CPU-only
+                                                                   steps, to
+                                                                   save units
+
+  RunPod       Secure Cloud, billed Hosts the API and model the    Buy $25 of
+               per second: RTX      iPhone calls, with an HTTPS    credit
+               A5000 $0.27/hr, A40  URL.                           
+               $0.59/hr, L4                                        
+               $0.69/hr, RTX 4090                                  
+               $0.89/hr. Volume                                    
+               disk $0.10 per                                      
+               GB-month while                                      
+               running, $0.20 while                                
+               stopped.                                            
+
+  OpenRouter   Pay as you go, with  Sends your synthetic test      Optional,
+               a 5.5% fee on credit clips to a large audio-capable $10
+               purchases. Free      model for a comparison row in  
+               models are capped at your results. It cannot host   
+               50 requests a day.   your fine-tuned model; private 
+                                    endpoints are an Enterprise    
+                                    add-on.                        
+
+  Unsloth      Free and open source A local point-and-click UI     Skip,
+  Desktop                           over the same Unsloth library  nothing to
+                                    your notebooks already use. It buy
+                                    runs on Windows, Linux or a    
+                                    Mac, so training is only as    
+                                    fast as your own machine.      
+
+  Base44       Free tier; paid      Builds web apps from prompts.  Skip
+               plans $16 to $160 a  Its iPhone builds wrap the web 
+               month billed yearly, app in a web view, hosting is  
+               $20 to $200 month to single-page apps only, and     
+               month                backend functions start at the 
+                                    $40 Builder plan. It cannot    
+                                    run your model, so RunPod      
+                                    would still sit behind it.     
+
+  Apple        Annual fee, see      TestFlight and App Store       Skip for
+  Developer    Apple's site         distribution. A free Apple     the class;
+  Program                           account can install your own   Expo Go
+                                    build from Xcode, but that     covers the
+                                    install expires after 7 days.  demo
+  ----------------------------------------------------------------------------
+
+Total spend: about $35 for Colab and RunPod, or $45 with the OpenRouter
+comparison.
+
+How the RunPod credit gets used. Plan on roughly 30 pod-hours across
+building the API, rehearsals and demo day. That is about $8 on an A5000
+or $21 on an L4, plus a few dollars a month for a 40 GB volume. Stop the
+pod whenever nobody is using it; a stopped pod costs only the
+stopped-disk rate. Community Cloud often lists the same cards for less
+(trackers show an RTX 4090 near $0.34/hr), which is fine for
+development; use Secure Cloud on demo day.
+
+Should you invest in Base44? No. Your hard parts are the model, the
+audio pipeline and the protocol logic, all in Python, and Base44 touches
+none of them. What it offers is a quick front end, and Expo gives you a
+real native app with microphone access for free. Base44 also does not
+support self-hosting, so even exported code keeps depending on its
+backend.
+
+What about Unsloth? If your professor meant Unsloth Desktop, it is free.
+Its draw is a training UI with live loss curves, which makes nice
+screenshots, but it trains on your own computer rather than a cloud GPU.
+Your notebooks call the same library on Colab, and code you can rerun is
+easier to reproduce and defend than a sequence of clicks.
+
+Phased build plan
+
+This assumes about four weeks to demo day and a team of three or four.
+If the demo is sooner, run phases 2 and 3 in parallel from day one: the
+app can be built against a fake API that returns saved answers.
+
+Roles (one person can hold two)
+
+-   Model lead: notebooks, evaluation, the Hugging Face repo.
+
+-   Backend lead: the FastAPI service and RunPod.
+
+-   App lead: the Expo app.
+
+-   Clinical and story lead: scripted test cases, real-voice recordings,
+    red-flag review, the deck.
+
+  -------------------------------------------------------------------------
+  Phase            When         Main work                   Done when
+  ---------------- ------------ --------------------------- ---------------
+  0. Set up        Days 1 to 2  Buy Colab units and RunPod  Everyone can
+                                credit. Create a private    push to the
+                                GitHub repo, a Hugging Face repo and open a
+                                account with a private      blank Expo app
+                                model repo and a write      on their phone.
+                                token, and an Expo account. 
+                                Install Expo Go on each     
+                                iPhone and Node on one      
+                                laptop.                     
+
+  1. Lock the      Week 1       Rerun notebook 1 v2 and     Metrics files
+  model                         notebook 2 v2.2 end to end  exist for both
+                                on a paid GPU. Save         models on val,
+                                baseline and fine-tuned     test,
+                                metrics for every split.    test_unseen and
+                                Push the adapter to Hugging test_seen, and
+                                Face and tag it model-v1.   a fresh
+                                                            notebook 3
+                                                            loads the
+                                                            adapter from
+                                                            Hugging Face.
+
+  2. Serve it      Weeks 1 to 2 Build the FastAPI service   A script runs a
+                                around the engine and       full Knee pain
+                                inference code. Add an API  intake from WAV
+                                key check, per-turn timing  files against
+                                logs, a health route, and a the pod URL and
+                                demo mode that replays      prints the
+                                saved answers. Deploy on a  handoff.
+                                RunPod pod with port 8000   
+                                exposed.                    
+
+  3. Build the app Weeks 2 to 3 Four screens: patient       A full intake
+                                setup, interview, summary,  runs on your
+                                settings. Record with       iPhone over
+                                expo-audio, show the        cellular data,
+                                proposal as editable chips, not only on
+                                confirm or correct, show    campus Wi-Fi.
+                                the handoff.                
+
+  4. Measure       Week 3       Run the evaluation plan in  Every number in
+                                the next section: test      the deck traces
+                                splits, real-voice set,     back to a file
+                                timed intakes, latency      in the repo.
+                                logs. Write up the          
+                                failures.                   
+
+  5. Present       Week 4       Build the deck, write the   Two clean
+                                demo script, rehearse twice rehearsals, and
+                                on the venue network,       the backup
+                                record a backup video of a  video saved on
+                                full intake.                the phone
+                                                            itself.
+  -------------------------------------------------------------------------
+
+Phase 1 notes
+
+-   Use the v2 notebooks for everything. Your working notebook 3 still
+    uses the adapter trained on v1 data, and mixing versions is what
+    caused the GENERATOR_VERSION error. Retrain once on v2 data and
+    retire v1.
+
+-   At the end of notebook 2, push the adapter and processor with
+    push_to_hub(..., private=True). Keep the token in Colab's Secrets
+    panel, never pasted into a cell.
+
+-   Freeze the test splits now. Nobody looks at test results to tune
+    anything; tune on val only.
+
+Phase 2 notes
+
+-   Start from RunPod's PyTorch template and attach a volume, so the
+    downloaded model survives a stop and restart.
+
+-   Run the server with uvicorn app:app --host 0.0.0.0 --port 8000. A
+    server bound to localhost cannot be reached through RunPod's proxy.
+
+-   The proxy cuts any request at 100 seconds. Single turns take
+    seconds, but generate the HPI as its own request and keep it short.
+
+-   Keep sessions in memory. Losing them on a restart is acceptable for
+    a demo.
+
+-   Put the pod URL in the app's settings screen, not in code, so a new
+    pod only needs a paste.
+
+Phase 3 notes
+
+-   Create the project with npx create-expo-app, then add expo-audio.
+    Ask for microphone permission on first launch and set
+    allowsRecording: true in the audio mode before recording.
+
+-   iOS records .m4a (AAC, 44.1 kHz). Send it as is; the server already
+    converts to 16 kHz mono.
+
+-   Run the dev server with npx expo start --tunnel, so the phone does
+    not need to share a Wi-Fi network with the laptop.
+
+-   Include a language switch for English, Hindi and Marathi. The
+    protocols already carry those translations, and it shows the
+    multilingual work.
+
+-   Show a banner on every screen: research prototype, synthetic data,
+    not for clinical use.
+
+Questions that change this plan: when the demo is, how many people are
+building, whether anyone has a Mac, and whether your professor expects
+the on-device version or a working cloud demo.
+
+Evaluation and statistics
+
+Three levels of evidence, from cheapest to most convincing. Report each
+one separately and never pool synthetic and real-voice numbers.
+
+1. Model accuracy on held-out synthetic audio (notebook 2 already
+computes this)
+
+-   Per-turn metrics: valid JSON, status accuracy (answered, unknown,
+    declined, unclear), exact match on selected options, and value
+    accuracy with hedges preserved, so about 3 weeks must stay about 3
+    weeks.
+
+-   Splits: test (new questions from known complaints), test_unseen (Ear
+    pain, Toothache and Red eye, never seen in training) and test_seen,
+    each broken down by English, Hindi and Marathi.
+
+-   Score the base model and the fine-tuned model on the same turns.
+    Give 95% confidence intervals (Wilson intervals, or a bootstrap over
+    turns) and run a McNemar test on the paired exact-match results.
+    That one test answers whether fine-tuning helped or whether the gap
+    is noise.
+
+-   Add a confusion matrix for status. The costly errors are an unclear
+    answer marked as answered, and a declined answer lost.
+
+2. Real voices (small, and the most persuasive slide)
+
+-   Each teammate reads answers from scripted cases, so the correct
+    label is known in advance. Aim for 4 to 6 speakers with 30 to 50
+    answers each, in English and Hindi, plus Marathi if anyone speaks
+    it.
+
+-   Record through the app on an iPhone, half in a quiet room and half
+    somewhere noisy.
+
+-   Spanish answers make a good stress test of a language the model was
+    never trained on. Report them on their own line.
+
+-   Get written consent from every speaker, even teammates. Keep the
+    audio in a private repo and delete it after grading.
+
+3. The whole system, timed (phase 4)
+
+-   Five scripted patient cases, each run once by voice in the app and
+    once by tapping through a plain form. Report minutes per intake and
+    how many answers the health worker had to correct.
+
+-   Latency per turn from the server logs: median and 95th percentile,
+    split into upload time, model time and total.
+
+-   Red-flag recall on scripted cases written to contain red flags.
+
+-   Cost per intake: the pod's hourly rate times the GPU seconds each
+    intake uses.
+
+Optional comparison row. Run the same synthetic test clips through one
+large audio-capable model on OpenRouter, with the same prompt and the
+same scoring. If your 4B model matches it on this narrow task, that is a
+strong slide; if it falls short, the gap is honest context. Only
+synthetic audio goes to outside services.
+
+Slides this produces
+
+-   Base vs fine-tuned, grouped bars for each split with
+    confidence-interval whiskers.
+
+-   Accuracy by language.
+
+-   Synthetic vs real-voice accuracy, side by side.
+
+-   Latency distribution and cost per intake.
+
+-   Voice vs typing time per intake.
+
+-   Three wins and three failures, each showing the transcript and the
+    model's JSON.
+
+-   Limitations: synthetic training data, a small real-voice set, no
+    patients, no clinical validation.
+
+Making it professional
+
+Repository
+
+-   One GitHub repo with ayu/ (engine, data generation and inference as
+    one package), server/, app/, notebooks/, eval/ and tests/.
+
+-   Notebooks install the package from the repo instead of each writing
+    its own copy of the code. That removes the version drift that broke
+    notebook 3.
+
+-   Pin every dependency version, and keep the protocol commit pin you
+    already have.
+
+-   Move the offline tests (engine, data generation, audio decoding)
+    into tests/ and run them on every push with GitHub Actions. They
+    need no GPU.
+
+-   Secrets (the Hugging Face token and the API key) live in Colab
+    Secrets and RunPod environment variables, never in a notebook or the
+    app's code.
+
+-   A README with the architecture diagram, a quick start and the
+    results table.
+
+Model and data cards on the Hugging Face repo: intended use (a research
+prototype for health-worker-assisted intake), training data (synthetic
+TTS only, with the protocol commit), metrics with intervals, known
+failure modes, and a plain not-for-clinical-use statement.
+
+App polish
+
+-   One accent color, large type, large tap targets.
+
+-   Clear states for recording, thinking, error with retry, and no
+    connection.
+
+-   The model's proposal shown as chips the health worker taps to fix,
+    never as free text to retype.
+
+-   A visible demo-mode badge whenever the app replays saved answers, so
+    nobody mistakes it for live output.
+
+Clinical credibility
+
+-   Ask a clinician or one of your faculty advisors to review the
+    red-flag rules and three sample handoffs, and credit them in the
+    deck.
+
+-   Keep uncertainty visible in the handoff: unknown, declined and not
+    asked stay distinct, as the engine already does.
+
+The deck (about 12 slides): the problem and the user; why voice; what
+the Ayu protocols are; the architecture; the live demo; four results
+slides; limitations and safety; next steps (on-device, real data under
+IRB approval, an Intelehealth pilot); team and thanks.
+
+Demo-day checklist
+
+-   Pod started an hour early, and the health route checked from the
+    phone itself.
+
+-   Phone charged, Do Not Disturb on, microphone permission already
+    granted, Expo Go and the tunnel running.
+
+-   Phone mirrored to the projector by cable or AirPlay, tested in the
+    room beforehand.
+
+-   The scripted case printed for whoever plays the patient.
+
+-   The backup video on both the phone and a laptop, and demo mode ready
+    if the network fails.
+
+-   Pod stopped right after class.
+
+Risks and fallbacks
+
+  ------------------------------------------------------------------------
+  Risk              What you would   Fallback
+                    see              
+  ----------------- ---------------- -------------------------------------
+  Colab GPU lockout The usage-limit  Paid compute units; Kaggle's free
+  mid-training      message you      weekly GPU quota as a backup for
+                    already hit      evaluation runs
+
+  Your RunPod card  The pod will not Start an hour early. Keep the setup
+  is unavailable on restart on that  in a template so you can redeploy on
+  demo day          GPU type         an L4 or A40 in minutes.
+
+  Slow or blocked   The app hangs or Run the laptop and phone on a phone
+  venue Wi-Fi       the Expo tunnel  hotspot or cellular; the app needs
+                    drops            only the pod's HTTPS URL.
+
+  A long request is A 524 error      Keep each request short, and generate
+  cut off           after 100        the HPI in its own call.
+                    seconds          
+
+  The model         A wrong proposal Treat it as the story: the health
+  mishears live     on screen        worker corrects it, which is exactly
+                                     why the confirm step exists. Demo
+                                     mode replays a recorded patient if
+                                     needed.
+
+  Microphone or     Silent           Test on every demo phone the day
+  audio session     recordings       before; set the audio mode before
+  problems on iOS                    each recording.
+
+  Expo Go updates   The project will Don't update Expo Go on the demo
+  and stops         not open         phone in the final week.
+  supporting your                    
+  SDK                                
+
+  Real patient      n/a              Synthetic data only. No real patient
+  audio enters the                   audio without IRB approval, consent
+  project                            and a data agreement with
+                                     Intelehealth. Gradio share links and
+                                     the pod URL go only to test speakers.
+
+  Costs creep       A credit balance Stop pods when idle; top up in small
+                    dropping while   amounts.
+                    nobody works     
+  ------------------------------------------------------------------------
+
+Sources
+
+Prices and features checked November 18, 2026.
+
+-   RunPod pricing (page updated November 12, 2026)
+
+-   RunPod: expose ports
+
+-   UsagePricing: RunPod's second Secure Cloud price increase, October
+    2026
+
+-   ComputePrices: RunPod RTX 4090 rates
+
+-   GPU Per Hour: Colab plans and compute units per hour
+
+-   Google Colab FAQ
+
+-   OpenRouter pricing
+
+-   OpenRouter: audio inputs
+
+-   Unsloth installation docs
+
+-   Local AI Master: Unsloth Desktop guide
+
+-   Tailkits: Base44 plans, builds and code export (checked October 21,
+    2026)
+
+-   Apple: compare developer memberships
+
+-   Expo: expo-audio reference
+
+-   Google AI Edge: Gemma 4 on LiteRT-LM
+
+-   Gemma4All: running Gemma 4 on a phone

@@ -1,0 +1,68 @@
+# CLAUDE.md: Ayu voice intake demo
+
+## What this is
+This is a class project for AI/ML in Global Health (JHU CBID). It is a research prototype on synthetic data and not for clinical use.
+
+A community health worker in rural India runs Intelehealth's Ayu protocol intake on an iPhone:
+1. The patient answers each question out loud.
+2. A fine-tuned Gemma 4 E4B on a GPU server turns the answer into a structured proposal.
+3. The health worker confirms or fixes it with a tap.
+4. The doctor gets a structured note, provisional red flags and a draft HPI.
+
+It works for all 96 Ayu complaints, in English, Hindi, Marathi and Spanish. A visit can cover several complaints: chosen at the start, or added when the patient mentions them.
+
+Background: `docs/project_context/`. User guide: `STEPS.md`. Training: `training/README.md`.
+
+## Layout
+| Path | What |
+|---|---|
+| `ios/AyuIntake.xcodeproj`, `ios/AyuIntake/` | SwiftUI app, iOS 17+, Swift 5 language mode, Xcode 16 synchronized folder (new files in `ios/AyuIntake/` join the target automatically). `AyuIntake-Info.plist` sits outside that folder on purpose. |
+| `ios/AyuIntake/DemoLibrary_{en,hi,mr,es}.json` | Demo mode: a saved intake for every complaint per language (built by `scripts/make_offline_demo.py`) |
+| `server/app/` | FastAPI: `main.py` (routes), `sessions.py` (state, DTOs), `catalog.py` (complaint list, fit, suggestions), `model.py` (Unsloth or stub backend), `audio.py` (ffmpeg decode), `config.py` |
+| `server/ayu_engine.py`, `ayu_datagen.py`, `ayu_infer.py`, `ayu_protocol_es.json` | Shared with the Colab training notebooks (`training/`); keep both copies identical |
+| `runpod/` | Pod setup and start/stop scripts |
+| `scripts/` | Scripted intakes against a server, demo library builder, patient scripts, latency report, Mac stub server |
+| `training/` | Colab notebooks 1 to 3 (they embed the shared modules in `%%writefile` cells) |
+
+## Commands
+```bash
+# server tests (need the protocols at the pinned commit)
+bash scripts/fetch_protocols.sh server/protocols
+cd server && pip install -r requirements.txt -r requirements-dev.txt && python -m pytest -q
+
+# server with a stand-in model on this Mac (needs brew ffmpeg, Python 3.10+)
+bash scripts/run_local_server.sh
+
+# iOS build for the simulator (no signing needed)
+xcodebuild -project ios/AyuIntake.xcodeproj -scheme AyuIntake -destination 'generic/platform=iOS Simulator' build
+# to run it: xcrun simctl list devices available, then -destination 'platform=iOS Simulator,name=<an iPhone listed>'
+
+# rebuild demo mode and patient scripts after engine or DTO changes
+python scripts/make_offline_demo.py --protocols server/protocols --out ios/AyuIntake
+for l in en hi mr es; do python scripts/make_patient_script.py ios/AyuIntake/DemoLibrary_$l.json demo/patient_scripts/$l; done
+```
+
+## Invariants: do not break these
+1. **v2 prompts stay byte-identical.** The deployed adapter `lora_ayu_intake_v2` was trained on prompts from the v2 engine. `server/tests/test_v2_identity.py` pins English, Hindi and Marathi prompts, labels, question signatures, visits, training rows, splits and value normalisation to v2 hashes. If it fails, fix your change; never edit the hashes.
+2. **The model never decides what to ask.** `ayu_engine.IntakeSession` does. The model proposes; the engine validates and decides; the health worker confirms. Mentioned complaints become suggestions that the health worker adds with a tap (`/v1/sessions/{id}/complaints`), never automatically.
+3. **The API contract** in `README.md` is shared by the app, the scripts and the demo library. If you change it, update all three and regenerate the demo library.
+4. **Statuses stay distinct.** `answered`, `unknown`, `declined`, `unclear`/`unable`, `skipped` and `not_asked` are never merged or turned into "no"/"normal".
+5. **Shared modules stay in sync.** `server/` and `training/` must stay identical, and so must the notebook `%%writefile` cells.
+6. **Safety rules:**
+   - Synthetic speech only.
+   - No audio or transcript is stored or logged.
+   - The API key lives only in env vars on the pod and in the iPhone Keychain.
+   - The research-prototype banner stays on every screen.
+   - Patients can decline AI.
+   - Demo mode is always visibly badged.
+
+## Style
+- **User-facing text and docs:** plain, peer-to-peer English with no em dashes. They should read as written by a person.
+- **Hindi, Marathi and Spanish strings** are unreviewed machine or generator output. Don't present them as reviewed.
+
+## Known gaps (as of 2 Dec 2026)
+- **Never compiled.** The Swift code has never been compiled; it was written without a Swift toolchain. Expect some compile errors on the first build.
+- **GPU path not run.** The Unsloth GPU path hasn't been run on a real pod. It uses the same loading code as notebook 3.
+- **Untrained complaints and Spanish.** The v2 adapter was trained on 28 of the 96 complaints and no Spanish; v3 (notebooks in `training/`) fixes that once trained.
+- **Fever and Headache.** Ayu v3.1 has no protocol for either, so those stay "also mentioned" findings.
+- **Notebook visits.** The notebook 3 Gradio and mic visits don't offer the "add mentioned complaint" flow; the app and server do.
