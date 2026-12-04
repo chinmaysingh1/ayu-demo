@@ -2,6 +2,9 @@ import Foundation
 
 /// Everything the app asks of the server. LiveService talks to the GPU server; DemoService
 /// replays a saved intake with no network (for rehearsals and if the venue network fails).
+/// Main-actor isolated: the view model is, and DemoService keeps replay state that must not be
+/// touched by two calls at once. Network calls still suspend instead of blocking the main thread.
+@MainActor
 protocol IntakeService: AnyObject {
     var isDemo: Bool { get }
     func health() async throws -> Health
@@ -45,6 +48,7 @@ enum APIError: LocalizedError {
     }
 }
 
+@MainActor
 enum ServiceFactory {
     static func make(serverURL: String, apiKey: String, demoMode: Bool, language: String) throws -> IntakeService {
         if demoMode {
@@ -59,6 +63,7 @@ enum ServiceFactory {
     }
 }
 
+@MainActor
 final class LiveService: IntakeService {
     let isDemo = false
     private let base: URL
@@ -174,19 +179,39 @@ final class LiveService: IntakeService {
     }
 }
 
+/// A lock-protected dictionary, so libraries can be loaded from any task.
+private final class LibraryCache: @unchecked Sendable {
+    private let lock = NSLock()
+    private var items: [String: DemoLibrary] = [:]
+
+    func get(_ key: String) -> DemoLibrary? {
+        lock.lock()
+        defer { lock.unlock() }
+        return items[key]
+    }
+
+    func set(_ key: String, _ value: DemoLibrary) {
+        lock.lock()
+        defer { lock.unlock() }
+        items[key] = value
+    }
+}
+
 /// Replays saved intakes from the app bundle: one per complaint, in the chosen language. Whatever
 /// the health worker taps, the next saved question comes back, so each complaint always plays the
 /// same case. The app shows a badge.
+@MainActor
 final class DemoService: IntakeService {
     let isDemo = true
     let library: DemoLibrary
     private(set) var script: DemoCase?
     private var step = 0
 
-    private static var cache: [String: DemoLibrary] = [:]
+    /// Decoded libraries by language. Each file is several MB, so it is decoded once per launch.
+    private static let cache = LibraryCache()
 
     init(language: String) throws {
-        if let cached = Self.cache[language] {
+        if let cached = Self.cache.get(language) {
             library = cached
             return
         }
@@ -200,7 +225,7 @@ final class DemoService: IntakeService {
         } catch {
             throw APIError.decoding("demo library: \(error)")
         }
-        Self.cache[language] = library
+        Self.cache.set(language, library)
     }
 
     func demoCase(_ complaint: String) -> DemoCase? {
@@ -244,7 +269,7 @@ final class DemoService: IntakeService {
         guard step < s.steps.count, let p = s.steps[step].proposal else {
             return Proposal(status: "unclear", transcript: "(no saved answer for this question)", selected: [],
                             values: [:], otherFindings: [], valid: false, errors: [], timing: nil,
-                            modelVersion: s.modelVersion)
+                            modelVersion: s.modelVersion, suggestedComplaints: nil)
         }
         return p
     }

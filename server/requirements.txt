@@ -3,3 +3,6 @@ fastapi==0.162.5
 uvicorn[standard]==0.54.0
 pydantic==2.13.5
 numpy>=1.26
+# FastAPI pulls this in unpinned. 1.46.0 changed get_logger() and every request then fails with a
+# TypeError inside FastAPI's telemetry, so hold it at the last release that works with 0.162.5.
+opentelemetry-api==1.45.3
