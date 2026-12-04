@@ -206,11 +206,14 @@ final class DemoService: IntakeService {
     let library: DemoLibrary
     private(set) var script: DemoCase?
     private var step = 0
+    /// Short pauses make the replay feel like a live server; UI tests turn them off.
+    private let pauseScale: Double
 
     /// Decoded libraries by language. Each file is several MB, so it is decoded once per launch.
     private static let cache = LibraryCache()
 
-    init(language: String) throws {
+    init(language: String, pauseScale: Double = LaunchOptions.fastDemo ? 0 : 1) throws {
+        self.pauseScale = pauseScale
         if let cached = Self.cache.get(language) {
             library = cached
             return
@@ -232,8 +235,11 @@ final class DemoService: IntakeService {
         library.cases[complaint]
     }
 
-    private func pause(_ seconds: Double) async {
-        try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
+    /// Throws if the request is cancelled, like a real network call would.
+    private func pause(_ seconds: Double) async throws {
+        let ns = UInt64(seconds * pauseScale * 1_000_000_000)
+        if ns > 0 { try await Task.sleep(nanoseconds: ns) }
+        try Task.checkCancellation()
     }
 
     func health() async throws -> Health {
@@ -259,13 +265,13 @@ final class DemoService: IntakeService {
         }
         script = c
         step = 0
-        await pause(0.4)
+        try await pause(0.4)
         return c.start
     }
 
     func answer(sessionId: String, audio: Data, mimeType: String) async throws -> Proposal {
         let s = try current()
-        await pause(1.4)
+        try await pause(1.4)
         guard step < s.steps.count, let p = s.steps[step].proposal else {
             return Proposal(status: "unclear", transcript: "(no saved answer for this question)", selected: [],
                             values: [:], otherFindings: [], valid: false, errors: [], timing: nil,
@@ -276,7 +282,7 @@ final class DemoService: IntakeService {
 
     func confirm(sessionId: String, request: ConfirmRequest) async throws -> ConfirmResponse {
         let s = try current()
-        await pause(0.3)
+        try await pause(0.3)
         if request.action == "end" || step >= s.steps.count {
             step = s.steps.count
             return ConfirmResponse(result: "ended", source: "chw", done: true, turn: nil)
@@ -289,7 +295,7 @@ final class DemoService: IntakeService {
     /// The saved case already contains what the scripted health worker added; anything else is live-only.
     func addComplaints(sessionId: String, names: [String]) async throws -> AddComplaintsResponse {
         let s = try current()
-        await pause(0.3)
+        try await pause(0.3)
         if step < s.steps.count, let saved = s.steps[step].added {
             return saved
         }
@@ -302,13 +308,13 @@ final class DemoService: IntakeService {
 
     func handoff(sessionId: String) async throws -> Handoff {
         let s = try current()
-        await pause(0.3)
+        try await pause(0.3)
         return s.handoff
     }
 
     func hpi(sessionId: String) async throws -> HPIResponse {
         let s = try current()
-        await pause(1.5)
+        try await pause(1.5)
         guard let h = s.hpi else {
             throw APIError.unavailable("This saved demo has no HPI draft. The model writes it live; "
                                        + "record a demo from the live server to include one.")

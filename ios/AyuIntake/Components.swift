@@ -26,6 +26,7 @@ struct PrototypeBanner: View {
             }
         }
         .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("prototypeBanner")
     }
 }
 
@@ -112,6 +113,7 @@ struct OptionChip: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
+        .accessibilityIdentifier("option.\(option.num)")
     }
 }
 
@@ -153,6 +155,7 @@ struct MicButton: View {
             .buttonStyle(.plain)
             .disabled(disabled && !recording)
             .accessibilityLabel(recording ? "Stop recording" : "Record the patient's answer")
+            .accessibilityIdentifier("micButton")
 
             Text(caption)
                 .font(.subheadline)
@@ -184,12 +187,14 @@ struct ErrorBanner: View {
                 Button("Try again", action: onRetry)
                     .buttonStyle(.bordered)
                     .tint(.red)
+                    .accessibilityIdentifier("retryButton")
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(12)
         .background(Color.red.opacity(0.08))
         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .accessibilityIdentifier("errorBanner")
     }
 }
 
@@ -252,15 +257,18 @@ struct SuggestionCard: View {
                         Label(name, systemImage: "plus")
                     }
                     .buttonStyle(.bordered)
+                    .accessibilityIdentifier("suggestion.add.\(name)")
                 }
             }
             HStack {
                 if names.count > 1 {
                     Button("Add all") { add(names) }
                         .buttonStyle(.borderedProminent)
+                        .accessibilityIdentifier("suggestion.addAll")
                 }
                 Spacer()
                 Button("Not now", action: dismiss)
+                    .accessibilityIdentifier("suggestion.dismiss")
             }
         }
         .disabled(busy)

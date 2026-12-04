@@ -274,14 +274,17 @@ struct Complaint: Codable, Hashable, Identifiable {
         return true
     }
 
-    /// "Women only", "Under 2 years", "Women 8 years and older"...
+    /// "Women and girls, 8 years and older", "Children up to 2 years"... A minimum under one year
+    /// is left out: the app's youngest patient is "under 1 year" anyway.
     var limitText: String? {
         var parts: [String] = []
         if let s = sex { parts.append(s == "F" ? "Women and girls" : "Men and boys") }
-        switch (minAge, maxAge) {
+        let lo = (minAge ?? 0) >= 1 ? minAge : nil
+        switch (lo, maxAge) {
         case let (lo?, hi?): parts.append("\(AgeText.short(lo)) to \(AgeText.short(hi))")
-        case let (lo?, nil) where lo >= 1: parts.append("\(AgeText.short(lo)) and older")
-        case let (_, hi?): parts.append("up to \(AgeText.short(hi))")
+        case let (lo?, nil): parts.append("\(AgeText.short(lo)) and older")
+        case let (nil, hi?): parts.append(parts.isEmpty && hi < 18 ? "Children up to \(AgeText.short(hi))"
+                                                                   : "up to \(AgeText.short(hi))")
         default: break
         }
         return parts.isEmpty ? nil : parts.joined(separator: ", ")

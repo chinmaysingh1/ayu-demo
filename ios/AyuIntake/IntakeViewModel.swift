@@ -21,9 +21,17 @@ enum BusyState: Equatable {
     }
 }
 
+/// What the health worker records for the question on screen. The raw values are the API's
+/// confirm actions (README.md).
+enum ConfirmAction: String {
+    case answer, unknown, declined, skip, end
+}
+
 @MainActor
 @Observable
 final class IntakeViewModel {
+    typealias ServiceMaker = @MainActor (_ language: String) throws -> IntakeService
+
     // MARK: Screen
     var phase: Phase = .setup
 
@@ -62,35 +70,49 @@ final class IntakeViewModel {
     private(set) var hpi: HPIResponse?
     var hpiError: String?
 
-    let recorder = AudioRecorder()
+    let recorder: AudioRecorder
     private let speaker = Speaker()
+    @ObservationIgnored private let makeService: ServiceMaker
     @ObservationIgnored private var service: IntakeService?
-    private var retryWork: (() async -> Void)?
+    @ObservationIgnored private var retryWork: (@MainActor () async -> Void)?
+    /// The request running now (an id and how to cancel it), so leaving the visit can cancel it.
+    @ObservationIgnored private var inFlight: (id: UUID, cancel: @MainActor () -> Void)?
+    /// Bumped on every loadConfig call, so an older, slower reply can't overwrite a newer one.
+    @ObservationIgnored private var configRequest = 0
 
-    var canRetry: Bool { retryWork != nil }
+    private(set) var canRetry = false
 
-    init() {
-        recorder.onLimitReached = { [weak self] in
+    /// The service for this intake: demo mode, or the GPU server from Settings.
+    static let serviceFromSettings: ServiceMaker = { language in
+        try ServiceFactory.make(serverURL: Prefs.serverURLValue, apiKey: Prefs.apiKeyValue,
+                                demoMode: Prefs.demoModeValue, language: language)
+    }
+
+    /// Tests pass a fake service maker; the app uses Settings.
+    init(recorder: AudioRecorder? = nil, makeService: ServiceMaker? = nil) {
+        self.recorder = recorder ?? AudioRecorder(simulated: LaunchOptions.fakeMicrophone)
+        self.makeService = makeService ?? Self.serviceFromSettings
+        self.recorder.onLimitReached = { [weak self] in
             Task { await self?.stopAndSend() }
+        }
+        self.recorder.onInterrupted = { [weak self] message in
+            self?.notice = message
         }
     }
 
     // MARK: Setup
 
-    private func makeService() throws -> IntakeService {
-        try ServiceFactory.make(serverURL: Prefs.serverURLValue, apiKey: Prefs.apiKeyValue,
-                                demoMode: Prefs.demoModeValue, language: language)
-    }
-
     /// Loads complaints and languages (and checks the connection). Called when the setup screen
     /// appears, after Settings closes, and when the language changes in demo mode.
     func loadConfig() async {
+        configRequest += 1
+        let mine = configRequest
         loadingConfig = true
         configError = nil
-        defer { loadingConfig = false }
         do {
-            let svc = try makeService()
+            let svc = try makeService(language)
             let cfg = try await svc.config()
+            guard mine == configRequest else { return }
             service = svc
             config = cfg
             isDemo = svc.isDemo
@@ -107,11 +129,18 @@ final class IntakeViewModel {
                 demoKind = nil
             }
         } catch {
+            guard mine == configRequest else { return }
+            if Self.isCancellation(error) {
+                // The screen went away mid-request (for example Settings opened). Keep what we had.
+                loadingConfig = false
+                return
+            }
             service = nil
             config = nil
             isDemo = Prefs.demoModeValue
             configError = error.localizedDescription
         }
+        loadingConfig = false
     }
 
     // MARK: Complaints
@@ -170,9 +199,10 @@ final class IntakeViewModel {
     /// Adds complaints to the running visit. The engine asks their protocols after the current
     /// complaint's questions, in this order; the question on screen stays.
     func addComplaints(_ names: [String]) async {
-        guard let svc = service, let sid = sessionId, !names.isEmpty else { return }
+        guard busy == nil, let svc = service, let sid = sessionId, !names.isEmpty else { return }
         await run(.adding) { [self] in
             let r = try await svc.addComplaints(sessionId: sid, names: names)
+            try Task.checkCancellation()
             visitComplaints = r.complaints
             dismissedSuggestions.formUnion(names)
             var parts: [String] = []
@@ -191,33 +221,61 @@ final class IntakeViewModel {
 
     // MARK: Running requests with a retry
 
-    private func run(_ state: BusyState, _ work: @escaping () async throws -> Void) async {
+    /// Runs one request at a time. On failure the error shows with a "Try again" button that
+    /// repeats the same request; leaving the visit cancels it.
+    private func run(_ state: BusyState, _ work: @escaping @MainActor () async throws -> Void) async {
         busy = state
         error = nil
         retryWork = nil
+        canRetry = false
+        let task = Task { @MainActor in try await work() }
+        let id = UUID()
+        inFlight = (id, { task.cancel() })
         do {
-            try await work()
+            try await task.value
+            guard inFlight?.id == id else { return }      // cancelled: the visit was left
+            inFlight = nil
             busy = nil
         } catch {
+            guard inFlight?.id == id else { return }
+            inFlight = nil
             busy = nil
+            if Self.isCancellation(error) { return }
             self.error = error.localizedDescription
-            // A 422 means the answer itself needs fixing; retrying the same request will not help.
+            // 409 and 422 mean the request itself needs changing; sending it again won't help.
             if case APIError.server(let code, _) = error, code == 422 || code == 409 {
-                retryWork = nil
-            } else {
-                retryWork = { [weak self] in await self?.run(state, work) }
+                return
             }
+            retryWork = { [weak self] in await self?.run(state, work) }
+            canRetry = true
         }
     }
 
     func retry() async {
-        guard let work = retryWork else { return }
+        guard busy == nil, let work = retryWork else { return }
         await work()
+    }
+
+    private static func isCancellation(_ error: Error) -> Bool {
+        if error is CancellationError { return true }
+        if let u = error as? URLError, u.code == .cancelled { return true }
+        return false
+    }
+
+    /// Stops whatever is in flight and clears the error, for leaving a screen.
+    private func cancelInFlight() {
+        inFlight?.cancel()
+        inFlight = nil
+        busy = nil
+        error = nil
+        retryWork = nil
+        canRetry = false
     }
 
     // MARK: Interview
 
     func start(withAI: Bool) async {
+        guard busy == nil else { return }
         aiConsent = withAI
         handoff = nil
         hpi = nil
@@ -227,11 +285,12 @@ final class IntakeViewModel {
         questionsSaved = 0
         var finished = false
         await run(.starting) { [self] in
-            let svc = try makeService()
+            let svc = try makeService(language)
             let names = svc.isDemo ? [complaint] : selectedComplaints
             let req = StartRequest(complaints: names, age: ageYears, sex: sex,
                                    language: language, includeHistory: includeHistory)
             let r = try await svc.start(req)
+            try Task.checkCancellation()
             service = svc
             isDemo = svc.isDemo
             sessionId = r.sessionId
@@ -298,7 +357,7 @@ final class IntakeViewModel {
 
     var canSave: Bool {
         guard turn != nil, !selected.isEmpty, busy == nil, !recorder.isRecording else { return false }
-        return valueOptions.allSatisfy { !(values[$0.num] ?? "").trimmingCharacters(in: .whitespaces).isEmpty }
+        return valueOptions.allSatisfy { !(values[$0.num] ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
     }
 
     var isBusy: Bool { busy != nil }
@@ -308,32 +367,41 @@ final class IntakeViewModel {
             await stopAndSend()
             return
         }
-        guard busy == nil, turn != nil else { return }
+        guard busy == nil, turn != nil, aiConsent else { return }
         speaker.stop()
-        switch AudioRecorder.permission {
-        case .undetermined:
-            if !(await AudioRecorder.requestPermission()) {
+        if !recorder.simulated {
+            switch AudioRecorder.permission {
+            case .undetermined:
+                if !(await AudioRecorder.requestPermission()) {
+                    micDenied = true
+                    return
+                }
+            case .denied:
                 micDenied = true
                 return
+            default:
+                break
             }
-        case .denied:
-            micDenied = true
-            return
-        default:
-            break
         }
+        // The permission prompt can sit on screen for a while; check the visit hasn't moved on.
+        guard busy == nil, turn != nil, !recorder.isRecording else { return }
         do {
             try recorder.start()
             notice = nil
             error = nil
             retryWork = nil
+            canRetry = false
         } catch {
             self.error = "Could not start the microphone: \(error.localizedDescription)"
         }
     }
 
     func stopAndSend() async {
-        guard recorder.isRecording, let rec = recorder.stop() else { return }
+        guard recorder.isRecording else { return }
+        guard let rec = recorder.stop() else {
+            notice = "Nothing was recorded. Tap the mic and try again."
+            return
+        }
         if rec.seconds < 0.6 {
             notice = "That was too short. Tap the mic, let the patient answer, then tap again."
             return
@@ -345,10 +413,11 @@ final class IntakeViewModel {
     }
 
     private func send(_ rec: Recording) async {
-        guard let svc = service, let sid = sessionId, let t = turn else { return }
+        guard busy == nil, let svc = service, let sid = sessionId, let t = turn else { return }
         await run(.listening) { [self] in
             let t0 = Date()
             let p = try await svc.answer(sessionId: sid, audio: rec.data, mimeType: rec.mimeType)
+            try Task.checkCancellation()
             let ms = Int(Date().timeIntervalSince(t0) * 1000)
             guard turn == t else { return }
             lastRoundTripMs = ms
@@ -382,36 +451,49 @@ final class IntakeViewModel {
         return p.selected.contains(num)
     }
 
-    /// action: "answer", "unknown", "declined", "skip" or "end"
-    func confirm(_ action: String) async {
-        guard let svc = service, let sid = sessionId, turn != nil else { return }
-        speaker.stop()
-        recorder.cancel()
+    /// The confirm request for an action on the question on screen. A protocol "Don't know" option
+    /// is recorded as unknown, and only value options send their typed value.
+    func confirmRequest(_ action: ConfirmAction) -> ConfirmRequest {
         var act = action
         var sel: [Int] = []
         var vals: [String: String] = [:]
-        if act == "answer" {
+        if act == .answer {
             sel = selected.sorted()
             if !sel.isEmpty, sel.allSatisfy({ option($0)?.dontKnow == true }) {
-                act = "unknown"      // a protocol "Don't know" option is recorded as unknown
+                act = .unknown
             } else {
                 for n in sel where option(n)?.inputType != nil {
                     vals[String(n)] = (values[n] ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
                 }
             }
         }
-        if act == "unknown" {
+        if act == .unknown {
             sel = selected.filter { option($0)?.dontKnow == true }.sorted()
             vals = [:]
         }
-        let req = ConfirmRequest(action: act, selected: sel, values: vals)
+        return ConfirmRequest(action: act.rawValue, selected: sel, values: vals)
+    }
+
+    func confirm(_ action: ConfirmAction) async {
+        guard busy == nil, let svc = service, let sid = sessionId, turn != nil else { return }
+        if action == .answer, !canSave { return }
+        speaker.stop()
+        recorder.cancel()
+        let req = confirmRequest(action)
         var finished = false
-        await run(act == "end" ? .finishing : .saving) { [self] in
+        await run(action == .end ? .finishing : .saving) { [self] in
             let r = try await svc.confirm(sessionId: sid, request: req)
-            if act != "end" { questionsSaved += 1 }
+            try Task.checkCancellation()
+            if action != .end { questionsSaved += 1 }
             if let next = r.turn, !r.done {
                 show(next)
             } else {
+                // Nothing left to ask. Clear the question so it can't be saved again while the
+                // handoff loads (or if loading it fails and needs a retry).
+                turn = nil
+                proposal = nil
+                selected = []
+                values = [:]
                 finished = true
             }
         }
@@ -421,7 +503,9 @@ final class IntakeViewModel {
     private func loadHandoff() async {
         guard let svc = service, let sid = sessionId else { return }
         await run(.finishing) { [self] in
-            handoff = try await svc.handoff(sessionId: sid)
+            let h = try await svc.handoff(sessionId: sid)
+            try Task.checkCancellation()
+            handoff = h
             turn = nil
             proposal = nil
             phase = .handoff
@@ -434,12 +518,19 @@ final class IntakeViewModel {
         guard let svc = service, let sid = sessionId, busy == nil else { return }
         hpiError = nil
         busy = .writingHPI
+        let task = Task { @MainActor in try await svc.hpi(sessionId: sid) }
+        let id = UUID()
+        inFlight = (id, { task.cancel() })
         do {
-            hpi = try await svc.hpi(sessionId: sid)
+            let r = try await task.value
+            guard inFlight?.id == id else { return }      // New patient was tapped meanwhile
+            hpi = r
         } catch {
-            hpiError = error.localizedDescription
+            guard inFlight?.id == id else { return }
+            if !Self.isCancellation(error) { hpiError = error.localizedDescription }
         }
         busy = nil
+        inFlight = nil
     }
 
     var medianRoundTripMs: Int? {
@@ -467,23 +558,25 @@ final class IntakeViewModel {
     }
 
     func newPatient() {
+        cancelInFlight()
         speaker.stop()
         recorder.cancel()
         sessionId = nil
         turn = nil
         proposal = nil
+        selected = []
+        values = [:]
         handoff = nil
         hpi = nil
         hpiError = nil
-        error = nil
         notice = nil
-        retryWork = nil
+        visitComplaints = []
         phase = .setup
     }
 
     func backToSetup() {
+        guard busy == nil else { return }
+        cancelInFlight()
         phase = .setup
-        error = nil
-        retryWork = nil
     }
 }

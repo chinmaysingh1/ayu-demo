@@ -33,6 +33,7 @@ struct SetupView: View {
                     LabeledContent("Main complaint", value: complaintTitle(vm.complaint))
                 }
                 .disabled(vm.config == nil)
+                .accessibilityIdentifier("mainComplaint")
 
                 if !vm.isDemo {
                     ForEach(vm.extraComplaints, id: \.self) { name in
@@ -84,6 +85,7 @@ struct SetupView: View {
                 }
                 .buttonStyle(.borderedProminent)
                 .disabled(vm.config == nil || vm.loadingConfig || !vm.unfitComplaints.isEmpty)
+                .accessibilityIdentifier("startIntake")
                 .listRowBackground(Color.clear)
                 .listRowInsets(EdgeInsets())
             }
@@ -97,6 +99,7 @@ struct SetupView: View {
                     Image(systemName: "gearshape")
                 }
                 .accessibilityLabel("Settings")
+                .accessibilityIdentifier("settingsButton")
             }
         }
         .task {
@@ -208,6 +211,7 @@ struct ConsentView: View {
                             .padding(.vertical, 8)
                     }
                     .buttonStyle(.borderedProminent)
+                    .accessibilityIdentifier("consentAgree")
 
                     Button {
                         Task { await vm.start(withAI: false) }
@@ -218,6 +222,7 @@ struct ConsentView: View {
                             .padding(.vertical, 8)
                     }
                     .buttonStyle(.bordered)
+                    .accessibilityIdentifier("consentDecline")
                 }
                 .disabled(vm.isBusy)
 

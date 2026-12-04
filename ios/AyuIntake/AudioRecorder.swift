@@ -9,7 +9,8 @@ struct Recording {
 }
 
 /// Records one answer at a time as AAC (.m4a), 16 kHz mono, which keeps uploads small on
-/// cellular data. The server converts it with ffmpeg. The file is deleted as soon as it is read.
+/// cellular data. The server converts it with ffmpeg. The file is deleted as soon as it is read,
+/// and also when recording is cancelled or interrupted.
 @MainActor
 @Observable
 final class AudioRecorder {
@@ -20,11 +21,43 @@ final class AudioRecorder {
 
     /// Called when the 30 second limit is reached.
     @ObservationIgnored var onLimitReached: (() -> Void)?
+    /// Called when iOS takes the microphone away (a call, Siri, the app going to the background,
+    /// the headset being unplugged). The partial recording has already been thrown away.
+    @ObservationIgnored var onInterrupted: ((String) -> Void)?
+
+    /// UI tests only: no microphone, a short silent clip instead (see LaunchOptions).
+    @ObservationIgnored let simulated: Bool
 
     @ObservationIgnored private var recorder: AVAudioRecorder?
     @ObservationIgnored private var fileURL: URL?
     @ObservationIgnored private var mimeType = "audio/mp4"
     @ObservationIgnored private var meterTask: Task<Void, Never>?
+    @ObservationIgnored private var simulatedStart: Date?
+    /// Notification tokens. The recorder lives as long as the app, and the blocks hold it weakly.
+    @ObservationIgnored private var observers: [NSObjectProtocol] = []
+
+    init(simulated: Bool = false) {
+        self.simulated = simulated
+        let center = NotificationCenter.default
+        observers.append(center.addObserver(forName: AVAudioSession.interruptionNotification, object: nil,
+                                            queue: .main) { [weak self] note in
+            let began = (note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt)
+                .flatMap(AVAudioSession.InterruptionType.init(rawValue:)) == .began
+            guard began else { return }
+            MainActor.assumeIsolated {
+                self?.interrupt("Recording stopped because another app or a call took the microphone. Tap the mic to record again.")
+            }
+        })
+        observers.append(center.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil,
+                                            queue: .main) { [weak self] note in
+            let reason = (note.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt)
+                .flatMap(AVAudioSession.RouteChangeReason.init(rawValue:))
+            guard reason == .oldDeviceUnavailable else { return }
+            MainActor.assumeIsolated {
+                self?.interrupt("Recording stopped because the headset or microphone was disconnected. Tap the mic to record again.")
+            }
+        })
+    }
 
     static var permission: AVAudioApplication.recordPermission {
         AVAudioApplication.shared.recordPermission
@@ -36,7 +69,13 @@ final class AudioRecorder {
 
     func start() throws {
         cancel()
+        if simulated {
+            startSimulated()
+            return
+        }
         let session = AVAudioSession.sharedInstance()
+        // No Bluetooth options on purpose: the patient answers into the iPhone. If the health worker
+        // wears AirPods, recording through their microphone would capture the wrong person.
         try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker])
         try session.setActive(true)
 
@@ -52,6 +91,7 @@ final class AudioRecorder {
             use(rec, url: aacURL, mime: "audio/mp4")
             return
         }
+        try? FileManager.default.removeItem(at: aacURL)      // prepareToRecord may have created it
         // Fallback: uncompressed 16-bit WAV (larger, but always supported).
         let wavURL = dir.appendingPathComponent("answer-\(UUID().uuidString).wav")
         let wav: [String: Any] = [
@@ -64,6 +104,8 @@ final class AudioRecorder {
         ]
         let rec = try AVAudioRecorder(url: wavURL, settings: wav)
         guard rec.prepareToRecord(), rec.record() else {
+            try? FileManager.default.removeItem(at: wavURL)
+            deactivateSession()
             throw NSError(domain: "AyuIntake", code: 1,
                           userInfo: [NSLocalizedDescriptionKey: "The microphone could not start recording."])
         }
@@ -94,8 +136,34 @@ final class AudioRecorder {
         }
     }
 
+    private func startSimulated() {
+        simulatedStart = Date()
+        elapsed = 0
+        level = 0
+        isRecording = true
+        meterTask = Task { @MainActor [weak self] in
+            var phase = 0.0
+            while !Task.isCancelled {
+                guard let self, let t0 = self.simulatedStart else { return }
+                phase += 0.7
+                self.level = 0.35 + 0.3 * sin(phase)
+                self.elapsed = Date().timeIntervalSince(t0)
+                if self.elapsed >= self.maxSeconds {
+                    self.onLimitReached?()
+                    return
+                }
+                try? await Task.sleep(nanoseconds: 80_000_000)
+            }
+        }
+    }
+
     /// Stops and returns the recording. The temporary file is deleted.
     func stop() -> Recording? {
+        if simulated, let t0 = simulatedStart {
+            let seconds = Date().timeIntervalSince(t0)
+            finish()
+            return Recording(data: Data(count: 2048), mimeType: "audio/wav", seconds: seconds)
+        }
         guard let rec = recorder, let url = fileURL else { return nil }
         let seconds = rec.currentTime
         rec.stop()
@@ -107,10 +175,21 @@ final class AudioRecorder {
 
     /// Stops and throws the recording away.
     func cancel() {
-        guard let rec = recorder else { return }
-        rec.stop()
+        guard isRecording else { return }
+        recorder?.stop()
         if let url = fileURL { try? FileManager.default.removeItem(at: url) }
         finish()
+    }
+
+    /// The app is going to the background: iOS would cut the recording off anyway.
+    func appDidLeaveForeground() {
+        interrupt("Recording stopped because the app left the screen. Tap the mic to record again.")
+    }
+
+    private func interrupt(_ message: String) {
+        guard isRecording else { return }
+        cancel()
+        onInterrupted?(message)
     }
 
     private func finish() {
@@ -118,8 +197,16 @@ final class AudioRecorder {
         meterTask = nil
         recorder = nil
         fileURL = nil
+        simulatedStart = nil
         isRecording = false
         level = 0
+        deactivateSession()
+    }
+
+    /// Hands the audio route back (for example to music the phone was playing).
+    private func deactivateSession() {
+        guard !simulated else { return }
+        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
     }
 }
 

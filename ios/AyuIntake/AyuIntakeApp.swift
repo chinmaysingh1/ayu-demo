@@ -3,7 +3,12 @@ import UIKit
 
 @main
 struct AyuIntakeApp: App {
-    @State private var model = IntakeViewModel()
+    @State private var model: IntakeViewModel
+
+    init() {
+        LaunchOptions.apply()       // Debug-only test switches, before any setting is read
+        _model = State(initialValue: IntakeViewModel())
+    }
 
     var body: some Scene {
         WindowGroup {
@@ -17,6 +22,7 @@ struct RootView: View {
     @Environment(IntakeViewModel.self) private var vm
     @State private var showSettings = false
     @State private var pendingLink: SetupLink?
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         NavigationStack {
@@ -59,6 +65,10 @@ struct RootView: View {
         .onAppear {
             // keep the screen awake during a live demo
             UIApplication.shared.isIdleTimerDisabled = true
+        }
+        .onChange(of: scenePhase) { _, phase in
+            // iOS stops recording in the background, so throw the partial answer away and say so.
+            if phase == .background { vm.recorder.appDidLeaveForeground() }
         }
     }
 }

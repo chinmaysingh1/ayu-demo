@@ -71,5 +71,6 @@ struct ComplaintPickerView: View {
             }
         }
         .disabled(!fits && !refits)
+        .accessibilityIdentifier("complaint.\(c.name)")
     }
 }

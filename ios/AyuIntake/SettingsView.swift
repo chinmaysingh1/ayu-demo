@@ -16,16 +16,19 @@ struct SettingsView: View {
             Form {
                 Section {
                     Toggle("Demo mode", isOn: $demoMode)
+                        .accessibilityIdentifier("demoModeToggle")
                 } footer: {
                     Text("Replays a saved intake for any of the 96 complaints, stored inside the app. No server or network is needed. An orange badge shows on every screen while it is on.")
                 }
 
                 Section {
                     TextField("https://abc123-8000.proxy.runpod.net", text: $serverURL)
+                        .accessibilityIdentifier("serverURLField")
                         .keyboardType(.URL)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                     SecureField("API key", text: $apiKey)
+                        .accessibilityIdentifier("apiKeyField")
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                     PasteButton(payloadType: String.self) { strings in
@@ -47,10 +50,12 @@ struct SettingsView: View {
                         }
                     }
                     .disabled(testing || serverURL.isEmpty || apiKey.isEmpty)
+                    .accessibilityIdentifier("testConnection")
                     if let r = testResult {
                         Label(r, systemImage: testOK ? "checkmark.circle.fill" : "xmark.octagon.fill")
                             .foregroundStyle(testOK ? Color.green : Color.red)
                             .font(.callout)
+                            .accessibilityIdentifier("testResult")
                     }
                 } header: {
                     Text("GPU server")
@@ -76,6 +81,7 @@ struct SettingsView: View {
                         Keychain.save(apiKey, account: Prefs.apiKeyAccount)
                         dismiss()
                     }
+                    .accessibilityIdentifier("settingsDone")
                 }
             }
             .onChange(of: apiKey) {

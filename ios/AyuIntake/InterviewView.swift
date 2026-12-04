@@ -63,11 +63,13 @@ struct InterviewView: View {
                     Label("Add a complaint", systemImage: "plus.circle")
                 }
                 .disabled(vm.isBusy || vm.isDemo)
+                .accessibilityIdentifier("addComplaint")
             }
             ToolbarItem(placement: .topBarTrailing) {
                 Button("End visit") { confirmEnd = true }
                     .tint(.red)
                     .disabled(vm.isBusy)
+                    .accessibilityIdentifier("endVisit")
             }
             ToolbarItemGroup(placement: .keyboard) {
                 Spacer()
@@ -76,7 +78,7 @@ struct InterviewView: View {
         }
         .confirmationDialog("End the visit now?", isPresented: $confirmEnd, titleVisibility: .visible) {
             Button("End visit", role: .destructive) {
-                Task { await vm.confirm("end") }
+                Task { await vm.confirm(.end) }
             }
         } message: {
             Text("Questions not reached yet are marked \"not asked\" in the handoff.")
@@ -134,6 +136,7 @@ struct InterviewView: View {
             Text(t.prompt.text(vm.language))
                 .font(.title2.weight(.semibold))
                 .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("questionText")
             if t.prompt.hasLocal(vm.language) {
                 Text(t.prompt.en)
                     .font(.body)
@@ -158,6 +161,7 @@ struct InterviewView: View {
                 .autocorrectionDisabled()
                 .focused($focusedOption, equals: o.num)
                 .submitLabel(.done)
+                .accessibilityIdentifier("valueField.\(o.num)")
             }
         }
     }
@@ -189,7 +193,7 @@ struct InterviewView: View {
 
             Button {
                 focusedOption = nil
-                Task { await vm.confirm("answer") }
+                Task { await vm.confirm(.answer) }
             } label: {
                 HStack {
                     if vm.busy == .saving || vm.busy == .finishing {
@@ -203,11 +207,12 @@ struct InterviewView: View {
             }
             .buttonStyle(.borderedProminent)
             .disabled(!vm.canSave)
+            .accessibilityIdentifier("saveAnswer")
 
             HStack(spacing: 8) {
-                secondary("Doesn't know", "questionmark.circle", "unknown")
-                secondary("Declined", "hand.raised", "declined")
-                secondary("Skip", "forward", "skip")
+                secondary("Doesn't know", "questionmark.circle", .unknown)
+                secondary("Declined", "hand.raised", .declined)
+                secondary("Skip", "forward", .skip)
             }
         }
         .padding(.horizontal)
@@ -216,7 +221,7 @@ struct InterviewView: View {
         .background(.bar)
     }
 
-    private func secondary(_ title: String, _ icon: String, _ action: String) -> some View {
+    private func secondary(_ title: String, _ icon: String, _ action: ConfirmAction) -> some View {
         Button {
             focusedOption = nil
             Task { await vm.confirm(action) }
@@ -227,6 +232,7 @@ struct InterviewView: View {
         }
         .buttonStyle(.bordered)
         .disabled(vm.isBusy || vm.recorder.isRecording)
+        .accessibilityIdentifier("action.\(action.rawValue)")
     }
 }
 
@@ -234,7 +240,7 @@ struct ProposalCard: View {
     let proposal: Proposal
     let roundTripMs: Int?
     let demo: Bool
-    let saveAs: (String) -> Void
+    let saveAs: (ConfirmAction) -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -251,9 +257,10 @@ struct ProposalCard: View {
                 .foregroundStyle(.secondary)
             if proposal.status == "unknown" || proposal.status == "declined" {
                 Button(proposal.status == "unknown" ? "Save as doesn't know" : "Save as declined") {
-                    saveAs(proposal.status)
+                    saveAs(proposal.status == "unknown" ? .unknown : .declined)
                 }
                 .buttonStyle(.bordered)
+                .accessibilityIdentifier("proposal.saveAs")
             }
             if !proposal.valid && !proposal.errors.isEmpty {
                 Label("The model's answer didn't fit this question (\(proposal.errors.joined(separator: "; "))). Tap the right answer.",
@@ -274,6 +281,8 @@ struct ProposalCard: View {
         .padding(14)
         .background(tint.opacity(0.08))
         .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("proposalCard")
     }
 
     private var title: String {

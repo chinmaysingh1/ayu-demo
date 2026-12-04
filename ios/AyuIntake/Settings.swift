@@ -55,15 +55,30 @@ struct SetupLink: Identifiable, Equatable {
     let server: String
     let key: String
 
+    /// Accepts only ayuintake://configure with an http(s) server address that has a host, and a key
+    /// of printable characters. Anything else (another scheme, a file: or javascript: address,
+    /// a key with spaces or control characters, very long values) is refused.
     init?(url: URL) {
         guard url.scheme?.lowercased() == "ayuintake",
-              let comps = URLComponents(url: url, resolvingAgainstBaseURL: false) else { return nil }
+              let comps = URLComponents(url: url, resolvingAgainstBaseURL: false),
+              comps.host?.lowercased() == "configure" else { return nil }
         let items = comps.queryItems ?? []
-        guard let s = items.first(where: { $0.name == "url" })?.value,
+        guard let s = items.first(where: { $0.name == "url" })?.value?.trimmingCharacters(in: .whitespaces),
               let k = items.first(where: { $0.name == "key" })?.value,
-              !s.isEmpty, !k.isEmpty else { return nil }
+              Self.isServerURL(s), Self.isKey(k) else { return nil }
         server = s
         key = k
+    }
+
+    static func isServerURL(_ s: String) -> Bool {
+        guard s.count <= 300, let u = URL(string: s), let scheme = u.scheme?.lowercased(),
+              scheme == "https" || scheme == "http", let host = u.host, !host.isEmpty,
+              u.user == nil, u.password == nil else { return false }
+        return true
+    }
+
+    static func isKey(_ k: String) -> Bool {
+        !k.isEmpty && k.count <= 200 && k.unicodeScalars.allSatisfy { $0.isASCII && $0.value > 0x20 && $0.value < 0x7F }
     }
 
     /// Finds a setup link anywhere in pasted text.

@@ -29,6 +29,7 @@ struct HandoffView: View {
                     } label: {
                         Label("New patient", systemImage: "person.badge.plus")
                     }
+                    .accessibilityIdentifier("newPatient")
                 }
             } else {
                 ProgressView("Preparing the handoff…")
