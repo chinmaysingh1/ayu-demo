@@ -9,6 +9,7 @@ import UIKit
 ///   -fake-microphone     record a short silent clip instead of using the microphone
 ///   -fast-demo           demo mode answers without its short pauses
 ///   -disable-animations  turn off UIKit animations
+///   -server URL -key KEY save a server URL and API key (for UI tests against a local server)
 enum LaunchOptions {
     static let arguments = ProcessInfo.processInfo.arguments
 
@@ -18,6 +19,12 @@ enum LaunchOptions {
         #else
         return false
         #endif
+    }
+
+    /// The argument after a flag, such as the URL in "-server URL".
+    static func value(after flag: String) -> String? {
+        guard has(flag), let i = arguments.firstIndex(of: flag), i + 1 < arguments.count else { return nil }
+        return arguments[i + 1]
     }
 
     static var fakeMicrophone: Bool { has("-fake-microphone") }
@@ -31,6 +38,12 @@ enum LaunchOptions {
                 UserDefaults.standard.removeObject(forKey: key)
             }
             Keychain.save("", account: Prefs.apiKeyAccount)
+        }
+        if let url = value(after: "-server") {
+            UserDefaults.standard.set(url, forKey: Prefs.serverURL)
+        }
+        if let key = value(after: "-key") {
+            Keychain.save(key, account: Prefs.apiKeyAccount)
         }
         if has("-demo-mode") {
             UserDefaults.standard.set(true, forKey: Prefs.demoMode)

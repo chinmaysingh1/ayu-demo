@@ -1,48 +1,13 @@
 """End-to-end API tests with a stand-in model (no GPU). Run: python -m pytest -q"""
 import json
-import random
 
 import pytest
 from fastapi.testclient import TestClient
 
-import ayu_datagen as dg
 import ayu_engine as ae
-from app.config import Settings
 from app.main import create_app
 from app.model import StubBackend
-from conftest import wav_bytes
-
-KEY = "test-key"
-
-
-def settings(tmp_path):
-    return Settings(api_key=KEY, backend="stub", adapter_dir="", base_model="", protocols_dir="",
-                    log_dir=str(tmp_path / "logs"), hpi_max_tokens=100, session_ttl_min=60,
-                    max_audio_bytes=4 * 1024 * 1024)
-
-
-class Oracle(StubBackend):
-    """Answers like a perfect model: the synthetic patient's own target JSON for this question."""
-
-    def __init__(self):
-        super().__init__(reply=self._reply, version="oracle")
-        self.rng = random.Random(7)
-
-    def _reply(self, turn, lang, audio):
-        ex = dg.make_example(turn, lang, self.rng, i=self.rng.randrange(1000)) or \
-            dg.make_example(turn, "en", self.rng, i=self.rng.randrange(1000))
-        if ex is None:
-            return json.dumps({"transcript": "", "status": "unclear", "selected": [], "values": {}, "other_findings": []})
-        utt, gold = ex
-        return ae.target_json(utt, gold["status"], gold["selected"], gold["values"], gold["other_findings"])
-
-
-@pytest.fixture
-def client(tmp_path, protocols):
-    app = create_app(settings(tmp_path), backend=Oracle(), protocols=protocols)
-    with TestClient(app) as c:
-        c.headers["X-API-Key"] = KEY
-        yield c
+from conftest import KEY, settings, wav_bytes
 
 
 def start(c, complaint="Knee pain", lang="hi", sex="F", age=58):

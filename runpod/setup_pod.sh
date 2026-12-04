@@ -38,13 +38,17 @@ echo "== 4/5 Fine-tuned adapter"
 ADAPTER=""
 if [ -n "${HF_ADAPTER_REPO:-}" ]; then
   ADAPTER="$DATA/$(basename "$HF_ADAPTER_REPO")"
-  python - <<PY
+  # the repo name and folder go through the environment, not pasted into the Python source
+  ADAPTER="$ADAPTER" python - <<'PY'
 import os
 from huggingface_hub import snapshot_download
-snapshot_download(repo_id="$HF_ADAPTER_REPO", local_dir="$ADAPTER", token=os.environ.get("HF_TOKEN"))
+snapshot_download(repo_id=os.environ["HF_ADAPTER_REPO"], local_dir=os.environ["ADAPTER"],
+                  token=os.environ.get("HF_TOKEN"))
 PY
 else
-  ZIP=$(ls -t /workspace/lora_ayu_intake_v*.zip 2>/dev/null | head -1 || true)
+  # the newest adapter zip uploaded to /workspace
+  ZIP=$(find /workspace -maxdepth 1 -name 'lora_ayu_intake_v*.zip' -printf '%T@ %p\n' 2>/dev/null \
+        | sort -n | tail -1 | cut -d' ' -f2- || true)
   if [ -n "$ZIP" ]; then
     TMP=$(mktemp -d)
     unzip -o -q "$ZIP" -d "$TMP"
@@ -56,10 +60,10 @@ else
       *) NAME=$(basename "$ZIP" .zip | sed 's/-[0-9]\{8\}T.*$//') ;;   # zip of the files, not the folder
     esac
     ADAPTER="$DATA/$NAME"
-    rm -rf "$ADAPTER" && mkdir -p "$ADAPTER" && cp -r "$(dirname "$CFG")"/. "$ADAPTER"/
+    rm -rf "$ADAPTER" && mkdir -p "$ADAPTER" && cp -R "$(dirname "$CFG")"/. "$ADAPTER"/
     rm -rf "$TMP"
   else
-    ADAPTER=$(ls -d "$DATA"/lora_ayu_intake_v* 2>/dev/null | sort -V | tail -1 || true)   # installed earlier
+    ADAPTER=$(find "$DATA" -maxdepth 1 -type d -name 'lora_ayu_intake_v*' | sort -V | tail -1 || true)   # installed earlier
   fi
 fi
 if [ -n "$ADAPTER" ] && [ -f "$ADAPTER/adapter_config.json" ]; then

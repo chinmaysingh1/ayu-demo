@@ -63,7 +63,8 @@ def main():
     ap.add_argument("out", help="folder for the scripts")
     ap.add_argument("--complaint", help="only this complaint")
     args = ap.parse_args()
-    lib = json.load(open(args.library, encoding="utf-8"))
+    with open(args.library, encoding="utf-8") as f:
+        lib = json.load(f)
     lang = lib["language"]
     out = pathlib.Path(args.out)
     out.mkdir(parents=True, exist_ok=True)

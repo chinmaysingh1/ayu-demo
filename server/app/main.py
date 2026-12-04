@@ -27,6 +27,8 @@ from contextlib import asynccontextmanager
 from typing import Dict, List, Literal, Optional
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
@@ -111,6 +113,14 @@ def create_app(settings: Optional[Settings] = None, backend=None, protocols: Opt
 
     app = FastAPI(title="Ayu voice intake demo API", version="1.0.0", lifespan=lifespan)
 
+    @app.exception_handler(RequestValidationError)
+    async def validation_error(_request: Request, exc: RequestValidationError):
+        # FastAPI's default 422 body repeats the request's "input", which can hold typed answers.
+        # Send back where and what was wrong, never the value itself.
+        errors = [{"loc": list(e.get("loc", ())), "msg": e.get("msg", ""), "type": e.get("type", "")}
+                  for e in exc.errors()]
+        return JSONResponse(status_code=422, content={"detail": errors})
+
     def require_key(x_api_key: Optional[str] = Header(default=None)):
         if settings.api_key and not secrets.compare_digest((x_api_key or "").encode(), settings.api_key.encode()):
             raise HTTPException(status_code=401, detail="Wrong or missing API key (X-API-Key header).")
@@ -171,9 +181,13 @@ def create_app(settings: Optional[Settings] = None, backend=None, protocols: Opt
         """Add complaints the patient mentioned, after the health worker confirms. Their protocols
         follow the complaints already queued, in the order given, before the history sections."""
         st = get_state(session_id)
+        P = state["protocols"] or {}
         with st.lock:
-            added, skipped = st.session.add_complaints(state["protocols"] or {}, list(dict.fromkeys(req.add)))
-            timing.write(event="add_complaints", session=st.id, added=added, skipped=[n for n, _ in skipped])
+            added, skipped = st.session.add_complaints(P, list(dict.fromkeys(req.add)))
+            # only real complaint names go to the log; anything else the client sent is just counted
+            timing.write(event="add_complaints", session=st.id, added=added,
+                         skipped=[n for n, _ in skipped if n in P],
+                         skipped_unknown=sum(1 for n, _ in skipped if n not in P))
             return {"added": added, "skipped": [{"name": n, "reason": r} for n, r in skipped],
                     "complaints": complaints_of(st.session), "done": st.session.done, "turn": turn_dto(st.session)}
 
@@ -185,9 +199,18 @@ def create_app(settings: Optional[Settings] = None, backend=None, protocols: Opt
         if demuxer_for(mime) is None:
             raise HTTPException(status_code=415, detail="Send the recording as audio/mp4 (m4a) or audio/wav.")
         t0 = time.monotonic()
-        body = await request.body()
-        if len(body) > settings.max_audio_bytes:
-            raise HTTPException(status_code=413, detail="Recording too large (30 seconds at most).")
+        too_large = HTTPException(status_code=413, detail="Recording too large (30 seconds at most).")
+        declared = request.headers.get("content-length", "")
+        if declared.isdigit() and int(declared) > settings.max_audio_bytes:
+            raise too_large
+        # read with a cap, so a client that lies about (or leaves out) Content-Length can't fill memory
+        chunks, size = [], 0
+        async for chunk in request.stream():
+            size += len(chunk)
+            if size > settings.max_audio_bytes:
+                raise too_large
+            chunks.append(chunk)
+        body = b"".join(chunks)
 
         def work():
             with st.lock:

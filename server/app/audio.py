@@ -40,8 +40,12 @@ def decode_to_16k_mono(data: bytes, mime: str, tmp_dir: str | None = None, timeo
     try:
         with os.fdopen(fd, "wb") as f:
             f.write(data)
+        # No shell, a fixed argument list, and only our own temporary file may be opened: the protocol
+        # whitelist allows plain files, the named demuxer stops format probing, and enable_drefs=0 keeps
+        # an MP4 from pulling in other files through its data references (also ffmpeg's default).
+        demux_opts = ["-enable_drefs", "0"] if demuxer == "mp4" else []
         cmd = ["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error",
-               "-protocol_whitelist", "file", "-f", demuxer, "-i", path,
+               "-protocol_whitelist", "file", *demux_opts, "-f", demuxer, "-i", path,
                "-t", str(MAX_SECONDS), "-vn", "-ac", "1", "-ar", str(SR), "-f", "f32le", "pipe:1"]
         try:
             proc = subprocess.run(cmd, capture_output=True, timeout=timeout_s, check=False)

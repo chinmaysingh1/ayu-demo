@@ -24,7 +24,8 @@ def main():
     ap.add_argument("--since", help="only events on or after this date (YYYY-MM-DD)")
     args = ap.parse_args()
     since = dt.datetime.fromisoformat(args.since).timestamp() if args.since else 0
-    events = [json.loads(x) for x in open(args.log, encoding="utf-8") if x.strip()]
+    with open(args.log, encoding="utf-8") as f:
+        events = [json.loads(x) for x in f if x.strip()]
     events = [e for e in events if e.get("ts", 0) >= since]
     answers = [e for e in events if e["event"] == "answer"]
     if not answers:

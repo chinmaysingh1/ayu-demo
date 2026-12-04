@@ -1,0 +1,101 @@
+"""Input limits and privacy of error replies and logs."""
+import json
+
+from fastapi.testclient import TestClient
+
+from app.main import create_app
+from app.model import StubBackend
+from app.sessions import SessionStore
+from conftest import wav_bytes
+from conftest import KEY, Oracle, settings
+from test_api import start
+
+
+def test_upload_limit_by_declared_length(tmp_path, protocols):
+    s = settings(tmp_path)
+    s = type(s)(**{**s.__dict__, "max_audio_bytes": 50_000})
+    app = create_app(s, backend=Oracle(), protocols=protocols)
+    with TestClient(app) as c:
+        c.headers["X-API-Key"] = KEY
+        sid = start(c)["session_id"]
+        big = wav_bytes(seconds=3)                    # about 96 kB
+        r = c.post(f"/v1/sessions/{sid}/answer", content=big, headers={"Content-Type": "audio/wav"})
+        assert r.status_code == 413
+        ok = c.post(f"/v1/sessions/{sid}/answer", content=wav_bytes(seconds=1), headers={"Content-Type": "audio/wav"})
+        assert ok.status_code == 200, ok.text
+
+
+def test_upload_limit_without_a_declared_length(tmp_path, protocols):
+    """A streamed (chunked) body has no Content-Length; the cap still applies while reading."""
+    s = settings(tmp_path)
+    s = type(s)(**{**s.__dict__, "max_audio_bytes": 50_000})
+    app = create_app(s, backend=Oracle(), protocols=protocols)
+    with TestClient(app) as c:
+        c.headers["X-API-Key"] = KEY
+        sid = start(c)["session_id"]
+
+        def chunks():
+            for _ in range(20):
+                yield b"\0" * 10_000
+
+        r = c.post(f"/v1/sessions/{sid}/answer", content=chunks(), headers={"Content-Type": "audio/wav"})
+        assert r.status_code == 413
+
+
+def test_validation_errors_do_not_repeat_the_input(client):
+    secret = "my private words about my illness"
+    r = client.post("/v1/sessions", json={"complaint": "Knee pain", "age": secret, "sex": "F"})
+    assert r.status_code == 422
+    assert secret not in r.text
+    detail = r.json()["detail"]
+    assert detail and {"loc", "msg", "type"} == set(detail[0])
+    sid = start(client)["session_id"]
+    r = client.post(f"/v1/sessions/{sid}/confirm", json={"action": "answer", "selected": [1], "values": [secret]})
+    assert r.status_code == 422 and secret not in r.text
+
+
+def test_engine_errors_do_not_repeat_typed_values(client):
+    sid = start(client, lang="en")["session_id"]      # Knee pain starts with a duration question
+    secret = "zzz-not-a-duration"
+    r = client.post(f"/v1/sessions/{sid}/confirm", json={"action": "answer", "selected": [1], "values": {"1": secret}})
+    assert r.status_code == 422 and secret not in r.text
+
+
+def test_add_complaints_logs_only_real_complaint_names(client, tmp_path):
+    sid = start(client)["session_id"]
+    free_text = "patient says her neighbour has the same thing"
+    r = client.post(f"/v1/sessions/{sid}/complaints", json={"add": ["Back pain", free_text, "Knee pain"]})
+    assert r.status_code == 200
+    log = (tmp_path / "logs" / "turns.jsonl").read_text()
+    assert free_text not in log
+    event = [json.loads(x) for x in log.splitlines() if '"add_complaints"' in x][0]
+    assert event["added"] == ["Back pain"] and event["skipped"] == ["Knee pain"] and event["skipped_unknown"] == 1
+
+
+def test_request_size_limits(client):
+    r = client.post("/v1/sessions", json={"complaints": ["Knee pain"] * 11, "age": 30, "sex": "F"})
+    assert r.status_code == 422
+    sid = start(client)["session_id"]
+    assert client.post(f"/v1/sessions/{sid}/complaints", json={"add": []}).status_code == 422
+    assert client.post(f"/v1/sessions/{sid}/confirm",
+                       json={"action": "answer", "selected": list(range(61))}).status_code == 422
+
+
+def test_session_store_expires_and_caps():
+    store = SessionStore(ttl_min=0, max_sessions=3)
+    a = store.add(object(), "Cough", "en")
+    store.ttl = 3600
+    ids = [store.add(object(), "Cough", "en").id for _ in range(4)]
+    assert len(store) == 3 and store.get(ids[0]) is None and store.get(ids[-1]) is not None
+    store.ttl = -1                                       # everything is now older than the TTL
+    assert store.get(ids[-1]) is None and len(store) == 0
+    assert store.get(a.id) is None
+
+
+def test_stub_backend_reply_is_unclear(tmp_path, protocols):
+    app = create_app(settings(tmp_path), backend=StubBackend(), protocols=protocols)
+    with TestClient(app) as c:
+        c.headers["X-API-Key"] = KEY
+        sid = start(c)["session_id"]
+        p = c.post(f"/v1/sessions/{sid}/answer", content=wav_bytes(), headers={"Content-Type": "audio/wav"}).json()
+        assert p["status"] == "unclear" and p["selected"] == [] and p["valid"]

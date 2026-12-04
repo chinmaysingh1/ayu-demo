@@ -136,7 +136,7 @@ struct InterviewView: View {
             Text(t.prompt.text(vm.language))
                 .font(.title2.weight(.semibold))
                 .fixedSize(horizontal: false, vertical: true)
-                .accessibilityIdentifier("questionText")
+                .accessibilityIdentifier("question.\(t.number)")
             if t.prompt.hasLocal(vm.language) {
                 Text(t.prompt.en)
                     .font(.body)

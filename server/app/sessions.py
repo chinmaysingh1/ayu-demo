@@ -96,6 +96,8 @@ class SessionStore:
     def add(self, session, complaint, lang) -> SessionState:
         with self._lock:
             self._purge()
+            while len(self._items) >= self.max:        # make room: drop the least recently used
+                self._items.popitem(last=False)
             sid = secrets.token_urlsafe(12)
             st = SessionState(sid, session, complaint, lang)
             self._items[sid] = st
@@ -111,7 +113,8 @@ class SessionStore:
             return st
 
     def __len__(self):
-        return len(self._items)
+        with self._lock:
+            return len(self._items)
 
 
 def handoff_dto(st: SessionState) -> dict:

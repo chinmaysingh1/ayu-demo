@@ -6,8 +6,9 @@ ROOT=/workspace/ayu-demo
 DATA=/workspace/ayu-data
 [ -f "$DATA/env.sh" ] || { echo "Run setup_pod.sh first."; exit 1; }
 # the container disk is reset when a pod stops, so system packages may be gone
-command -v ffmpeg >/dev/null && command -v tmux >/dev/null || \
-  (apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ffmpeg tmux curl > /dev/null)
+if ! command -v ffmpeg >/dev/null || ! command -v tmux >/dev/null; then
+  apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ffmpeg tmux curl > /dev/null
+fi
 # shellcheck disable=SC1091
 source "$DATA/env.sh"
 tmux kill-session -t ayu 2>/dev/null || true

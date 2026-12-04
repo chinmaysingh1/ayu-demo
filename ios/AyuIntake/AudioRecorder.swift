@@ -162,7 +162,7 @@ final class AudioRecorder {
         if simulated, let t0 = simulatedStart {
             let seconds = Date().timeIntervalSince(t0)
             finish()
-            return Recording(data: Data(count: 2048), mimeType: "audio/wav", seconds: seconds)
+            return Recording(data: Self.silentWAV(seconds: max(1, seconds)), mimeType: "audio/wav", seconds: seconds)
         }
         guard let rec = recorder, let url = fileURL else { return nil }
         let seconds = rec.currentTime
@@ -171,6 +171,20 @@ final class AudioRecorder {
         defer { try? FileManager.default.removeItem(at: url) }
         guard let data = try? Data(contentsOf: url), !data.isEmpty else { return nil }
         return Recording(data: data, mimeType: mimeType, seconds: seconds)
+    }
+
+    /// A valid 16 kHz mono 16-bit WAV of silence, so the stand-in microphone also works against a
+    /// real server (which decodes every upload with ffmpeg).
+    static func silentWAV(seconds: Double) -> Data {
+        let samples = Int(16_000 * seconds)
+        var d = Data()
+        func u32(_ v: UInt32) { withUnsafeBytes(of: v.littleEndian) { d.append(contentsOf: $0) } }
+        func u16(_ v: UInt16) { withUnsafeBytes(of: v.littleEndian) { d.append(contentsOf: $0) } }
+        d.append(contentsOf: Array("RIFF".utf8)); u32(UInt32(36 + samples * 2))
+        d.append(contentsOf: Array("WAVEfmt ".utf8)); u32(16); u16(1); u16(1); u32(16_000); u32(32_000); u16(2); u16(16)
+        d.append(contentsOf: Array("data".utf8)); u32(UInt32(samples * 2))
+        d.append(Data(count: samples * 2))
+        return d
     }
 
     /// Stops and throws the recording away.
