@@ -1,0 +1,8 @@
+# Lint for the server and scripts: real bugs only (pyflakes, syntax errors, bugbear), not style.
+# Run from the repo root: ruff check
+line-length = 120
+include = ["server/**/*.py", "scripts/**/*.py"]
+extend-exclude = ["server/protocols"]
+
+[lint]
+select = ["F", "E9", "B"]

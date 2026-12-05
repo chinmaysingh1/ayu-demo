@@ -363,8 +363,8 @@ class Option:
     exclusive: bool = False            # "None" style options that cannot be combined
     synthetic: bool = False            # added by the engine, not in the protocol
     missing: frozenset = frozenset()   # languages with no translated label in the protocol
-    node: dict = field(default=None, repr=False, compare=False)
-    input_node: dict = field(default=None, repr=False, compare=False)
+    node: Optional[dict] = field(default=None, repr=False, compare=False)
+    input_node: Optional[dict] = field(default=None, repr=False, compare=False)
 
     @property
     def dont_know(self):

@@ -2,6 +2,7 @@ import XCTest
 
 /// Shared driving code. The app runs in demo mode with a stand-in microphone (Debug-only launch
 /// arguments), so no server or real microphone is needed.
+@MainActor
 class AyuUITestCase: XCTestCase {
     var app: XCUIApplication!
 

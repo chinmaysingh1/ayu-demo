@@ -32,7 +32,7 @@ The model proposes, the protocol engine decides what is valid and what comes nex
 | `POST /v1/sessions` | `{complaints: [...] (or complaint), age, sex, language (en / hi / mr / es), include_history}` → session id and first question. Complaints are asked in the order given. |
 | `POST /v1/sessions/{id}/answer` | Body is the recording (`audio/mp4` or `audio/wav`) → the model's proposal, timing, and `suggested_complaints` (Ayu complaints the patient mentioned that aren't in the visit). Nothing is saved yet. |
 | `POST /v1/sessions/{id}/complaints` | `{add: [...]}` → adds complaints mid-visit, in that order, after the queued ones and before history. Returns what was added or skipped and why. |
-| `POST /v1/sessions/{id}/confirm` | `{action: answer / unknown / declined / skip / end, selected, values}` → next question. Records whether the model's answer was kept. |
+| `POST /v1/sessions/{id}/confirm` | `{action: answer / unknown / declined / skip / end, selected, values, turn}` → next question. Records whether the model's answer was kept. `turn` (optional) is the question's `number`: if that question is already saved, as when a retry follows a lost reply, the server doesn't save it again and replies `result: "already_saved"` with the current question. Each typed value is at most 500 characters. |
 | `GET /v1/sessions/{id}/handoff` | Structured note, red flags, every answer with its status and source, stats. |
 | `POST /v1/sessions/{id}/hpi` | Draft HPI from the base model (adapter off), with a check for numbers not in the note. Its own request because RunPod's proxy cuts requests at 100 s. |
 
@@ -84,8 +84,11 @@ cd server
 pip install -r requirements.txt -r requirements-dev.txt
 bash ../scripts/fetch_protocols.sh protocols
 python -m pytest -q            # the default suite
-python -m pytest -q --slow     # adds every complaint in every language to the handoff (about 9 minutes)
+python -m pytest -q --slow     # adds every complaint in every language to the handoff (3 to 9 minutes)
+cd .. && ruff check && mypy    # lint (bug rules only) and type checks, from the repo root
 ```
+
+`requirements.txt` applies `constraints.txt`, which pins the API layer's indirect dependencies. The GPU stack that `install_gpu.sh` adds on the pod isn't pinned there.
 
 `test_v2_identity.py` pins the prompts the deployed adapter was trained on; never edit its hashes. `test_shared_modules.py` checks that `server/`, `training/` and the notebooks' `%%writefile` cells hold identical copies of the shared modules.
 
@@ -115,7 +118,8 @@ English, Hindi and Marathi prompts are byte-identical to the ones `lora_ayu_inta
 Checked on a Mac with Xcode (December 2026):
 
 - The server suite passes, including a full intake for all 96 complaints in all four languages (`--slow`).
-- The app builds with no errors or warnings, in Swift 5 mode and, as a check, in Swift 6 with complete concurrency checking.
+- The app and its tests build with no errors or warnings in Swift 6 language mode (complete concurrency checking).
+- ruff and mypy find nothing in `server/` and `scripts/`.
 - The unit tests and the UI tests pass on the iOS simulator.
 
 Not checked: the GPU model path on a real pod (it uses the same loading code as notebook 3), accuracy with real voices, and behaviour on a physical iPhone (microphone, AirPods, calls). See `REPORT.md` for details and what to try on a phone.

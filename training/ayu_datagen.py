@@ -98,7 +98,7 @@ UNCLEAR = {"en": ["What?", "Can you say that again?", "My son brought me here."]
            "es": ["¿Cómo?", "¿Me lo repite, por favor?", "Mi hijo fue el que me trajo."]}
 
 # (canonical English value, English speech, Hindi speech, Marathi speech)
-MED_BANK = [
+MED_BANK: list[tuple[str, ...]] = [
     ("Paracetamol", "I took paracetamol", "पैरासिटामोल की गोली ली", "पॅरासिटामॉलची गोळी घेतली"),
     ("Pain-relief gel", "I applied a pain gel", "दर्द वाली जेल लगाई", "दुखण्यावर जेल लावलं"),
     ("Ayurvedic oil massage", "massage with ayurvedic oil", "आयुर्वेदिक तेल से मालिश की", "आयुर्वेदिक तेलाने मालिश केली"),
@@ -115,14 +115,14 @@ MED_BANK = [
     ("Syrup, name not known", "a syrup, I don't know which one",
      "कोई सिरप लिया, कौन सा पता नहीं", "कुठलं तरी सिरप घेतलं, कोणतं ते माहीत नाही"),
 ]
-DISEASE_BANK = [
+DISEASE_BANK: list[tuple[str, ...]] = [
     ("Thyroid problem", "thyroid problem", "थायराइड की समस्या", "थायरॉईडचा त्रास"),
     ("Kidney stones", "kidney stones", "पथरी", "मुतखडा"),
     ("Cataract", "cataract", "मोतियाबिंद", "मोतीबिंदू"),
     ("Hernia", "hernia", "हर्निया", "हर्निया"),
 ]
 # Free-text descriptions. Generic ones fit any complaint; the MSK ones are only used in MSK sections.
-DESC_BANK = [
+DESC_BANK: list[tuple[str, ...]] = [
     ("Worse in cold weather", "it gets worse when it is cold", "ठंड में ज़्यादा होता है", "थंडीत जास्त होतं"),
     ("Cannot sleep properly because of it", "I cannot sleep properly because of it",
      "इसकी वजह से ठीक से नींद नहीं आती", "यामुळे नीट झोप लागत नाही"),
@@ -130,7 +130,7 @@ DESC_BANK = [
     ("Hard to do housework", "I can't do my housework properly", "घर का काम ठीक से नहीं हो पाता",
      "घरची कामं नीट होत नाहीत"),
 ]
-DESC_BANK_MSK = [
+DESC_BANK_MSK: list[tuple[str, ...]] = [
     ("Started after work in the field", "it started after working in the field",
      "खेत में काम करने के बाद शुरू हुआ", "शेतात काम केल्यानंतर सुरू झालं"),
     ("Cracking sound in the joint", "the joint makes a cracking sound",
@@ -138,13 +138,13 @@ DESC_BANK_MSK = [
     ("Fell from a two-wheeler", "I fell from the bike", "बाइक से गिर गया था", "गाडीवरून पडलो होतो"),
 ]
 # What patients say when they pick "Other" but cannot describe it. The model must not invent detail.
-OTHER_BANK = [
+OTHER_BANK: list[tuple[str, ...]] = [
     ("Something else, not clearly described", "something else, I can't say exactly",
      "कुछ और है, ठीक से बता नहीं सकते", "दुसरं काहीतरी आहे, नीट सांगता येत नाही"),
     ("Something else, not clearly described", "something different, hard to explain",
      "कुछ अलग है, समझा नहीं सकते", "काहीतरी वेगळं आहे, सांगता येत नाही"),
 ]
-FINDINGS = [
+FINDINGS: list[tuple[str, ...]] = [
     ("Fever", "I also have fever.", "बुखार भी है।", "ताप पण येतोय."),
     ("Swelling", "There is also swelling.", "सूजन भी है।", "सूज पण आहे."),
     ("Difficulty sleeping", "I can't sleep at night.", "रात को नींद नहीं आती।", "रात्री झोप लागत नाही."),

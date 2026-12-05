@@ -93,7 +93,7 @@ final class FakeService: IntakeService {
         try await wait()
         if !startErrors.isEmpty { throw startErrors.removeFirst() }
         index = 0
-        return StartResponse(sessionId: "s1", turn: turns.first, done: turns.isEmpty, complaints: request.complaints)
+        return StartResponse(sessionId: "s1", turn: numbered(0), done: turns.isEmpty, complaints: request.complaints)
     }
 
     func answer(sessionId: String, audio: Data, mimeType: String) async throws -> Proposal {
@@ -103,13 +103,26 @@ final class FakeService: IntakeService {
         return nextProposal
     }
 
+    /// The question at `i`, numbered the way the server numbers them (1, 2, 3, ...).
+    private func numbered(_ i: Int) -> TurnDTO? {
+        guard i < turns.count else { return nil }
+        let t = turns[i]
+        return TurnDTO(number: i + 1, section: t.section, key: t.key, prompt: t.prompt, mode: t.mode,
+                       required: t.required, depth: t.depth, options: t.options, remainingQueued: t.remainingQueued)
+    }
+
     func confirm(sessionId: String, request: ConfirmRequest) async throws -> ConfirmResponse {
         try await wait()
         if !confirmErrors.isEmpty { throw confirmErrors.removeFirst() }
+        // like the server: a confirm for a question already saved is not saved again
+        if let n = request.turn, request.action != "end", n < index + 1 {
+            let next = numbered(index)
+            return ConfirmResponse(result: "already_saved", source: "chw", done: next == nil, turn: next)
+        }
         confirms.append(request)
         index = request.action == "end" ? turns.count : index + 1
         if !confirmLostReplies.isEmpty { throw confirmLostReplies.removeFirst() }
-        let next = index < turns.count ? turns[index] : nil
+        let next = numbered(index)
         return ConfirmResponse(result: request.action == "end" ? "ended" : "saved", source: "chw",
                                done: next == nil, turn: next)
     }
@@ -118,7 +131,7 @@ final class FakeService: IntakeService {
         try await wait()
         adds.append(names)
         return addResponse ?? AddComplaintsResponse(added: names, skipped: [], complaints: ["Knee pain"] + names,
-                                                    done: false, turn: index < turns.count ? turns[index] : nil)
+                                                    done: false, turn: numbered(index))
     }
 
     func handoff(sessionId: String) async throws -> Handoff {

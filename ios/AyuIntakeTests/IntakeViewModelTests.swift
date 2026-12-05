@@ -71,7 +71,7 @@ final class IntakeViewModelTests: XCTestCase {
         vm.values[1] = "3 days"
         XCTAssertTrue(vm.canSave)
         await vm.confirm(.answer)
-        XCTAssertEqual(vm.turn, Fx.multi)
+        XCTAssertEqual(vm.turn?.number, 2)                 // the multi-choice question
         XCTAssertFalse(vm.canSave)                    // nothing picked
         vm.toggle(opt(5))                             // "Other" needs its text
         XCTAssertFalse(vm.canSave)
@@ -156,16 +156,18 @@ final class IntakeViewModelTests: XCTestCase {
         try await started()
         fake.delay = 0.05
         vm.toggle(opt(1))
+        let vm = vm!            // capture the (main-actor) view model, not the test case
         async let first: Void = vm.confirm(.answer)
         async let second: Void = vm.confirm(.answer)
         _ = await (first, second)
         XCTAssertEqual(fake.confirms.count, 1, "the second tap must not save the same answer against the next question")
-        XCTAssertEqual(vm.turn, Fx.multi)
+        XCTAssertEqual(vm.turn?.number, 2)                 // the multi-choice question
     }
 
     func testADoubleTapOnAddSendsOneRequest() async throws {
         try await started()
         fake.delay = 0.05
+        let vm = vm!
         async let first: Void = vm.addComplaints(["Back pain"])
         async let second: Void = vm.addComplaints(["Back pain"])
         _ = await (first, second)
@@ -201,7 +203,7 @@ final class IntakeViewModelTests: XCTestCase {
         XCTAssertEqual(vm.visitComplaints, ["Knee pain", "Back pain"])
         XCTAssertEqual(vm.pendingSuggestions, [])
         XCTAssertTrue(vm.notice?.contains("Added Back pain") == true)
-        XCTAssertEqual(vm.turn, Fx.single)               // the question on screen stays
+        XCTAssertEqual(vm.turn?.number, 1)               // the question on screen stays
     }
 
     func testAnUnknownProposalPicksOnlyTheDontKnowOption() async throws {
@@ -244,13 +246,13 @@ final class IntakeViewModelTests: XCTestCase {
         await vm.confirm(.answer)
         XCTAssertEqual(vm.error, "Can't reach the server: the request timed out.")
         XCTAssertTrue(vm.canRetry)
-        XCTAssertEqual(vm.turn, Fx.single)               // still on the same question
+        XCTAssertEqual(vm.turn?.number, 1)               // still on the same question
         XCTAssertNil(vm.busy)
         await vm.retry()
         XCTAssertNil(vm.error)
         XCTAssertFalse(vm.canRetry)
         XCTAssertEqual(fake.confirms.count, 1)
-        XCTAssertEqual(vm.turn, Fx.multi)
+        XCTAssertEqual(vm.turn?.number, 2)                 // the multi-choice question
     }
 
     func testA422CannotBeRetried() async throws {
@@ -329,22 +331,44 @@ final class IntakeViewModelTests: XCTestCase {
         XCTAssertEqual(vm.phase, .handoff)
     }
 
-    /// The server saved the answer but the reply was lost. Try again must not save it again against
-    /// the next question; the app says what happened and offers no retry.
+    /// The server saved the answer but the reply was lost. Try again sends the same question number,
+    /// so the server doesn't save it again against the next question; the app just moves on.
     func testRetryAfterALostReplyDoesNotSaveTwice() async throws {
         try await started(with: [Fx.single, Fx.multi])
+        XCTAssertEqual(vm.turn?.number, 1)
         vm.toggle(opt(1))
         fake.confirmLostReplies = [APIError.network("the request timed out.")]
         await vm.confirm(.answer)
         XCTAssertEqual(fake.confirms.count, 1)
+        XCTAssertEqual(fake.confirms.first?.turn, 1, "the request names the question it answers")
         XCTAssertTrue(vm.canRetry)
         await vm.retry()
-        XCTAssertEqual(fake.confirms.count, 1, "the answer must not be sent a second time")
-        XCTAssertEqual(vm.error, APIError.alreadySaved.errorDescription)
-        XCTAssertFalse(vm.canRetry)
-        // End visit still works and shows the handoff
-        await vm.confirm(.end)
-        XCTAssertEqual(vm.phase, .handoff)
+        XCTAssertEqual(fake.confirms.count, 1, "the answer must not be saved a second time")
+        XCTAssertNil(vm.error)
+        XCTAssertEqual(vm.turn?.number, 2, "on to the next question")
+        XCTAssertEqual(vm.turn?.mode, "multi")
+    }
+
+    /// The JSON the server gets: the question number when there is one, nothing when there isn't
+    /// (so an older server, which doesn't know the field, sees the same request as before).
+    func testConfirmRequestJSON() throws {
+        func json(_ r: ConfirmRequest) throws -> [String: Any] {
+            try XCTUnwrap(JSONSerialization.jsonObject(with: JSONEncoder().encode(r)) as? [String: Any])
+        }
+        let with = try json(ConfirmRequest(action: "answer", selected: [2], values: ["2": "3 days"], turn: 7))
+        XCTAssertEqual(with["turn"] as? Int, 7)
+        XCTAssertEqual(with["action"] as? String, "answer")
+        let without = try json(ConfirmRequest(action: "skip", selected: [], values: [:]))
+        XCTAssertNil(without["turn"])
+        XCTAssertEqual(Set(without.keys), ["action", "selected", "values"])
+    }
+
+    func testTypedValuesAreCutToTheServersLimit() async throws {
+        try await started(with: [Fx.duration])
+        vm.toggle(opt(1))
+        vm.values[1] = String(repeating: "7", count: IntakeViewModel.maxValueLength + 20)
+        let req = vm.confirmRequest(.answer)
+        XCTAssertEqual(req.values["1"]?.count, IntakeViewModel.maxValueLength)
     }
 
     /// The request never reached the server: Try again sends it.
@@ -356,7 +380,7 @@ final class IntakeViewModelTests: XCTestCase {
         await vm.retry()
         XCTAssertEqual(fake.confirms.count, 1)
         XCTAssertNil(vm.error)
-        XCTAssertEqual(vm.turn?.mode, "multi", "on to the next question")
+        XCTAssertEqual(vm.turn?.number, 2, "on to the next question")
     }
 
     func testConfigErrorWithoutSettings() async throws {

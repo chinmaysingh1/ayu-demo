@@ -24,9 +24,6 @@ enum APIError: LocalizedError {
     case network(String)
     case decoding(String)
     case unavailable(String)
-    /// The server already saved this answer, but its reply was lost. Retrying would save it again
-    /// against the next question, so the app does not offer Try again.
-    case alreadySaved
 
     var errorDescription: String? {
         switch self {
@@ -47,8 +44,6 @@ enum APIError: LocalizedError {
             return "Unexpected reply from the server: \(s)"
         case .unavailable(let s):
             return s
-        case .alreadySaved:
-            return "The server saved this answer, but the next question didn't arrive. End the visit to see the handoff, or start a new patient."
         }
     }
 }

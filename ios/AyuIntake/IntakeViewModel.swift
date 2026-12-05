@@ -55,6 +55,8 @@ final class IntakeViewModel {
     private(set) var proposal: Proposal?
     var selected: Set<Int> = []
     var values: [Int: String] = [:]
+    /// The server's limit for one typed value (MAX_VALUE_CHARS in server/app/main.py).
+    static let maxValueLength = 500
     private(set) var busy: BusyState?
     var error: String?
     var notice: String?
@@ -250,7 +252,6 @@ final class IntakeViewModel {
             if case APIError.server(let code, _) = error, code == 422 || code == 409 {
                 return
             }
-            if case APIError.alreadySaved = error { return }
             retryWork = { [weak self] in await self?.run(state, then: followUp, work) }
             canRetry = true
         }
@@ -472,7 +473,8 @@ final class IntakeViewModel {
                 act = .unknown
             } else {
                 for n in sel where option(n)?.inputType != nil {
-                    vals[String(n)] = (values[n] ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+                    let v = (values[n] ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+                    vals[String(n)] = String(v.prefix(Self.maxValueLength))
                 }
             }
         }
@@ -480,7 +482,7 @@ final class IntakeViewModel {
             sel = selected.filter { option($0)?.dontKnow == true }.sorted()
             vals = [:]
         }
-        return ConfirmRequest(action: act.rawValue, selected: sel, values: vals)
+        return ConfirmRequest(action: act.rawValue, selected: sel, values: vals, turn: turn?.number)
     }
 
     func confirm(_ action: ConfirmAction) async {
@@ -488,20 +490,12 @@ final class IntakeViewModel {
         if action == .answer, !canSave { return }
         speaker.stop()
         recorder.cancel()
+        // The request carries the question's number, so Try again after a lost reply is safe: if the
+        // server saved it the first time, it replies "already_saved" with the next question.
         let req = confirmRequest(action)
-        let savedBefore = questionsSaved
         var finished = false
-        var attempts = 0
         await run(action == .end ? .finishing : .saving,
                   then: { [self] in if finished { await loadHandoff() } }) { [self] in
-            attempts += 1
-            // Try again after a lost reply: the server may have saved the answer already, and the
-            // request names no question, so sending it again would save it against the next one.
-            // The handoff's count of recorded questions tells which happened.
-            if attempts > 1, action != .end, !svc.isDemo {
-                let h = try await svc.handoff(sessionId: sid)
-                if h.stats.questionsRecorded > savedBefore { throw APIError.alreadySaved }
-            }
             let r = try await svc.confirm(sessionId: sid, request: req)
             try Task.checkCancellation()
             if action != .end { questionsSaved += 1 }

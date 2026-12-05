@@ -24,7 +24,7 @@ import sys
 import threading
 import time
 from contextlib import asynccontextmanager
-from typing import Dict, List, Literal, Optional
+from typing import Annotated, Dict, List, Literal, Optional
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
@@ -62,6 +62,9 @@ class TimingLog:
 
 
 # --------------------------------------------------------------------------- request bodies
+MAX_VALUE_CHARS = 500
+
+
 class StartRequest(BaseModel):
     complaint: Optional[str] = Field(default=None, max_length=100)        # one complaint, or
     complaints: Optional[List[str]] = Field(default=None, max_length=10)   # several, in the order to ask them
@@ -78,7 +81,13 @@ class AddComplaintsRequest(BaseModel):
 class ConfirmRequest(BaseModel):
     action: Literal["answer", "unknown", "declined", "skip", "end"]
     selected: List[int] = Field(default_factory=list, max_length=60)
-    values: Dict[str, str] = Field(default_factory=dict)
+    # option number -> typed value; 500 characters is far more than any answer needs (the longest in
+    # the demo libraries is 37)
+    values: Dict[Annotated[str, Field(max_length=4)], Annotated[str, Field(max_length=MAX_VALUE_CHARS)]] = \
+        Field(default_factory=dict, max_length=60)
+    # The number of the question this answers (turn.number). Optional. With it, sending the same
+    # confirm twice (a retry after a lost reply) saves it once; the second gets "already_saved".
+    turn: Optional[int] = Field(default=None, ge=1)
 
 
 def create_app(settings: Optional[Settings] = None, backend=None, protocols: Optional[dict] = None) -> FastAPI:
@@ -263,9 +272,16 @@ def create_app(settings: Optional[Settings] = None, backend=None, protocols: Opt
         st = get_state(session_id)
         with st.lock:
             s = st.session
+            number = len(s.records) + 1
+            if req.turn is not None and req.action != "end":
+                if req.turn < number:           # saved already; the client missed the reply
+                    return {"result": "already_saved", "source": s.records[req.turn - 1].source,
+                            "done": s.done, "turn": turn_dto(s)}
+                if req.turn > number:
+                    raise HTTPException(status_code=409, detail="That question hasn't been asked yet.")
             if s.done:
                 raise HTTPException(status_code=409, detail="This intake is finished.")
-            turn, number = s.current, len(s.records) + 1
+            turn = s.current
             prop = st.proposal_for_current() or {}
             good = st.valid_proposal_for_current()
             heard, findings = prop.get("transcript"), prop.get("other_findings")

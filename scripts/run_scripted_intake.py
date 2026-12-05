@@ -77,7 +77,7 @@ def run_intake(api, entry, lang, patient, seed, history, want_hpi, max_questions
             ex, spoken = dg.make_example(t, "en", rng, i=rng.randrange(1000)), "en"
         wav = tmp / f"q{len(steps):03d}.wav"
         if ex is None or not speak(ex[0], spoken, wav, rng):
-            body = {"action": "skip", "selected": [], "values": {}}
+            body = confirm_body_for("skip", [], {}, turn["number"])
             resp, _ = api.call("POST", f"/v1/sessions/{sid}/confirm", body)
             steps.append({"proposal": None, "confirm": resp})
             turn = resp["turn"]
@@ -93,14 +93,14 @@ def run_intake(api, entry, lang, patient, seed, history, want_hpi, max_questions
                 "values": {int(k): v for k, v in prop["values"].items()}, "other_findings": prop["other_findings"]}
         m = ae.score(pred, gold, t, prop["errors"] or None)
         correct = bool(m["status_ok"] and m["selection_exact"] and m["values_ok"])
-        body = (confirm_body_for(prop["status"], prop["selected"], prop["values"]) if correct
-                else confirm_body_for(gold["status"], gold["selected"], gold["values"]))   # health worker fixes it
+        body = (confirm_body_for(prop["status"], prop["selected"], prop["values"], turn["number"]) if correct
+                else confirm_body_for(gold["status"], gold["selected"], gold["values"], turn["number"]))   # health worker fixes it
         try:
             resp, _ = api.call("POST", f"/v1/sessions/{sid}/confirm", body)
         except ApiError as e:
             if verbose:
                 print(f"    confirm refused ({e.detail}); skipping this question")
-            body = {"action": "skip", "selected": [], "values": {}}
+            body = confirm_body_for("skip", [], {}, turn["number"])
             resp, _ = api.call("POST", f"/v1/sessions/{sid}/confirm", body)
         steps.append({"proposal": prop, "added": added, "confirm": resp})
         rows.append({"complaint": entry["name"], "lang": lang, "age": patient["age"], "sex": patient["sex"],

@@ -155,6 +155,9 @@ struct ConfirmRequest: Codable {
     let action: String          // "answer" | "unknown" | "declined" | "skip" | "end"
     let selected: [Int]
     let values: [String: String]
+    /// The number of the question this answers. With it the server saves a repeated confirm (a retry
+    /// after a lost reply) only once and replies "already_saved". Left out of the JSON when nil.
+    var turn: Int? = nil
 }
 
 struct ConfirmResponse: Codable {

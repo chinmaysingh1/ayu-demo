@@ -4,13 +4,13 @@
     "" : {
 
     },
+    "· optional" : {
+
+    },
     "%@\n\nThis turns demo mode off and saves the server's API key." : {
 
     },
     "%lld more queued" : {
-
-    },
-    "API key" : {
 
     },
     "About" : {
@@ -49,6 +49,9 @@
     "Answers" : {
 
     },
+    "API key" : {
+
+    },
     "Ayu voice intake is a research prototype built on synthetic data. It is not for clinical use. Recordings are sent to the server for one answer and are not stored by the app or the server." : {
 
     },
@@ -56,6 +59,9 @@
 
     },
     "Cancel" : {
+
+    },
+    "Change" : {
 
     },
     "Complaints" : {
@@ -73,13 +79,13 @@
     "Connecting…" : {
 
     },
+    "Demo mode" : {
+
+    },
     "DEMO MODE · replaying a saved model run, not live" : {
 
     },
     "DEMO MODE · replaying saved answers, not live" : {
-
-    },
-    "Demo mode" : {
 
     },
     "Demo mode has a saved case for every complaint and replays it, so the patient comes from that case. Turn demo mode off in Settings to set the patient yourself and add more complaints." : {
@@ -127,6 +133,9 @@
     "How the model did" : {
 
     },
+    "https://abc123-8000.proxy.runpod.net" : {
+
+    },
     "Interview" : {
 
     },
@@ -154,10 +163,10 @@
     "Model suggestion" : {
 
     },
-    "Model's answer kept" : {
+    "Model: %@" : {
 
     },
-    "Model: %@" : {
+    "Model's answer kept" : {
 
     },
     "New patient" : {
@@ -248,6 +257,9 @@
     "Rule-based flags for the doctor to review. They are not a diagnosis." : {
 
     },
+    "runpod/start_server.sh prints the URL, the key and a setup link with a QR code. Scan the QR code with the iPhone camera, or copy the link on your Mac and use Paste here." : {
+
+    },
     "Save answer" : {
 
     },
@@ -255,6 +267,9 @@
 
     },
     "Save as doesn't know" : {
+
+    },
+    "Saved" : {
 
     },
     "Search %lld complaints" : {
@@ -319,15 +334,6 @@
 
     },
     "Version" : {
-
-    },
-    "https://abc123-8000.proxy.runpod.net" : {
-
-    },
-    "runpod/start_server.sh prints the URL, the key and a setup link with a QR code. Scan the QR code with the iPhone camera, or copy the link on your Mac and use Paste here." : {
-
-    },
-    "· optional" : {
 
     }
   },

@@ -251,6 +251,7 @@ From the plan's prices (Secure Cloud, checked 18 Nov 2026): RTX A5000 $0.27/hr, 
 - Synthetic voices, or teammates who have agreed in writing, only. No real patient audio without IRB approval, consent and a data agreement with Intelehealth, and real patient audio should stay on servers in India.
 - The app deletes each recording as soon as it has been sent. The server decodes it in memory, deletes its temporary file, and logs only timing and status, never words. Sessions live in memory and disappear when the server restarts.
 - The API key lives in `/workspace/ayu-data/env.sh` on the pod and in the iPhone Keychain, never in the code. The setup link and QR code contain the key, so don't post them anywhere public.
+- In the app's Settings a saved key shows only as **Saved**. To type a new one, tap **Change**; the key is visible while you type, so the QR code is the better way in front of others.
 - Patients can decline the AI; the visit continues with tapped answers.
 - The Spanish question text and consent script are machine translations nobody has reviewed yet. Have a native speaker and a clinician check them before Spanish is used with anyone but your team.
 - Red flags are prototype rules for the doctor to review, and the HPI is a draft for a clinician to check. The banner on every screen says research prototype, synthetic data, not for clinical use.

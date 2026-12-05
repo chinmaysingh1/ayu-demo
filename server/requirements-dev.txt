@@ -1,3 +1,5 @@
 -r requirements.txt
 pytest==9.1.1
-httpx==0.28.1
+httpx2==2.18.0      # the TestClient transport; starlette deprecated plain httpx for it
+ruff==0.17.6        # lint, from the repo root: ruff check   (ruff.toml)
+mypy==2.4.1         # types, from the repo root: mypy        (mypy.ini)

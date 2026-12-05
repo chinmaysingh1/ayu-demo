@@ -9,8 +9,10 @@ final class ScreenshotTour: AyuUITestCase {
     private var dir: String!
     private var env: [String: String] { ProcessInfo.processInfo.environment }
 
-    override func setUpWithError() throws {
-        continueAfterFailure = true
+    // The async setUp runs on the main actor, like the tests. (The base class's setUp then sets
+    // continueAfterFailure = false, so a tour stops at its first failure.)
+    override func setUp() async throws {
+        try await super.setUp()
         guard let d = env["AYU_SHOT_DIR"] else { throw XCTSkip("screenshots only: run scripts/ios_screenshots.sh") }
         dir = d
     }

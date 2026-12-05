@@ -58,14 +58,20 @@ def turn_from_dto(d: dict) -> ae.Turn:
                    opts[0].input_type if d["mode"] == "value" else None, miss(d["prompt"]))
 
 
-def confirm_body_for(status: str, selected, values) -> dict:
+def confirm_body_for(status: str, selected, values, turn=None) -> dict:
+    """The /confirm body for a status. `turn` is the question's number: with it the server saves a
+    repeated confirm only once."""
     if status == "answered":
-        return {"action": "answer", "selected": list(selected), "values": {str(k): v for k, v in (values or {}).items()}}
-    if status == "unknown":
-        return {"action": "unknown", "selected": list(selected), "values": {}}
-    if status == "declined":
-        return {"action": "declined", "selected": [], "values": {}}
-    return {"action": "skip", "selected": [], "values": {}}
+        body = {"action": "answer", "selected": list(selected), "values": {str(k): v for k, v in (values or {}).items()}}
+    elif status == "unknown":
+        body = {"action": "unknown", "selected": list(selected), "values": {}}
+    elif status == "declined":
+        body = {"action": "declined", "selected": [], "values": {}}
+    else:
+        body = {"action": "skip", "selected": [], "values": {}}
+    if turn is not None:
+        body["turn"] = turn
+    return body
 
 
 def select_complaints(config: dict, spec: str) -> list:

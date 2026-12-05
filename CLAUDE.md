@@ -16,7 +16,7 @@ Background: `docs/project_context/`. User guide: `STEPS.md`. Training: `training
 ## Layout
 | Path | What |
 |---|---|
-| `ios/AyuIntake.xcodeproj`, `ios/AyuIntake/` | SwiftUI app, iOS 17+, Swift 5 language mode, Xcode 16 synchronized folder (new files in `ios/AyuIntake/` join the target automatically). `AyuIntake-Info.plist` sits outside that folder on purpose. |
+| `ios/AyuIntake.xcodeproj`, `ios/AyuIntake/` | SwiftUI app, iOS 17+, Swift 6 language mode, Xcode 16 synchronized folder (new files in `ios/AyuIntake/` join the target automatically). `AyuIntake-Info.plist` sits outside that folder on purpose. |
 | `ios/AyuIntake/DemoLibrary_{en,hi,mr,es}.json` | Demo mode: a saved intake for every complaint per language (built by `scripts/make_offline_demo.py`) |
 | `server/app/` | FastAPI: `main.py` (routes), `sessions.py` (state, DTOs), `catalog.py` (complaint list, fit, suggestions), `model.py` (Unsloth or stub backend), `audio.py` (ffmpeg decode), `config.py` |
 | `server/ayu_engine.py`, `ayu_datagen.py`, `ayu_infer.py`, `ayu_protocol_es.json` | Shared with the Colab training notebooks (`training/`); keep both copies identical |
@@ -30,11 +30,13 @@ Background: `docs/project_context/`. User guide: `STEPS.md`. Training: `training
 # server tests (need the protocols at the pinned commit)
 bash scripts/fetch_protocols.sh server/protocols
 cd server && pip install -r requirements.txt -r requirements-dev.txt && python -m pytest -q
+# lint and types, from the repo root (ruff.toml, mypy.ini); both should report nothing
+ruff check && mypy
 
 # server with a stand-in model on this Mac (needs brew ffmpeg, Python 3.10+)
 bash scripts/run_local_server.sh
 
-# slow server test: every complaint in every language to the handoff (about 9 minutes)
+# slow server test: every complaint in every language to the handoff (3 to 9 minutes)
 cd server && python -m pytest -q --slow
 
 # iOS: if xcode-select points at the Command Line Tools, prefix with DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer

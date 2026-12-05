@@ -178,7 +178,7 @@ struct InterviewView: View {
                     .font(.subheadline.weight(.semibold))
                 TextField(placeholder(o.inputType), text: Binding(
                     get: { vm.values[o.num] ?? "" },
-                    set: { vm.values[o.num] = $0 }
+                    set: { vm.values[o.num] = String($0.prefix(IntakeViewModel.maxValueLength)) }
                 ))
                 .font(.title3)
                 .textFieldStyle(.roundedBorder)

@@ -54,22 +54,39 @@ final class SetupAndSettingsUITests: AyuUITestCase {
         key.typeText("test-key")
         el("testConnection").tap()
         let result = waitFor(el("testResult"), 20)
-        // the API key must stay in the app's Keychain, not be offered to Passwords
-        XCTAssertFalse(app.staticTexts["Save Password?"].waitForExistence(timeout: 2), "iOS offered to save the API key")
         XCTAssertTrue(result.label.contains("Can't reach the server"), result.label)
 
         closeSettings()
+        // The API key must stay in the app's Keychain. iOS offers to save a filled-in password field
+        // to Passwords when its screen closes, so this is the moment to check.
+        assertNoSavePasswordPrompt()
         // demo off, server unreachable: the setup screen says so and offers a retry
         waitFor(handoffText("Can't reach the server"), 20)
         XCTAssertFalse(el("prototypeBanner").label.contains("DEMO MODE"))
         assertBanner(demo: false)
 
         openSettings()
+        // a saved key shows as Saved, with no key field on screen
+        waitFor(el("apiKeySaved"))
+        XCTAssertFalse(el("apiKeyField").exists)
         setDemoMode(true)
         closeSettings()
         reveal(el("startIntake"))
         XCTAssertTrue(waitEnabled(el("startIntake"), 10))
         assertBanner(demo: true)
+    }
+
+    /// The prompt can come from the app or from the system, so both are checked.
+    private func assertNoSavePasswordPrompt(file: StaticString = #filePath, line: UInt = #line) {
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let deadline = Date().addingTimeInterval(4)
+        while Date() < deadline {
+            for root in [app!, springboard] where root.staticTexts["Save Password?"].exists {
+                XCTFail("iOS offered to save the API key to Passwords", file: file, line: line)
+                return
+            }
+            Thread.sleep(forTimeInterval: 0.25)
+        }
     }
 
     /// Flips the demo switch and waits until it reads the new value. A tap while the sheet is still

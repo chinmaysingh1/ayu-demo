@@ -6,6 +6,8 @@ struct SettingsView: View {
     @AppStorage(Prefs.demoMode) private var demoMode = false
     @AppStorage(Prefs.readAloud) private var readAloud = false
     @State private var apiKey = Prefs.apiKeyValue
+    /// A saved key shows as "Saved" with a Change button; the field appears only to enter one.
+    @State private var editingKey = Prefs.apiKeyValue.isEmpty
     @State private var testing = false
     @State private var testResult: String?
     @State private var testOK = false
@@ -22,20 +24,35 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    // Typed as a URL and a one-time code, not a user name and password, so iOS does
-                    // not offer to save the API key to Passwords (and iCloud). It lives only in this
-                    // app's Keychain.
+                    // The API key lives only in this app's Keychain. A filled-in SecureField makes iOS
+                    // offer to save it to Passwords (and iCloud) when the sheet closes, whatever its
+                    // content type, so the key is entered in a plain field, and once saved it shows
+                    // only as "Saved".
                     TextField("https://abc123-8000.proxy.runpod.net", text: $serverURL)
                         .textContentType(.URL)
                         .accessibilityIdentifier("serverURLField")
                         .keyboardType(.URL)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
-                    SecureField("API key", text: $apiKey)
-                        .textContentType(.oneTimeCode)
-                        .accessibilityIdentifier("apiKeyField")
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
+                    if editingKey {
+                        TextField("API key", text: $apiKey)
+                            .accessibilityIdentifier("apiKeyField")
+                            .textInputAutocapitalization(.never)
+                            .autocorrectionDisabled()
+                            .privacySensitive()
+                    } else {
+                        LabeledContent("API key") {
+                            HStack {
+                                Text("Saved").foregroundStyle(.secondary)
+                                Button("Change") {
+                                    apiKey = ""
+                                    editingKey = true
+                                }
+                                .accessibilityIdentifier("changeAPIKey")
+                            }
+                        }
+                        .accessibilityIdentifier("apiKeySaved")
+                    }
                     PasteButton(payloadType: String.self) { strings in
                         let text = strings.first ?? ""
                         Task { @MainActor in applyPasted(text) }
@@ -83,17 +100,21 @@ struct SettingsView: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") {
-                        Keychain.save(apiKey, account: Prefs.apiKeyAccount)
+                        saveKey()
                         dismiss()
                     }
                     .accessibilityIdentifier("settingsDone")
                 }
             }
-            .onChange(of: apiKey) {
-                Keychain.save(apiKey, account: Prefs.apiKeyAccount)
-            }
+            .onChange(of: apiKey) { saveKey() }
             .prototypeBanner(demo: demoMode)
         }
+    }
+
+    /// An empty field (after Change, before typing) keeps the saved key.
+    private func saveKey() {
+        let key = apiKey.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !key.isEmpty { Keychain.save(key, account: Prefs.apiKeyAccount) }
     }
 
     private var appVersion: String {
@@ -106,6 +127,7 @@ struct SettingsView: View {
         if let link = SetupLink(text: text) {
             serverURL = link.server
             apiKey = link.key
+            editingKey = false
             demoMode = false
             Keychain.save(link.key, account: Prefs.apiKeyAccount)
             pasteNote = "Filled in from the setup link."
