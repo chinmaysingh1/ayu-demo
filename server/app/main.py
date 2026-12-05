@@ -222,14 +222,14 @@ def create_app(settings: Optional[Settings] = None, backend=None, protocols: Opt
                 try:
                     audio = decode_to_16k_mono(body, mime)
                 except AudioError as e:
-                    raise HTTPException(status_code=400, detail=f"Could not read the recording: {e}")
+                    raise HTTPException(status_code=400, detail=f"Could not read the recording: {e}") from None
                 t2 = time.monotonic()
                 prompt_lang = st.lang if st.lang in ae.PROTOCOL_LANGS else "en"
                 try:
                     raw = b.listen(turn, prompt_lang, audio)
                 except Exception as e:
                     log.exception("generation failed")
-                    raise HTTPException(status_code=503, detail=f"Model error: {type(e).__name__}")
+                    raise HTTPException(status_code=503, detail=f"Model error: {type(e).__name__}") from None
                 t3 = time.monotonic()
                 prop, errors = ae.parse_model_output(raw, turn)
                 n = len(turn.options)
@@ -272,7 +272,7 @@ def create_app(settings: Optional[Settings] = None, backend=None, protocols: Opt
             try:
                 values = {int(k): v for k, v in req.values.items()}
             except ValueError:
-                raise HTTPException(status_code=422, detail="values must be keyed by option number")
+                raise HTTPException(status_code=422, detail="values must be keyed by option number") from None
             if any(not 1 <= n <= len(turn.options) for n in req.selected):
                 raise HTTPException(status_code=422, detail=f"option numbers must be between 1 and {len(turn.options)}")
             try:
@@ -300,7 +300,7 @@ def create_app(settings: Optional[Settings] = None, backend=None, protocols: Opt
                     source = "chw"
                     s.stop()
             except ValueError as e:
-                raise HTTPException(status_code=422, detail=str(e))
+                raise HTTPException(status_code=422, detail=str(e)) from None
             st.proposal = None
             timing.write(event="confirm", session=st.id, turn=number, action=req.action, source=source,
                          had_proposal=bool(prop))
@@ -325,7 +325,7 @@ def create_app(settings: Optional[Settings] = None, backend=None, protocols: Opt
                 text, unsupported = b.hpi(st.session, settings.hpi_max_tokens)
             except Exception as e:
                 log.exception("HPI failed")
-                raise HTTPException(status_code=503, detail=f"Model error: {type(e).__name__}")
+                raise HTTPException(status_code=503, detail=f"Model error: {type(e).__name__}") from None
             ms = int((time.monotonic() - t0) * 1000)
             timing.write(event="hpi", session=st.id, model_ms=ms)
             return {"hpi": text, "unsupported_numbers": list(unsupported), "model_ms": ms,

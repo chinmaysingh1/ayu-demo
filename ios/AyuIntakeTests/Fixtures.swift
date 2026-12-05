@@ -62,6 +62,8 @@ final class FakeService: IntakeService {
     var answerErrors: [Error] = []
     var handoffErrors: [Error] = []
     var startErrors: [Error] = []
+    /// Errors thrown after a confirm was saved: the server kept the answer but the reply was lost.
+    var confirmLostReplies: [Error] = []
     /// Seconds each call waits, so tests can overlap calls (double taps) or cancel them.
     var delay: Double = 0
 
@@ -106,6 +108,7 @@ final class FakeService: IntakeService {
         if !confirmErrors.isEmpty { throw confirmErrors.removeFirst() }
         confirms.append(request)
         index = request.action == "end" ? turns.count : index + 1
+        if !confirmLostReplies.isEmpty { throw confirmLostReplies.removeFirst() }
         let next = index < turns.count ? turns[index] : nil
         return ConfirmResponse(result: request.action == "end" ? "ended" : "saved", source: "chw",
                                done: next == nil, turn: next)
@@ -121,7 +124,14 @@ final class FakeService: IntakeService {
     func handoff(sessionId: String) async throws -> Handoff {
         try await wait()
         if !handoffErrors.isEmpty { throw handoffErrors.removeFirst() }
-        return Fx.handoff(done: index >= turns.count)
+        // like the server: every saved question counts, whatever its status
+        let recorded = confirms.filter { $0.action != "end" }.count
+        let h = Fx.handoff(done: index >= turns.count)
+        return Handoff(done: h.done, patient: h.patient, language: h.language, complaints: h.complaints,
+                       sections: h.sections, structuredNote: h.structuredNote, redFlags: h.redFlags,
+                       records: h.records,
+                       stats: HandoffStats(questionsRecorded: recorded, answeredByVoice: 0, acceptedFromModel: 0,
+                                           setByHealthWorker: recorded, modelMsMedian: nil))
     }
 
     func hpi(sessionId: String) async throws -> HPIResponse {

@@ -18,16 +18,21 @@ struct SettingsView: View {
                     Toggle("Demo mode", isOn: $demoMode)
                         .accessibilityIdentifier("demoModeToggle")
                 } footer: {
-                    Text("Replays a saved intake for any of the 96 complaints, stored inside the app. No server or network is needed. An orange badge shows on every screen while it is on.")
+                    Text("Replays a saved intake for any of the 96 complaints, stored inside the app. No server or network is needed. An orange DEMO MODE badge shows on every screen while it is on.")
                 }
 
                 Section {
+                    // Typed as a URL and a one-time code, not a user name and password, so iOS does
+                    // not offer to save the API key to Passwords (and iCloud). It lives only in this
+                    // app's Keychain.
                     TextField("https://abc123-8000.proxy.runpod.net", text: $serverURL)
+                        .textContentType(.URL)
                         .accessibilityIdentifier("serverURLField")
                         .keyboardType(.URL)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                     SecureField("API key", text: $apiKey)
+                        .textContentType(.oneTimeCode)
                         .accessibilityIdentifier("apiKeyField")
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
@@ -87,6 +92,7 @@ struct SettingsView: View {
             .onChange(of: apiKey) {
                 Keychain.save(apiKey, account: Prefs.apiKeyAccount)
             }
+            .prototypeBanner(demo: demoMode)
         }
     }
 

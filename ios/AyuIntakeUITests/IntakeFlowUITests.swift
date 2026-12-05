@@ -23,7 +23,9 @@ final class IntakeFlowUITests: AyuUITestCase {
     func testExcessiveCryingForAnInfant() {
         launch()
         chooseComplaint("Excessive crying", search: "crying")
-        XCTAssertTrue(app.staticTexts["Under 1 year"].exists || app.staticTexts["1"].exists)
+        // picking an infant complaint sets a patient it fits (the saved case's child is 1)
+        let age = app.staticTexts.matching(NSPredicate(format: "label == 'Age, 1' OR label == 'Age, Under 1 year'")).firstMatch
+        XCTAssertTrue(age.waitForExistence(timeout: 5))
         startIntake()
         runInterview()
         XCTAssertTrue(handoffText("Excessive crying").exists)
@@ -45,7 +47,7 @@ final class IntakeFlowUITests: AyuUITestCase {
         let r = runInterview()
         XCTAssertGreaterThan(r.questions, 5)
         el("newPatient").tap()
-        waitFor(el("startIntake"))                    // back on the setup screen
+        waitFor(el("mainComplaint"))                  // back on the setup screen
     }
 
     /// Painful urination's saved case has a question the patient answered unclearly: the health
@@ -80,8 +82,25 @@ final class IntakeFlowUITests: AyuUITestCase {
         el("action.skip").tap()
         waitFor(el("question.3"))
         el("endVisit").tap()
-        app.buttons["End visit"].firstMatch.tap()
-        waitFor(el("newPatient"))
+        confirmEndVisit()
+        waitForHandoff()
+    }
+
+    /// The largest accessibility text size: Start stays reachable, and Doesn't know / Declined / Skip
+    /// move into one menu so the question keeps most of the screen.
+    func testLargestTextSize() {
+        launch(Self.demoArgs + ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+        chooseComplaint("Cough")
+        startIntake()
+        assertBanner()
+        recordAnswer()
+        XCTAssertTrue(el("saveAnswer").isHittable)
+        el("otherAnswers").tap()
+        waitFor(app.buttons["Skip"].firstMatch).tap()
+        waitFor(el("question.2"))
+        el("otherAnswers").tap()
+        waitFor(app.buttons["Doesn't know"].firstMatch).tap()
+        waitFor(el("question.3"))
     }
 
     func testEndingAVisitEarly() {
@@ -92,12 +111,10 @@ final class IntakeFlowUITests: AyuUITestCase {
         saveCurrentQuestion()
         waitFor(el("question.2"))
         el("endVisit").tap()
-        let confirm = app.buttons["End visit"].firstMatch
-        waitFor(confirm)
         // the dialog explains what happens to the rest
-        XCTAssertTrue(handoffText("not asked").exists)
-        confirm.tap()
-        waitFor(el("newPatient"))
+        waitFor(handoffText("not asked"))
+        confirmEndVisit()
+        waitForHandoff()
         assertBanner()
         XCTAssertTrue(handoffText("The visit ended early").exists)
     }

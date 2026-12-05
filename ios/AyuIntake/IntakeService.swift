@@ -24,6 +24,9 @@ enum APIError: LocalizedError {
     case network(String)
     case decoding(String)
     case unavailable(String)
+    /// The server already saved this answer, but its reply was lost. Retrying would save it again
+    /// against the next question, so the app does not offer Try again.
+    case alreadySaved
 
     var errorDescription: String? {
         switch self {
@@ -44,6 +47,8 @@ enum APIError: LocalizedError {
             return "Unexpected reply from the server: \(s)"
         case .unavailable(let s):
             return s
+        case .alreadySaved:
+            return "The server saved this answer, but the next question didn't arrive. End the visit to see the handoff, or start a new patient."
         }
     }
 }
@@ -105,6 +110,7 @@ final class LiveService: IntakeService {
             (data, response) = try await session.data(for: req)
         } catch let e as URLError {
             switch e.code {
+            case .cancelled: throw CancellationError()   // the caller left; not a network problem
             case .timedOut: throw APIError.network("the request timed out.")
             case .notConnectedToInternet: throw APIError.network("no internet connection.")
             case .cannotFindHost, .cannotConnectToHost: throw APIError.network("no server at this address. Is the pod running?")
@@ -179,21 +185,22 @@ final class LiveService: IntakeService {
     }
 }
 
-/// A lock-protected dictionary, so libraries can be loaded from any task.
+/// The last decoded demo library, behind a lock so it can be read from any task. Only one language is
+/// kept: each decoded library holds several MB, and a visit only ever uses one.
 private final class LibraryCache: @unchecked Sendable {
     private let lock = NSLock()
-    private var items: [String: DemoLibrary] = [:]
+    private var item: (language: String, library: DemoLibrary)?
 
     func get(_ key: String) -> DemoLibrary? {
         lock.lock()
         defer { lock.unlock() }
-        return items[key]
+        return item?.language == key ? item?.library : nil
     }
 
     func set(_ key: String, _ value: DemoLibrary) {
         lock.lock()
         defer { lock.unlock() }
-        items[key] = value
+        item = (key, value)
     }
 }
 
@@ -206,10 +213,12 @@ final class DemoService: IntakeService {
     let library: DemoLibrary
     private(set) var script: DemoCase?
     private var step = 0
+    /// How many questions were saved when the health worker ended the visit early, if they did.
+    private var endedAfter: Int?
     /// Short pauses make the replay feel like a live server; UI tests turn them off.
     private let pauseScale: Double
 
-    /// Decoded libraries by language. Each file is several MB, so it is decoded once per launch.
+    /// The decoded library of the last language used, so replaying again does not decode it again.
     private static let cache = LibraryCache()
 
     init(language: String, pauseScale: Double = LaunchOptions.fastDemo ? 0 : 1) throws {
@@ -265,6 +274,7 @@ final class DemoService: IntakeService {
         }
         script = c
         step = 0
+        endedAfter = nil
         try await pause(0.4)
         return c.start
     }
@@ -284,6 +294,7 @@ final class DemoService: IntakeService {
         let s = try current()
         try await pause(0.3)
         if request.action == "end" || step >= s.steps.count {
+            if request.action == "end" && step < s.steps.count { endedAfter = step }
             step = s.steps.count
             return ConfirmResponse(result: "ended", source: "chw", done: true, turn: nil)
         }
@@ -309,7 +320,46 @@ final class DemoService: IntakeService {
     func handoff(sessionId: String) async throws -> Handoff {
         let s = try current()
         try await pause(0.3)
+        if let n = endedAfter { return Self.endedEarly(s.handoff, after: n) }
         return s.handoff
+    }
+
+    /// The saved handoff covers the whole case. When the visit ended early, keep only the answers
+    /// actually saved (record i is step i in every saved case) and mark the rest "not asked", as the
+    /// server does. The red-flag rules run on the server, so demo mode cannot re-run them: it shows
+    /// none and says why, rather than flags from answers that were never given.
+    static func endedEarly(_ h: Handoff, after n: Int) -> Handoff {
+        var asked = 0
+        let records = h.records.map { r -> RecordDTO in
+            guard r.status != "not_asked" else { return r }
+            asked += 1
+            if asked <= n { return r }
+            return RecordDTO(section: r.section, key: r.key, promptEn: r.promptEn, mode: r.mode, depth: r.depth,
+                             status: "not_asked", selected: [], values: [:], transcript: nil,
+                             otherFindings: [], source: "")
+        }
+        let kept = records.filter { $0.status != "not_asked" }
+        var note = [h.structuredNote.split(separator: "\n").first.map(String.init) ?? "", ""]
+        note.append("Demo mode: the visit ended after \(kept.count) question\(kept.count == 1 ? "" : "s"). "
+                    + "This note lists only those answers.")
+        for r in kept {
+            let answer = r.status == "answered"
+                ? r.selected.map { l in r.values[l].map { "\(l): \($0)" } ?? l }.joined(separator: ", ")
+                : r.status
+            note.append("  • \(r.promptEn): \(answer)")
+        }
+        note.append("Not asked: \(records.count - kept.count) questions.")
+        // counted the way the server counts them (server/app/sessions.py, handoff_dto)
+        let fromModel = kept.filter { $0.source == "model" }.count
+        let stats = HandoffStats(
+            questionsRecorded: kept.count,
+            answeredByVoice: min(h.stats.answeredByVoice, kept.count),
+            acceptedFromModel: fromModel,
+            setByHealthWorker: kept.count - fromModel,
+            modelMsMedian: h.stats.modelMsMedian)
+        return Handoff(done: false, patient: h.patient, language: h.language, complaints: h.complaints,
+                       sections: h.sections, structuredNote: note.joined(separator: "\n"), redFlags: [],
+                       records: records, stats: stats)
     }
 
     func hpi(sessionId: String) async throws -> HPIResponse {

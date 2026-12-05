@@ -99,3 +99,17 @@ def test_stub_backend_reply_is_unclear(tmp_path, protocols):
         sid = start(c)["session_id"]
         p = c.post(f"/v1/sessions/{sid}/answer", content=wav_bytes(), headers={"Content-Type": "audio/wav"}).json()
         assert p["status"] == "unclear" and p["selected"] == [] and p["valid"]
+
+
+def test_handoff_counts_saved_questions_mid_visit(client):
+    """The app checks this count before Try again on a failed save: if the server already saved the
+    answer (its reply was lost), resending would save it against the next question."""
+    sid = start(client, complaint="Knee pain", lang="en")["session_id"]
+    h = lambda: client.get(f"/v1/sessions/{sid}/handoff", headers={"X-API-Key": KEY}).json()  # noqa: E731
+    assert h()["stats"]["questions_recorded"] == 0
+    for action in ["skip", "unknown", "declined"]:
+        r = client.post(f"/v1/sessions/{sid}/confirm", headers={"X-API-Key": KEY},
+                        json={"action": action, "selected": [], "values": {}})
+        assert r.status_code == 200, r.text
+    assert h()["stats"]["questions_recorded"] == 3
+    assert h()["done"] is False

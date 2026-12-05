@@ -223,7 +223,10 @@ final class IntakeViewModel {
 
     /// Runs one request at a time. On failure the error shows with a "Try again" button that
     /// repeats the same request; leaving the visit cancels it.
-    private func run(_ state: BusyState, _ work: @escaping @MainActor () async throws -> Void) async {
+    /// Runs one request with a busy state, an error message and a retry. `then` runs after the work
+    /// succeeds, the first time or after Try again (loading the handoff after the last answer, say).
+    private func run(_ state: BusyState, then followUp: (@MainActor () async -> Void)? = nil,
+                     _ work: @escaping @MainActor () async throws -> Void) async {
         busy = state
         error = nil
         retryWork = nil
@@ -236,6 +239,7 @@ final class IntakeViewModel {
             guard inFlight?.id == id else { return }      // cancelled: the visit was left
             inFlight = nil
             busy = nil
+            if let followUp { await followUp() }
         } catch {
             guard inFlight?.id == id else { return }
             inFlight = nil
@@ -246,7 +250,8 @@ final class IntakeViewModel {
             if case APIError.server(let code, _) = error, code == 422 || code == 409 {
                 return
             }
-            retryWork = { [weak self] in await self?.run(state, work) }
+            if case APIError.alreadySaved = error { return }
+            retryWork = { [weak self] in await self?.run(state, then: followUp, work) }
             canRetry = true
         }
     }
@@ -284,7 +289,7 @@ final class IntakeViewModel {
         lastRoundTripMs = nil
         questionsSaved = 0
         var finished = false
-        await run(.starting) { [self] in
+        await run(.starting, then: { [self] in if finished { await loadHandoff() } }) { [self] in
             let svc = try makeService(language)
             let names = svc.isDemo ? [complaint] : selectedComplaints
             let req = StartRequest(complaints: names, age: ageYears, sex: sex,
@@ -303,7 +308,6 @@ final class IntakeViewModel {
                 finished = true
             }
         }
-        if finished { await loadHandoff() }
     }
 
     private func show(_ t: TurnDTO) {
@@ -406,6 +410,11 @@ final class IntakeViewModel {
             notice = "That was too short. Tap the mic, let the patient answer, then tap again."
             return
         }
+        if busy != nil {
+            // the 30 second limit can stop a recording while another request is running
+            notice = "This recording wasn't sent because the app was busy. Record the answer again."
+            return
+        }
         if rec.seconds >= recorder.maxSeconds - 0.5 {
             notice = "Stopped at the 30 second limit."
         }
@@ -480,8 +489,19 @@ final class IntakeViewModel {
         speaker.stop()
         recorder.cancel()
         let req = confirmRequest(action)
+        let savedBefore = questionsSaved
         var finished = false
-        await run(action == .end ? .finishing : .saving) { [self] in
+        var attempts = 0
+        await run(action == .end ? .finishing : .saving,
+                  then: { [self] in if finished { await loadHandoff() } }) { [self] in
+            attempts += 1
+            // Try again after a lost reply: the server may have saved the answer already, and the
+            // request names no question, so sending it again would save it against the next one.
+            // The handoff's count of recorded questions tells which happened.
+            if attempts > 1, action != .end, !svc.isDemo {
+                let h = try await svc.handoff(sessionId: sid)
+                if h.stats.questionsRecorded > savedBefore { throw APIError.alreadySaved }
+            }
             let r = try await svc.confirm(sessionId: sid, request: req)
             try Task.checkCancellation()
             if action != .end { questionsSaved += 1 }
@@ -497,7 +517,6 @@ final class IntakeViewModel {
                 finished = true
             }
         }
-        if finished { await loadHandoff() }
     }
 
     private func loadHandoff() async {

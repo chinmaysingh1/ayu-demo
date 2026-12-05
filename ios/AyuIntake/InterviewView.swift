@@ -6,48 +6,70 @@ struct InterviewView: View {
     @State private var confirmEnd = false
     @State private var showAddComplaint = false
     @FocusState private var focusedOption: Int?
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         @Bindable var vm = vm
-        ScrollView {
-            VStack(alignment: .leading, spacing: 18) {
-                if let t = vm.turn {
-                    question(t)
-                    if let p = vm.proposal {
-                        ProposalCard(proposal: p, roundTripMs: vm.lastRoundTripMs, demo: vm.isDemo,
-                                     saveAs: { action in Task { await vm.confirm(action) } })
-                    }
-                    if !vm.pendingSuggestions.isEmpty {
-                        SuggestionCard(names: vm.pendingSuggestions, busy: vm.isBusy,
-                                       add: { names in Task { await vm.addComplaints(names) } },
-                                       dismiss: { vm.dismissSuggestions(vm.pendingSuggestions) })
-                    }
-                    Text(t.modeHint)
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.secondary)
-                    FlowLayout(spacing: 10) {
-                        ForEach(t.options) { o in
-                            OptionChip(option: o, language: vm.language,
-                                       isSelected: vm.selected.contains(o.num),
-                                       suggested: vm.isSuggested(o.num)) {
-                                vm.toggle(o)
+        ScrollViewReader { proxy in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    if let t = vm.turn {
+                        question(t)
+                        if let p = vm.proposal {
+                            ProposalCard(proposal: p, roundTripMs: vm.lastRoundTripMs, demo: vm.isDemo,
+                                         saveAs: { action in Task { await vm.confirm(action) } })
+                        }
+                        if !vm.pendingSuggestions.isEmpty {
+                            SuggestionCard(names: vm.pendingSuggestions, busy: vm.isBusy || vm.recorder.isRecording,
+                                           add: { names in Task { await vm.addComplaints(names) } },
+                                           dismiss: { vm.dismissSuggestions(vm.pendingSuggestions) })
+                                .id("suggestions")
+                        }
+                        // A question with a single value to type needs no chip to pick it.
+                        if !(t.mode == "value" && t.options.count == 1) {
+                            Text(t.modeHint)
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(.secondary)
+                            FlowLayout(spacing: 10) {
+                                ForEach(t.options) { o in
+                                    OptionChip(option: o, language: vm.language,
+                                               isSelected: vm.selected.contains(o.num),
+                                               suggested: vm.isSuggested(o.num)) {
+                                        vm.toggle(o)
+                                    }
+                                }
                             }
                         }
+                        valueFields
+                    } else if vm.error == nil {
+                        // between the last answer and the handoff
+                        HStack(spacing: 10) {
+                            ProgressView()
+                            Text("Preparing the handoff…").foregroundStyle(.secondary)
+                        }
+                        .frame(maxWidth: .infinity, minHeight: 120)
                     }
-                    valueFields
-                }
-                if let n = vm.notice {
-                    Label(n, systemImage: "info.circle")
-                        .font(.callout)
-                        .foregroundStyle(.secondary)
-                }
-                if let err = vm.error {
-                    ErrorBanner(message: err, canRetry: vm.canRetry) {
-                        Task { await vm.retry() }
+                    if let n = vm.notice {
+                        Label(n, systemImage: "info.circle")
+                            .font(.callout)
+                            .foregroundStyle(.secondary)
+                    }
+                    if let err = vm.error {
+                        ErrorBanner(message: err, canRetry: vm.canRetry) {
+                            Task { await vm.retry() }
+                        }
+                        .id("error")
                     }
                 }
+                .padding()
             }
-            .padding()
+            // New suggestions and errors can land below the fold: bring them into view.
+            .onChange(of: vm.pendingSuggestions) { _, names in
+                if !names.isEmpty { withAnimation { proxy.scrollTo("suggestions", anchor: .bottom) } }
+            }
+            .onChange(of: vm.error) { _, err in
+                if err != nil { withAnimation { proxy.scrollTo("error", anchor: .bottom) } }
+            }
         }
         .scrollDismissesKeyboard(.interactively)
         .safeAreaInset(edge: .bottom) {
@@ -62,7 +84,7 @@ struct InterviewView: View {
                 } label: {
                     Label("Add a complaint", systemImage: "plus.circle")
                 }
-                .disabled(vm.isBusy || vm.isDemo)
+                .disabled(vm.isBusy || vm.isDemo || vm.recorder.isRecording)
                 .accessibilityIdentifier("addComplaint")
             }
             ToolbarItem(placement: .topBarTrailing) {
@@ -95,6 +117,7 @@ struct InterviewView: View {
                         Button("Cancel") { showAddComplaint = false }
                     }
                 }
+                .prototypeBanner(demo: vm.isDemo, recorded: vm.demoKind == "recorded")
             }
         }
         .alert("Microphone access is off", isPresented: $vm.micDenied) {
@@ -130,12 +153,14 @@ struct InterviewView: View {
                     Label("Read aloud", systemImage: "speaker.wave.2.fill")
                         .labelStyle(.iconOnly)
                         .font(.title3)
+                        .frame(minWidth: 44, minHeight: 44)
                 }
                 .accessibilityLabel("Read the question aloud")
             }
             Text(t.prompt.text(vm.language))
                 .font(.title2.weight(.semibold))
                 .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("question.\(t.number)")
             if t.prompt.hasLocal(vm.language) {
                 Text(t.prompt.en)
@@ -175,44 +200,59 @@ struct InterviewView: View {
         }
     }
 
+    /// Mic and Save sit side by side at the bottom, where a thumb reaches them. While the keyboard is
+    /// up only Save stays, so the field being typed in is not covered.
     private var bottomBar: some View {
-        VStack(spacing: 10) {
+        VStack(spacing: 8) {
             if vm.aiConsent {
-                MicButton(recording: vm.recorder.isRecording,
-                          thinking: vm.busy == .listening,
-                          level: vm.recorder.level,
-                          elapsed: vm.recorder.elapsed,
-                          disabled: vm.isBusy) {
-                    Task { await vm.micTapped() }
+                if focusedOption == nil {
+                    MicStatus(recording: vm.recorder.isRecording, thinking: vm.busy == .listening,
+                              elapsed: vm.recorder.elapsed)
+                        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                 }
             } else {
                 Label("Patient said no to AI. Tap the answers.", systemImage: "hand.tap")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
-
-            Button {
-                focusedOption = nil
-                Task { await vm.confirm(.answer) }
-            } label: {
-                HStack {
-                    if vm.busy == .saving || vm.busy == .finishing {
-                        ProgressView().tint(.white)
+            HStack(spacing: 12) {
+                if vm.aiConsent && focusedOption == nil {
+                    MicButton(recording: vm.recorder.isRecording,
+                              thinking: vm.busy == .listening,
+                              level: vm.recorder.level,
+                              disabled: vm.isBusy,
+                              size: dynamicTypeSize.isAccessibilitySize ? 60 : 68) {
+                        Task { await vm.micTapped() }
                     }
-                    Text("Save answer")
                 }
-                .font(.headline)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 6)
+                Button {
+                    focusedOption = nil
+                    Task { await vm.confirm(.answer) }
+                } label: {
+                    HStack {
+                        if vm.busy == .saving || vm.busy == .finishing {
+                            ProgressView().tint(.white)
+                        }
+                        Text("Save answer")
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.7)
+                    }
+                    .font(.headline)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                }
+                .buttonStyle(.borderedProminent)
+                .disabled(!vm.canSave)
+                .accessibilityIdentifier("saveAnswer")
+                if dynamicTypeSize.isAccessibilitySize && focusedOption == nil {
+                    otherAnswersMenu
+                }
             }
-            .buttonStyle(.borderedProminent)
-            .disabled(!vm.canSave)
-            .accessibilityIdentifier("saveAnswer")
-
-            HStack(spacing: 8) {
-                secondary("Doesn't know", "questionmark.circle", .unknown)
-                secondary("Declined", "hand.raised", .declined)
-                secondary("Skip", "forward", .skip)
+            if !dynamicTypeSize.isAccessibilitySize && focusedOption == nil {
+                HStack(spacing: 8) {
+                    ForEach(Self.otherActions, id: \.action) { a in
+                        secondary(a.title, a.icon, a.action)
+                    }
+                }
             }
         }
         .padding(.horizontal)
@@ -221,17 +261,51 @@ struct InterviewView: View {
         .background(.bar)
     }
 
+    /// Doesn't know, Declined and Skip in one menu, for the largest text sizes, where three buttons
+    /// in a row cannot fit their words. They stay three different statuses, never merged into "no".
+    private var otherAnswersMenu: some View {
+        Menu {
+            ForEach(Self.otherActions, id: \.action) { a in
+                Button { pick(a.action) } label: { Label(a.title, systemImage: a.icon) }
+                    .accessibilityIdentifier("action.\(a.action.rawValue)")
+            }
+        } label: {
+            Image(systemName: "ellipsis.circle")
+                .font(.title2)
+                .frame(minWidth: 44, minHeight: 44)
+        }
+        .disabled(vm.isBusy || vm.recorder.isRecording)
+        .accessibilityLabel("Doesn't know, declined or skip")
+        .accessibilityIdentifier("otherAnswers")
+    }
+
+    private static let otherActions: [(title: String, icon: String, action: ConfirmAction)] = [
+        ("Doesn't know", "questionmark.circle", .unknown),
+        ("Declined", "hand.raised", .declined),
+        ("Skip", "forward", .skip),
+    ]
+
+    private func pick(_ action: ConfirmAction) {
+        focusedOption = nil
+        Task { await vm.confirm(action) }
+    }
+
     private func secondary(_ title: String, _ icon: String, _ action: ConfirmAction) -> some View {
         Button {
-            focusedOption = nil
-            Task { await vm.confirm(action) }
+            pick(action)
         } label: {
-            Label(title, systemImage: icon)
-                .font(.subheadline)
-                .frame(maxWidth: .infinity)
+            // icon and title when they fit on one line, the title alone when they do not
+            ViewThatFits(in: .horizontal) {
+                Label(title, systemImage: icon).lineLimit(1)
+                Text(title).lineLimit(1)
+                Text(title).lineLimit(2).minimumScaleFactor(0.8)
+            }
+            .font(.subheadline)
+            .frame(maxWidth: .infinity, minHeight: 36)
         }
         .buttonStyle(.bordered)
         .disabled(vm.isBusy || vm.recorder.isRecording)
+        .accessibilityLabel(title)
         .accessibilityIdentifier("action.\(action.rawValue)")
     }
 }

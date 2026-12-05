@@ -38,6 +38,45 @@ class AyuUITestCase: XCTestCase {
         return XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: p, object: e)], timeout: timeout) == .completed
     }
 
+    /// Scrolls up until the element is on screen (long forms at large text sizes and on small phones).
+    @discardableResult
+    func reveal(_ e: XCUIElement, file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
+        _ = e.waitForExistence(timeout: 3)
+        // On screen means inside the window, below the prototype banner and above the pinned Start intake
+        // bar (at accessibility text sizes a row can sit right behind either). isHittable is false for a
+        // disabled button, so it is not used.
+        let window = app.windows.firstMatch
+        let banner = el("prototypeBanner")
+        let bar = app.buttons["startIntake"]
+        func top() -> CGFloat { banner.exists ? banner.frame.maxY : window.frame.minY }
+        func bottom() -> CGFloat {
+            e.identifier != "startIntake" && bar.exists && bar.frame.minY > 0 ? bar.frame.minY - 16 : window.frame.maxY
+        }
+        func onScreen() -> Bool {
+            e.exists && window.frame.contains(e.frame) && e.frame.minY >= top() && e.frame.maxY <= bottom()
+        }
+        // Short, slow drags rather than swipes: a swipe flings the list, and at the largest text sizes one
+        // fling can carry a row from below the bar to above the banner.
+        func drag(up: Bool) {
+            let from = window.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: up ? 0.6 : 0.4))
+            let to = window.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: up ? 0.4 : 0.6))
+            from.press(forDuration: 0.05, thenDragTo: to, withVelocity: .slow, thenHoldForDuration: 0.1)
+        }
+        for _ in 0..<40 where !onScreen() {
+            // went past it: the row is above the banner (or dropped by the lazy list after scrolling by)
+            drag(up: !(e.exists && e.frame.minY < top()))
+        }
+        XCTAssertTrue(onScreen(), "not on screen: \(e)", file: file, line: line)
+        return e
+    }
+
+    var handoffScreen: XCUIElement { app.navigationBars["Handoff to the doctor"] }
+
+    @discardableResult
+    func waitForHandoff(_ timeout: TimeInterval = 20, file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
+        waitFor(handoffScreen, timeout, file: file, line: line)
+    }
+
     /// The prototype banner (and the demo badge) must be on every screen.
     func assertBanner(demo: Bool = true, file: StaticString = #filePath, line: UInt = #line) {
         let banner = el("prototypeBanner")
@@ -54,23 +93,30 @@ class AyuUITestCase: XCTestCase {
 
     func chooseLanguage(_ code: String) {
         let name = Self.languageNames[code]!
-        let b = app.buttons[name].firstMatch
-        waitFor(b)
-        b.tap()
+        _ = el("mainComplaint").waitForExistence(timeout: 10)
+        let segment = app.buttons[name].firstMatch
+        if segment.exists {
+            segment.tap()
+        } else {
+            // at accessibility text sizes the language is a menu
+            reveal(el("languagePicker")).tap()
+            waitFor(app.buttons[name].firstMatch).tap()
+        }
     }
 
     func chooseComplaint(_ name: String, search: String? = nil) {
-        waitFor(el("mainComplaint")).tap()
+        reveal(el("mainComplaint")).tap()
         let field = app.searchFields.firstMatch
         waitFor(field).tap()
-        field.typeText(search ?? name)
+        // submitting hides the keyboard, so the row is not under it or the floating search bar
+        field.typeText((search ?? name) + "\n")
         let row = app.buttons["complaint.\(name)"]
         waitFor(row).tap()
-        waitFor(el("startIntake"))
+        waitFor(el("mainComplaint"))
     }
 
     func startIntake(withAI: Bool = true) {
-        let start = waitFor(el("startIntake"))
+        let start = reveal(el("startIntake"))
         XCTAssertTrue(waitEnabled(start), "Start intake stays disabled")
         start.tap()
         assertBanner()
@@ -121,10 +167,10 @@ class AyuUITestCase: XCTestCase {
         var result = IntakeResult()
         var n = 1
         while n <= maxQuestions {
-            if el("newPatient").exists { break }
+            if handoffScreen.exists { break }
             let q = el("question.\(n)")
             if !q.waitForExistence(timeout: 10) {
-                if el("newPatient").waitForExistence(timeout: 5) { break }
+                if handoffScreen.waitForExistence(timeout: 5) { break }
                 XCTFail("question \(n) never appeared")
                 return result
             }
@@ -142,10 +188,28 @@ class AyuUITestCase: XCTestCase {
             if saveCurrentQuestion() { result.skips += 1 }
             result.questions += 1
             n += 1
-            _ = el("question.\(n)").waitForExistence(timeout: 5) || el("newPatient").waitForExistence(timeout: 5)
+            _ = el("question.\(n)").waitForExistence(timeout: 5) || handoffScreen.waitForExistence(timeout: 5)
         }
-        waitFor(el("newPatient"), 15)
+        waitForHandoff()
         return result
+    }
+
+    /// The "End visit" button inside the confirmation dialog (not the toolbar button that opens it).
+    func confirmEndVisit() {
+        // Both buttons are labelled "End visit"; the dialog's sits below the toolbar's.
+        let toolbar = el("endVisit").frame
+        let deadline = Date().addingTimeInterval(10)
+        while Date() < deadline {
+            let match = app.buttons.matching(NSPredicate(format: "label == 'End visit'")).allElementsBoundByIndex
+                .filter { $0.exists && $0.frame.midY > toolbar.maxY + 1 }
+                .max { $0.frame.midY < $1.frame.midY }
+            if let match {
+                match.tap()
+                return
+            }
+            Thread.sleep(forTimeInterval: 0.3)
+        }
+        XCTFail("the End visit confirmation did not appear")
     }
 
     func handoffText(_ s: String) -> XCUIElement {

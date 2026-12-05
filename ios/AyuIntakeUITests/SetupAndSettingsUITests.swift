@@ -15,13 +15,14 @@ final class SetupAndSettingsUITests: AyuUITestCase {
         field.typeText("zzz")
         waitFor(handoffText("No complaint matches"))
         // clear and search in another way: by word inside the name
-        app.buttons["Cancel"].firstMatch.tap()
+        // the field's clear button (iOS 27 calls the search bar's other button "close", not "Cancel")
+        field.buttons["Clear text"].firstMatch.tap()
         field.tap()
         field.typeText("swallow")
         waitFor(app.buttons["complaint.Difficulty swallowing"])
         XCTAssertTrue(app.buttons["complaint.Painful swallowing"].exists)
         app.buttons["complaint.Painful swallowing"].tap()
-        waitFor(el("startIntake"))
+        reveal(el("startIntake"))
         XCTAssertTrue(handoffText("Painful swallowing").exists)
     }
 
@@ -39,12 +40,11 @@ final class SetupAndSettingsUITests: AyuUITestCase {
     func testSettingsDemoToggleAndConnectionError() {
         launch()
         assertBanner(demo: true)
-        waitFor(el("settingsButton")).tap()
+        openSettings()
         let toggle = waitFor(app.switches["demoModeToggle"])
         assertBanner(demo: true)
         XCTAssertEqual(toggle.value as? String, "1")
-        toggle.switches.firstMatch.tap()
-        XCTAssertEqual(toggle.value as? String, "0")
+        setDemoMode(false)
 
         let url = el("serverURLField")
         url.tap()
@@ -54,20 +54,54 @@ final class SetupAndSettingsUITests: AyuUITestCase {
         key.typeText("test-key")
         el("testConnection").tap()
         let result = waitFor(el("testResult"), 20)
+        // the API key must stay in the app's Keychain, not be offered to Passwords
+        XCTAssertFalse(app.staticTexts["Save Password?"].waitForExistence(timeout: 2), "iOS offered to save the API key")
         XCTAssertTrue(result.label.contains("Can't reach the server"), result.label)
 
-        el("settingsDone").tap()
+        closeSettings()
         // demo off, server unreachable: the setup screen says so and offers a retry
         waitFor(handoffText("Can't reach the server"), 20)
         XCTAssertFalse(el("prototypeBanner").label.contains("DEMO MODE"))
         assertBanner(demo: false)
 
-        el("settingsButton").tap()
-        waitFor(app.switches["demoModeToggle"]).switches.firstMatch.tap()
-        el("settingsDone").tap()
-        waitFor(el("startIntake"))
+        openSettings()
+        setDemoMode(true)
+        closeSettings()
+        reveal(el("startIntake"))
         XCTAssertTrue(waitEnabled(el("startIntake"), 10))
         assertBanner(demo: true)
+    }
+
+    /// Flips the demo switch and waits until it reads the new value. A tap while the sheet is still
+    /// sliding in can be lost, so it tries a few times.
+    private func setDemoMode(_ on: Bool) {
+        let toggle = waitFor(app.switches["demoModeToggle"])
+        let want = on ? "1" : "0"
+        let p = NSPredicate(format: "value == %@", want)
+        for _ in 0..<3 where toggle.value as? String != want {
+            toggle.switches.firstMatch.tap()
+            _ = XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: p, object: toggle)], timeout: 2)
+        }
+        XCTAssertEqual(toggle.value as? String, want)
+    }
+
+    /// A tap while the previous sheet is still animating away can be lost, so it tries once more.
+    private func openSettings() {
+        for _ in 0..<2 {
+            waitFor(el("settingsButton")).tap()
+            if el("settingsDone").waitForExistence(timeout: 3) { return }
+        }
+    }
+
+    /// Taps Done and waits for the sheet to go. The first tap can be lost (to the keyboard, or while
+    /// the switch is animating), so it tries once more.
+    private func closeSettings() {
+        // checks the Done button, not the switch: the form drops rows scrolled out of view
+        for _ in 0..<2 where el("settingsDone").exists {
+            el("settingsDone").tap()
+            if waitUntilGone(el("settingsDone"), 3) { return }
+        }
+        XCTAssertFalse(el("settingsDone").exists, "the Settings sheet did not close")
     }
 
     /// First launch: no server, no key, demo mode off.

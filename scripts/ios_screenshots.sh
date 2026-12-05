@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Screenshots of every screen and state of the iOS app, taken with `xcrun simctl io booted screenshot`
+# Screenshots of every screen and state of the iOS app, taken with `xcrun simctl io <device> screenshot`
 # while the ScreenshotTour UI test drives the app (demo mode, plus a local test server for errors).
 #
 #   bash scripts/ios_screenshots.sh OUT_DIR [DEVICE] [APPEARANCE] [TEXT_SIZE] [TESTS]
@@ -16,7 +16,8 @@ DEVICE=${2:-iPhone 17}
 APPEARANCE=${3:-light}
 SIZE=${4:-large}
 TESTS=${5:-all}
-if ! xcrun --find simctl >/dev/null 2>&1; then
+# xcode-select may point at the Command Line Tools, which have no simctl
+if [ -z "${DEVELOPER_DIR:-}" ] && [[ "$(xcode-select -p 2>/dev/null)" == *CommandLineTools* ]]; then
   export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
 fi
 SUFFIX="$(echo "$DEVICE" | tr ' A-Z()' '-a-z__' | tr -d '_')-$APPEARANCE-$SIZE"
@@ -34,6 +35,14 @@ for rt, devs in json.load(sys.stdin)['devices'].items():
         if d['name'] == name and d['isAvailable']:
             print(d['udid']); raise SystemExit
 raise SystemExit('no simulator named ' + name)" "$DEVICE")
+# one simulator at a time: shut down any other booted ones
+xcrun simctl list devices booted -j | python3 -c "
+import json, sys
+for devs in json.load(sys.stdin)['devices'].values():
+    for d in devs:
+        if d['udid'] != sys.argv[1]: print(d['udid'])" "$UDID" | while read -r other; do
+  xcrun simctl shutdown "$other" || true
+done
 xcrun simctl boot "$UDID" 2>/dev/null || true
 xcrun simctl bootstatus "$UDID" -b >/dev/null
 xcrun simctl ui "$UDID" appearance "$APPEARANCE"
@@ -89,6 +98,11 @@ if [ "$TESTS" = all ] || [[ "$TESTS" == *test4* ]]; then
 fi
 xcrun simctl ui "$UDID" content_size large
 xcrun simctl ui "$UDID" appearance light
-shots=("$OUT"/*--"$SUFFIX".png)
+# JPEG at 1000 px tall keeps the folder small enough for git; the text stays readable
+for png in "$OUT"/*--"$SUFFIX".png; do
+  [ -e "$png" ] || continue
+  sips -s format jpeg -s formatOptions 75 -Z 1000 "$png" --out "${png%.png}.jpg" >/dev/null && rm -f "$png"
+done
+shots=("$OUT"/*--"$SUFFIX".jpg)
 [ -e "${shots[0]}" ] || shots=()
 echo "Screenshots in $OUT (${#shots[@]} for $SUFFIX)"

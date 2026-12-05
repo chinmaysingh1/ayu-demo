@@ -44,16 +44,18 @@ final class ScreenshotTour: AyuUITestCase {
 
     func test1_DemoWalkthrough() {
         launch(tourArgs)
-        waitFor(el("startIntake"))
+        waitFor(el("mainComplaint"))
         shot("01-setup-demo")
-        el("mainComplaint").tap()
+        reveal(el("mainComplaint")).tap()
         let field = waitFor(app.searchFields.firstMatch)
         shot("02-picker")
         field.tap()
         field.typeText("pain")
         shot("03-picker-search")
-        app.buttons["complaint.Knee pain"].tap()
-        el("startIntake").tap()
+        // narrow the list so the row is not under the floating search bar
+        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 4) + "Knee\n")
+        waitFor(app.buttons["complaint.Knee pain"]).tap()
+        reveal(el("startIntake")).tap()
         waitFor(el("consentAgree"))
         shot("04-consent")
         el("consentAgree").tap()
@@ -62,7 +64,9 @@ final class ScreenshotTour: AyuUITestCase {
         if el("valueField.1").exists {
             el("valueField.1").tap()
             shot("06-interview-keyboard")
-            app.buttons["Done"].firstMatch.tap()
+            // the keyboard's Done button; at the largest text sizes the bar can hide it, so swipe instead
+            let done = app.buttons["Done"].firstMatch
+            if done.waitForExistence(timeout: 2) && done.isHittable { done.tap() } else { app.swipeDown() }
         }
         let mic = el("micButton")
         mic.tap()
@@ -82,18 +86,23 @@ final class ScreenshotTour: AyuUITestCase {
         shot("11-interview-suggestion-scrolled")
         if el("suggestion.add.Back pain").exists { el("suggestion.add.Back pain").tap() }
         shot("12-interview-after-adding")
+        if el("addComplaint").isEnabled {
+            el("addComplaint").tap()
+            shot("12b-add-complaint-sheet")
+            app.buttons["Cancel"].firstMatch.tap()
+        }
         next(4)
         record()
         next(5)
         record("13-interview-question-6")
         el("endVisit").tap()
         shot("14-end-visit-dialog")
-        app.buttons["End visit"].firstMatch.tap()
-        waitFor(el("newPatient"), 20)
+        confirmEndVisit()
+        waitForHandoff()
         shot("15-handoff-top")
         app.swipeUp()
         shot("16-handoff-middle")
-        for _ in 0..<6 { app.swipeUp() }
+        reveal(el("shareNote"))
         shot("17-handoff-bottom")
         el("newPatient").tap()
         waitFor(el("settingsButton")).tap()
@@ -105,10 +114,10 @@ final class ScreenshotTour: AyuUITestCase {
         for (lang, name) in [("hi", "hindi"), ("mr", "marathi"), ("es", "spanish")] {
             launch(tourArgs)
             chooseLanguage(lang)
-            waitFor(el("startIntake"))
+            waitFor(el("mainComplaint"))
             Thread.sleep(forTimeInterval: 0.5)
             shot("20-setup-\(name)")
-            el("startIntake").tap()
+            reveal(el("startIntake")).tap()
             waitFor(el("consentAgree"))
             shot("21-consent-\(name)")
             el("consentAgree").tap()
@@ -125,7 +134,7 @@ final class ScreenshotTour: AyuUITestCase {
         launch(tourArgs)
         chooseComplaint("Excessive crying", search: "crying")
         shot("30-setup-infant")
-        el("startIntake").tap()
+        reveal(el("startIntake")).tap()
         waitFor(el("consentDecline")).tap()
         waitFor(el("question.1"))
         shot("31-interview-no-ai")
@@ -150,7 +159,7 @@ final class ScreenshotTour: AyuUITestCase {
         try XCTSkipUnless(env["AYU_MIC_DENIED"] == "1")
         launch(["-reset-settings", "-demo-mode", "-disable-animations"])
         chooseComplaint("Cough")
-        el("startIntake").tap()
+        reveal(el("startIntake")).tap()
         waitFor(el("consentAgree")).tap()
         waitFor(el("question.1"))
         el("micButton").tap()
@@ -169,7 +178,7 @@ final class ScreenshotTour: AyuUITestCase {
         waitFor(handoffText("Connected"), 20)
         shot("40-setup-live-connected")
         chooseComplaint("Knee pain", search: "Knee")
-        el("startIntake").tap()
+        reveal(el("startIntake")).tap()
         waitFor(el("consentAgree")).tap()
         waitFor(el("question.1"), 20)
         record("41-interview-live-proposal")
@@ -182,10 +191,12 @@ final class ScreenshotTour: AyuUITestCase {
         Thread.sleep(forTimeInterval: 2.5)
         shot("42-interview-slow-network")
         waitFor(el("proposalCard"), 20)
+        XCTAssertTrue(waitEnabled(mic, 20))       // the slow answer has arrived
 
         for (code, name) in [("503", "43-interview-error-503"), ("401", "44-interview-error-401"),
                              ("524", "45-interview-error-524")] {
             fault("answer \(code)")
+            XCTAssertTrue(waitEnabled(mic, 20))
             mic.tap()
             Thread.sleep(forTimeInterval: 1.0)
             mic.tap()
@@ -193,6 +204,7 @@ final class ScreenshotTour: AyuUITestCase {
             shot(name)
         }
         fault("answer 500")
+        XCTAssertTrue(waitEnabled(mic, 20))
         mic.tap()
         Thread.sleep(forTimeInterval: 1.0)
         mic.tap()

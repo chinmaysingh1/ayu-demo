@@ -2,6 +2,7 @@ import SwiftUI
 
 struct SetupView: View {
     @Environment(IntakeViewModel.self) private var vm
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Binding var showSettings: Bool
 
     var body: some View {
@@ -12,14 +13,25 @@ struct SetupView: View {
             }
 
             Section("Patient's language") {
-                Picker("Language", selection: $vm.language) {
-                    ForEach(Languages.all) { lang in
-                        Text(lang.name).tag(lang.code)
+                if dynamicTypeSize.isAccessibilitySize {
+                    // four segments do not fit at the largest text sizes
+                    Picker("Language", selection: $vm.language) {
+                        ForEach(Languages.all) { lang in
+                            Text(lang.name).tag(lang.code)
+                        }
                     }
+                    .pickerStyle(.menu)
+                    .accessibilityIdentifier("languagePicker")
+                } else {
+                    Picker("Language", selection: $vm.language) {
+                        ForEach(Languages.all) { lang in
+                            Text(lang.name).tag(lang.code)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets())
                 }
-                .pickerStyle(.segmented)
-                .listRowBackground(Color.clear)
-                .listRowInsets(EdgeInsets())
             }
 
             Section {
@@ -29,6 +41,7 @@ struct SetupView: View {
                                         exclude: [], refits: true) { c in
                         vm.chooseComplaint(c)
                     }
+                    .prototypeBanner(demo: vm.isDemo, recorded: vm.demoKind == "recorded")
                 } label: {
                     LabeledContent("Main complaint", value: complaintTitle(vm.complaint))
                 }
@@ -48,6 +61,7 @@ struct SetupView: View {
                                             exclude: Set(vm.selectedComplaints), refits: false) { c in
                             vm.addExtraComplaint(c)
                         }
+                        .prototypeBanner(demo: vm.isDemo, recorded: vm.demoKind == "recorded")
                     } label: {
                         Label("Also ask about another complaint", systemImage: "plus.circle")
                     }
@@ -59,11 +73,21 @@ struct SetupView: View {
                 }
                 .disabled(vm.isDemo)
 
-                Picker("Sex", selection: $vm.sex) {
-                    Text("Female").tag("F")
-                    Text("Male").tag("M")
+                Group {
+                    if dynamicTypeSize.isAccessibilitySize {
+                        Picker("Sex", selection: $vm.sex) {
+                            Text("Female").tag("F")
+                            Text("Male").tag("M")
+                        }
+                        .pickerStyle(.menu)
+                    } else {
+                        Picker("Sex", selection: $vm.sex) {
+                            Text("Female").tag("F")
+                            Text("Male").tag("M")
+                        }
+                        .pickerStyle(.segmented)
+                    }
                 }
-                .pickerStyle(.segmented)
                 .disabled(vm.isDemo)
 
                 Toggle("Also ask past and family history", isOn: $vm.includeHistory)
@@ -73,24 +97,26 @@ struct SetupView: View {
             } footer: {
                 patientFooter
             }
-
-            Section {
-                Button {
-                    vm.phase = .consent
-                } label: {
-                    Text("Start intake")
-                        .font(.headline)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 6)
-                }
-                .buttonStyle(.borderedProminent)
-                .disabled(vm.config == nil || vm.loadingConfig || !vm.unfitComplaints.isEmpty)
-                .accessibilityIdentifier("startIntake")
-                .listRowBackground(Color.clear)
-                .listRowInsets(EdgeInsets())
+        }
+        // Start stays in reach at the bottom, however long the form gets on a small phone or at large text.
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            Button {
+                vm.phase = .consent
+            } label: {
+                Text("Start intake")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity, minHeight: 44)
             }
+            .buttonStyle(.borderedProminent)
+            .disabled(vm.config == nil || vm.loadingConfig || !vm.unfitComplaints.isEmpty)
+            .accessibilityIdentifier("startIntake")
+            .padding(.horizontal)
+            .padding(.vertical, 8)
+            .background(.bar)
         }
         .navigationTitle("New patient")
+        // Inline like every other screen: a large title takes room the form needs on a small phone.
+        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {

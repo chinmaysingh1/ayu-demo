@@ -175,9 +175,11 @@ final class IntakeViewModelTests: XCTestCase {
     func testADoubleTapOnConsentStartsOneVisit() async throws {
         await vm.loadConfig()
         fake.delay = 0.05
-        async let first: Void = vm.start(withAI: true)
-        async let second: Void = vm.start(withAI: false)
-        _ = await (first, second)
+        // the first tap is in flight when the second arrives
+        let first = Task { await vm.start(withAI: true) }
+        while vm.busy == nil { await Task.yield() }
+        await vm.start(withAI: false)
+        await first.value
         XCTAssertEqual(fake.starts, 1)
         XCTAssertEqual(vm.phase, .interview)
         XCTAssertTrue(vm.aiConsent, "the first tap wins")
@@ -293,6 +295,68 @@ final class IntakeViewModelTests: XCTestCase {
         await vm.retry()
         XCTAssertEqual(vm.phase, .handoff)
         XCTAssertEqual(fake.confirms.count, 1)
+    }
+
+    /// Try again after the last answer (or End visit) failed must still load the handoff.
+    func testRetryingTheLastAnswerLoadsTheHandoff() async throws {
+        try await started(with: [Fx.single])
+        vm.toggle(opt(1))
+        fake.confirmErrors = [APIError.server(503, "")]
+        await vm.confirm(.answer)
+        XCTAssertTrue(vm.canRetry)
+        XCTAssertEqual(vm.phase, .interview)
+        await vm.retry()
+        XCTAssertEqual(fake.confirms.count, 1)
+        XCTAssertEqual(vm.phase, .handoff, "the handoff must load after a successful retry")
+        XCTAssertNotNil(vm.handoff)
+    }
+
+    func testRetryingEndVisitLoadsTheHandoff() async throws {
+        try await started(with: [Fx.single, Fx.multi])
+        fake.confirmErrors = [APIError.network("the request timed out.")]
+        await vm.confirm(.end)
+        await vm.retry()
+        XCTAssertEqual(vm.phase, .handoff)
+    }
+
+    func testRetryingAFailedStartThatEndsAtOnceLoadsTheHandoff() async throws {
+        fake.turns = []
+        await vm.loadConfig()
+        fake.startErrors = [APIError.server(503, "")]
+        await vm.start(withAI: true)
+        XCTAssertTrue(vm.canRetry)
+        await vm.retry()
+        XCTAssertEqual(vm.phase, .handoff)
+    }
+
+    /// The server saved the answer but the reply was lost. Try again must not save it again against
+    /// the next question; the app says what happened and offers no retry.
+    func testRetryAfterALostReplyDoesNotSaveTwice() async throws {
+        try await started(with: [Fx.single, Fx.multi])
+        vm.toggle(opt(1))
+        fake.confirmLostReplies = [APIError.network("the request timed out.")]
+        await vm.confirm(.answer)
+        XCTAssertEqual(fake.confirms.count, 1)
+        XCTAssertTrue(vm.canRetry)
+        await vm.retry()
+        XCTAssertEqual(fake.confirms.count, 1, "the answer must not be sent a second time")
+        XCTAssertEqual(vm.error, APIError.alreadySaved.errorDescription)
+        XCTAssertFalse(vm.canRetry)
+        // End visit still works and shows the handoff
+        await vm.confirm(.end)
+        XCTAssertEqual(vm.phase, .handoff)
+    }
+
+    /// The request never reached the server: Try again sends it.
+    func testRetryAfterAFailedSaveSendsItAgain() async throws {
+        try await started(with: [Fx.single, Fx.multi])
+        vm.toggle(opt(1))
+        fake.confirmErrors = [APIError.network("the request timed out.")]
+        await vm.confirm(.answer)
+        await vm.retry()
+        XCTAssertEqual(fake.confirms.count, 1)
+        XCTAssertNil(vm.error)
+        XCTAssertEqual(vm.turn?.mode, "multi", "on to the next question")
     }
 
     func testConfigErrorWithoutSettings() async throws {

@@ -38,6 +38,7 @@ final class AudioRecorder {
 
     init(simulated: Bool = false) {
         self.simulated = simulated
+        Self.removeLeftoverRecordings()
         let center = NotificationCenter.default
         observers.append(center.addObserver(forName: AVAudioSession.interruptionNotification, object: nil,
                                             queue: .main) { [weak self] note in
@@ -171,6 +172,16 @@ final class AudioRecorder {
         defer { try? FileManager.default.removeItem(at: url) }
         guard let data = try? Data(contentsOf: url), !data.isEmpty else { return nil }
         return Recording(data: data, mimeType: mimeType, seconds: seconds)
+    }
+
+    /// Deletes answer files left behind if the app was killed while recording. Every normal path
+    /// (stop, cancel, interruption) deletes its own file.
+    static func removeLeftoverRecordings(in dir: URL = FileManager.default.temporaryDirectory) {
+        let fm = FileManager.default
+        guard let names = try? fm.contentsOfDirectory(atPath: dir.path) else { return }
+        for name in names where name.hasPrefix("answer-") && (name.hasSuffix(".m4a") || name.hasSuffix(".wav")) {
+            try? fm.removeItem(at: dir.appendingPathComponent(name))
+        }
     }
 
     /// A valid 16 kHz mono 16-bit WAV of silence, so the stand-in microphone also works against a

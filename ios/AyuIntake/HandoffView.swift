@@ -24,12 +24,13 @@ struct HandoffView: View {
                     ShareLink(item: vm.shareText) {
                         Label("Share the note", systemImage: "square.and.arrow.up")
                     }
+                    .accessibilityIdentifier("shareNote")
                     Button {
                         vm.newPatient()
                     } label: {
                         Label("New patient", systemImage: "person.badge.plus")
                     }
-                    .accessibilityIdentifier("newPatient")
+                    .accessibilityIdentifier("newPatientBottom")
                 }
             } else {
                 ProgressView("Preparing the handoff…")
@@ -38,6 +39,15 @@ struct HandoffView: View {
         .listStyle(.insetGrouped)
         .navigationTitle("Handoff to the doctor")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            // the answers list can run to 100 rows: the next patient should not need a long scroll
+            if vm.handoff != nil {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("New patient") { vm.newPatient() }
+                        .accessibilityIdentifier("newPatient")
+                }
+            }
+        }
     }
 
     private func summary(_ h: Handoff) -> some View {
@@ -57,7 +67,11 @@ struct HandoffView: View {
     @ViewBuilder
     private func redFlags(_ h: Handoff) -> some View {
         Section {
-            if h.redFlags.isEmpty {
+            if h.redFlags.isEmpty && vm.isDemo && !h.done {
+                Label("Not checked: demo mode cannot re-run the red-flag rules for a visit that ended early",
+                      systemImage: "questionmark.diamond")
+                    .foregroundStyle(.secondary)
+            } else if h.redFlags.isEmpty {
                 Label("No red flags from the prototype rules", systemImage: "checkmark.shield")
                     .foregroundStyle(.secondary)
             } else {

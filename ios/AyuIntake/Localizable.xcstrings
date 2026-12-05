@@ -1,0 +1,335 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "" : {
+
+    },
+    "%@\n\nThis turns demo mode off and saves the server's API key." : {
+
+    },
+    "%lld more queued" : {
+
+    },
+    "API key" : {
+
+    },
+    "About" : {
+
+    },
+    "Add a complaint" : {
+
+    },
+    "Add all" : {
+
+    },
+    "Add to this visit? Each protocol's questions come after this complaint's, in this order." : {
+
+    },
+    "Age" : {
+
+    },
+    "All %lld Ayu complaints are available. Patients often have more than one problem: add them here, or add them during the visit when the patient mentions them." : {
+
+    },
+    "All other complaints" : {
+
+    },
+    "Allow the microphone for Ayu Intake in Settings, or tap the answers instead." : {
+
+    },
+    "Also ask about another complaint" : {
+
+    },
+    "Also ask past and family history" : {
+
+    },
+    "Answered by voice" : {
+
+    },
+    "Answers" : {
+
+    },
+    "Ayu voice intake is a research prototype built on synthetic data. It is not for clinical use. Recordings are sent to the server for one answer and are not stored by the app or the server." : {
+
+    },
+    "Back" : {
+
+    },
+    "Cancel" : {
+
+    },
+    "Complaints" : {
+
+    },
+    "Connect" : {
+
+    },
+    "Connect to this server?" : {
+
+    },
+    "Connected to the GPU server" : {
+
+    },
+    "Connecting…" : {
+
+    },
+    "DEMO MODE · replaying a saved model run, not live" : {
+
+    },
+    "DEMO MODE · replaying saved answers, not live" : {
+
+    },
+    "Demo mode" : {
+
+    },
+    "Demo mode has a saved case for every complaint and replays it, so the patient comes from that case. Turn demo mode off in Settings to set the patient yourself and add more complaints." : {
+
+    },
+    "Demo mode: no server needed" : {
+
+    },
+    "Doesn't know, declined or skip" : {
+
+    },
+    "Done" : {
+
+    },
+    "Draft the HPI with the model" : {
+
+    },
+    "Drafted by the base model in %lld ms. A clinician must check it." : {
+
+    },
+    "Drafting… this can take 20 to 60 seconds" : {
+
+    },
+    "End the visit now?" : {
+
+    },
+    "End visit" : {
+
+    },
+    "Female" : {
+
+    },
+    "GPU server" : {
+
+    },
+    "Handoff to the doctor" : {
+
+    },
+    "Heard: “%@”" : {
+
+    },
+    "History of present illness (draft)" : {
+
+    },
+    "How the model did" : {
+
+    },
+    "Interview" : {
+
+    },
+    "Joints and muscles" : {
+
+    },
+    "Language" : {
+
+    },
+    "Main complaint" : {
+
+    },
+    "Male" : {
+
+    },
+    "Median model time" : {
+
+    },
+    "Median round trip (phone)" : {
+
+    },
+    "Microphone access is off" : {
+
+    },
+    "Model suggestion" : {
+
+    },
+    "Model's answer kept" : {
+
+    },
+    "Model: %@" : {
+
+    },
+    "New patient" : {
+
+    },
+    "No complaint matches \"%@\"." : {
+
+    },
+    "No red flags from the prototype rules" : {
+
+    },
+    "Not checked: demo mode cannot re-run the red-flag rules for a visit that ended early" : {
+
+    },
+    "Not now" : {
+
+    },
+    "OK" : {
+
+    },
+    "Open Settings" : {
+
+    },
+    "Patient" : {
+
+    },
+    "Patient agrees: use voice" : {
+
+    },
+    "Patient also mentioned" : {
+
+    },
+    "Patient said no to AI. Tap the answers." : {
+
+    },
+    "Patient says no: I will tap the answers" : {
+
+    },
+    "Patient's language" : {
+
+    },
+    "Preparing the handoff…" : {
+
+    },
+    "Q%lld · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Q%1$lld · %2$@"
+          }
+        }
+      }
+    },
+    "Questions not reached yet are marked \"not asked\" in the handoff." : {
+
+    },
+    "Questions recorded" : {
+
+    },
+    "Read aloud" : {
+
+    },
+    "Read each question aloud" : {
+
+    },
+    "Read or translate this for the patient" : {
+
+    },
+    "Read the question aloud" : {
+
+    },
+    "Read this to the patient" : {
+
+    },
+    "Record the patient's answer" : {
+
+    },
+    "Red flags" : {
+
+    },
+    "Replays a saved intake for any of the 96 complaints, stored inside the app. No server or network is needed. An orange DEMO MODE badge shows on every screen while it is on." : {
+
+    },
+    "Research prototype · synthetic data · not for clinical use" : {
+
+    },
+    "Rule-based flags for the doctor to review. They are not a diagnosis." : {
+
+    },
+    "Save answer" : {
+
+    },
+    "Save as declined" : {
+
+    },
+    "Save as doesn't know" : {
+
+    },
+    "Search %lld complaints" : {
+
+    },
+    "Sends the answer to the model" : {
+
+    },
+    "Set by health worker" : {
+
+    },
+    "Set or fixed by health worker" : {
+
+    },
+    "Settings" : {
+
+    },
+    "Sex" : {
+
+    },
+    "Share the note" : {
+
+    },
+    "Start intake" : {
+
+    },
+    "Starting the intake…" : {
+
+    },
+    "Stop recording" : {
+
+    },
+    "Structured note" : {
+
+    },
+    "Test connection" : {
+
+    },
+    "The %@ protocol is for: %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "The %1$@ protocol is for: %2$@."
+          }
+        }
+      }
+    },
+    "The model's answer didn't fit this question (%@). Tap the right answer." : {
+
+    },
+    "The visit ended early. Unasked questions are listed as not asked." : {
+
+    },
+    "Then ask about" : {
+
+    },
+    "Try again" : {
+
+    },
+    "Use a patient it fits: %@" : {
+
+    },
+    "Version" : {
+
+    },
+    "https://abc123-8000.proxy.runpod.net" : {
+
+    },
+    "runpod/start_server.sh prints the URL, the key and a setup link with a QR code. Scan the QR code with the iPhone camera, or copy the link on your Mac and use Paste here." : {
+
+    },
+    "· optional" : {
+
+    }
+  },
+  "version" : "1.0"
+}

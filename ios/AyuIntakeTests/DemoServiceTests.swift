@@ -114,3 +114,42 @@ final class DemoServiceTests: XCTestCase {
         }
     }
 }
+
+/// Ending a demo visit early must not show the saved case's later answers.
+@MainActor
+final class DemoEndedEarlyTests: XCTestCase {
+    func testAnEarlyEndKeepsOnlyTheSavedAnswers() async throws {
+        let svc = try DemoService(language: "en", pauseScale: 0)
+        let full = try XCTUnwrap(svc.demoCase("Knee pain")).handoff
+        let start = try await svc.start(StartRequest(complaints: ["Knee pain"], age: 58, sex: "F",
+                                                     language: "en", includeHistory: false))
+        for _ in 0..<3 {
+            _ = try await svc.confirm(sessionId: start.sessionId, request: ConfirmRequest(action: "answer", selected: [], values: [:]))
+        }
+        let end = try await svc.confirm(sessionId: start.sessionId, request: ConfirmRequest(action: "end", selected: [], values: [:]))
+        XCTAssertTrue(end.done)
+        let h = try await svc.handoff(sessionId: start.sessionId)
+        XCTAssertFalse(h.done)
+        XCTAssertEqual(h.stats.questionsRecorded, 3)
+        XCTAssertEqual(h.records.count, full.records.count)
+        XCTAssertEqual(h.records.filter { $0.status != "not_asked" }.count, 3)
+        XCTAssertEqual(Array(h.records.prefix(3)), Array(full.records.prefix(3)))
+        XCTAssertTrue(h.records.dropFirst(3).allSatisfy { $0.status == "not_asked" && $0.selected.isEmpty })
+        XCTAssertEqual(h.redFlags, [])
+        XCTAssertTrue(h.structuredNote.contains("ended after 3 questions"), h.structuredNote)
+        XCTAssertEqual(h.stats.acceptedFromModel + h.stats.setByHealthWorker, 3)
+    }
+
+    func testAVisitThatRunsToTheEndKeepsTheWholeHandoff() async throws {
+        let svc = try DemoService(language: "en", pauseScale: 0)
+        let full = try XCTUnwrap(svc.demoCase("Cough")).handoff
+        let start = try await svc.start(StartRequest(complaints: ["Cough"], age: 40, sex: "M",
+                                                     language: "en", includeHistory: false))
+        var done = false
+        while !done {
+            done = try await svc.confirm(sessionId: start.sessionId, request: ConfirmRequest(action: "answer", selected: [], values: [:])).done
+        }
+        let h = try await svc.handoff(sessionId: start.sessionId)
+        XCTAssertEqual(h, full)
+    }
+}

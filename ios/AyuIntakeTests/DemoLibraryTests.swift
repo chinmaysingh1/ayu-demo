@@ -22,6 +22,30 @@ final class DemoLibraryTests: XCTestCase {
         }
     }
 
+    /// Demo mode decodes a whole library when it starts (on the main actor). The largest, Marathi, must
+    /// stay quick enough not to freeze the setup screen. The time printed is the simulator's on a Mac;
+    /// an older iPhone is slower.
+    func testTheLargestLibraryDecodesQuickly() throws {
+        let url = try XCTUnwrap(Bundle.main.url(forResource: "DemoLibrary_mr", withExtension: "json"))
+        let data = try Data(contentsOf: url)
+        let start = Date()
+        _ = try JSONDecoder().decode(DemoLibrary.self, from: data)
+        let ms = Int(Date().timeIntervalSince(start) * 1000)
+        print("DEMO-LIBRARY-DECODE mr \(data.count / 1024) KB in \(ms) ms")
+        XCTAssertLessThan(ms, 1500)
+    }
+
+    /// Switching languages replaces the cached library instead of keeping every language in memory.
+    @MainActor
+    func testOnlyOneLanguageStaysDecoded() throws {
+        let en = try DemoService(language: "en", pauseScale: 0)
+        let hi = try DemoService(language: "hi", pauseScale: 0)
+        XCTAssertEqual(en.library.language, "en")
+        XCTAssertEqual(hi.library.language, "hi")
+        let enAgain = try DemoService(language: "en", pauseScale: 0)
+        XCTAssertEqual(enAgain.library.language, "en")
+    }
+
     func testEveryCaseHasAStartTurnAndAHandoff() throws {
         for lang in Self.languages {
             let lib = try load(lang)

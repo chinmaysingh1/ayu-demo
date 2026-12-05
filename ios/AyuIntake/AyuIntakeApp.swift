@@ -38,9 +38,9 @@ struct RootView: View {
                     HandoffView()
                 }
             }
-            .safeAreaInset(edge: .top, spacing: 0) {
-                PrototypeBanner(demo: vm.isDemo, recorded: vm.demoKind == "recorded")
-            }
+            // On each screen's content, not on the NavigationStack: an inset there hides the navigation
+            // bar. Pushed screens (the complaint pickers) and sheets add the banner themselves.
+            .prototypeBanner(demo: vm.isDemo, recorded: vm.demoKind == "recorded")
         }
         .sheet(isPresented: $showSettings, onDismiss: {
             Task { await vm.loadConfig() }

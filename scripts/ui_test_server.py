@@ -17,38 +17,20 @@ from __future__ import annotations
 
 import argparse
 import asyncio
-import json
 import pathlib
-import random
 import sys
 
 SERVER = pathlib.Path(__file__).resolve().parent.parent / "server"
 sys.path.insert(0, str(SERVER))
+sys.path.insert(0, str(SERVER / "tests"))
 
-import ayu_datagen as dg  # noqa: E402
-import ayu_engine as ae  # noqa: E402
 from fastapi.responses import JSONResponse  # noqa: E402
 from app.config import Settings  # noqa: E402
 from app.main import create_app  # noqa: E402
-from app.model import StubBackend  # noqa: E402
+from oracle import Oracle  # noqa: E402  (the pytest suite's stand-in model)
 
 MESSAGES = {401: "Wrong or missing API key (X-API-Key header).", 422: "option numbers must be between 1 and 3",
             503: "Model not available: still loading", 524: "A timeout occurred"}
-
-
-class Oracle(StubBackend):
-    def __init__(self):
-        super().__init__(reply=self._reply, version="ui-test oracle (no model)")
-        self.rng = random.Random(7)
-
-    def _reply(self, turn, lang, audio):
-        ex = dg.make_example(turn, lang, self.rng, i=self.rng.randrange(1000)) or \
-            dg.make_example(turn, "en", self.rng, i=self.rng.randrange(1000))
-        if ex is None:
-            return json.dumps({"transcript": "", "status": "unclear", "selected": [], "values": {},
-                               "other_findings": []})
-        utt, gold = ex
-        return ae.target_json(utt, gold["status"], gold["selected"], gold["values"], gold["other_findings"])
 
 
 def rules(path: pathlib.Path):
@@ -71,7 +53,7 @@ def main():
     settings = Settings(api_key=args.key, backend="stub", adapter_dir="", base_model="",
                         protocols_dir=args.protocols, log_dir=args.log_dir, hpi_max_tokens=100,
                         session_ttl_min=60, max_audio_bytes=4 * 1024 * 1024)
-    app = create_app(settings, backend=Oracle())
+    app = create_app(settings, backend=Oracle(version="ui-test oracle (no model)"))
 
     @app.middleware("http")
     async def faults(request, call_next):
