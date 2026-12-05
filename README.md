@@ -58,6 +58,8 @@ The model proposes, the protocol engine decides what is valid and what comes nex
 | `run_local_server.sh` | Runs the server on the Mac with a stand-in model. |
 | `print_setup_link.py` | Prints the app's setup link and QR code. |
 | `fetch_protocols.sh` | Clones the Ayu protocols at the pinned commit. |
+| `ui_test_server.py` | The API with a stand-in model and injectable faults, for iOS UI tests and screenshots. Never run it on the pod. |
+| `ios_screenshots.sh` | Runs the screenshot tour on a simulator and saves every screen and state. |
 
 ## Settings (server environment)
 
@@ -75,14 +77,32 @@ Set in `/workspace/ayu-data/env.sh` on the pod (written by `setup_pod.sh`):
 
 ## Tests
 
+**Server** (Python 3.10+, about 10 seconds; no GPU, the tests use a stand-in model that answers like a perfect model):
+
 ```bash
 cd server
 pip install -r requirements.txt -r requirements-dev.txt
 bash ../scripts/fetch_protocols.sh protocols
-python -m pytest -q
+python -m pytest -q            # the default suite
+python -m pytest -q --slow     # adds every complaint in every language to the handoff (about 9 minutes)
 ```
 
-The tests run the whole API with a stand-in model that answers like a perfect model, so they need no GPU.
+`test_v2_identity.py` pins the prompts the deployed adapter was trained on; never edit its hashes. `test_shared_modules.py` checks that `server/`, `training/` and the notebooks' `%%writefile` cells hold identical copies of the shared modules.
+
+**iOS** (Xcode 16 or newer; if `xcode-select -p` points at the Command Line Tools, put `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer` in front of each command):
+
+```bash
+# unit tests and UI tests (all in demo mode, with a stand-in microphone; about 35 to 40 minutes, about 25 of them the four-language test)
+xcodebuild test -project ios/AyuIntake.xcodeproj -scheme AyuIntake -destination 'platform=iOS Simulator,name=iPhone 17'
+
+# unit tests only (under a minute)
+xcodebuild test -project ios/AyuIntake.xcodeproj -scheme AyuIntake -destination 'platform=iOS Simulator,name=iPhone 17' -only-testing:AyuIntakeTests
+
+# screenshots of every screen and state (light or dark, any text size), into docs/screenshots/
+bash scripts/ios_screenshots.sh docs/screenshots/after "iPhone 17" dark accessibility-extra-large
+```
+
+The UI tests drive the app with Debug-only launch arguments (`ios/AyuIntake/LaunchOptions.swift`): `-demo-mode`, `-reset-settings`, `-fake-microphone`, `-fast-demo`, `-disable-animations`, and `-server URL -key KEY`. A Release build ignores them. The screenshot script also starts `scripts/ui_test_server.py`, a local copy of the API with a stand-in model and a fault file, to show the slow-network and error states (401, 422, 503, 524, 500, no connection).
 
 ## Languages
 
@@ -92,4 +112,10 @@ English, Hindi and Marathi prompts are byte-identical to the ones `lora_ayu_inta
 
 ## Status
 
-Checked in the build environment: the server test suite (including a full Spanish intake, every complaint starting in every language, and complaints added mid-visit), a full intake through the API for all 96 complaints in all four languages, byte-identical English / Hindi / Marathi behaviour after adding Spanish, a real uvicorn server decoding an AAC `.m4a` like the iPhone sends, a full scripted intake against it, every server response and the bundled demo files against the app's data models, the pod start and stop scripts (with the stub model), and the Xcode project file structure. Not checked there: compiling the Swift code (no Xcode on Linux) and the GPU model path on a real pod, which uses the same loading code as notebook 3.
+Checked on a Mac with Xcode (December 2026):
+
+- The server suite passes, including a full intake for all 96 complaints in all four languages (`--slow`).
+- The app builds with no errors or warnings, in Swift 5 mode and, as a check, in Swift 6 with complete concurrency checking.
+- The unit tests and the UI tests pass on the iOS simulator.
+
+Not checked: the GPU model path on a real pod (it uses the same loading code as notebook 3), accuracy with real voices, and behaviour on a physical iPhone (microphone, AirPods, calls). See `REPORT.md` for details and what to try on a phone.

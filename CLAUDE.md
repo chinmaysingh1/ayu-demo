@@ -21,7 +21,8 @@ Background: `docs/project_context/`. User guide: `STEPS.md`. Training: `training
 | `server/app/` | FastAPI: `main.py` (routes), `sessions.py` (state, DTOs), `catalog.py` (complaint list, fit, suggestions), `model.py` (Unsloth or stub backend), `audio.py` (ffmpeg decode), `config.py` |
 | `server/ayu_engine.py`, `ayu_datagen.py`, `ayu_infer.py`, `ayu_protocol_es.json` | Shared with the Colab training notebooks (`training/`); keep both copies identical |
 | `runpod/` | Pod setup and start/stop scripts |
-| `scripts/` | Scripted intakes against a server, demo library builder, patient scripts, latency report, Mac stub server |
+| `ios/AyuIntakeTests/`, `ios/AyuIntakeUITests/` | Unit tests (fake service, demo libraries, models) and UI tests (driven by Debug-only launch arguments in `LaunchOptions.swift`) |
+| `scripts/` | Scripted intakes against a server, demo library builder, patient scripts, latency report, Mac stub server, UI-test server (`ui_test_server.py`) and screenshot tour (`ios_screenshots.sh`) |
 | `training/` | Colab notebooks 1 to 3 (they embed the shared modules in `%%writefile` cells) |
 
 ## Commands
@@ -33,9 +34,17 @@ cd server && pip install -r requirements.txt -r requirements-dev.txt && python -
 # server with a stand-in model on this Mac (needs brew ffmpeg, Python 3.10+)
 bash scripts/run_local_server.sh
 
-# iOS build for the simulator (no signing needed)
+# slow server test: every complaint in every language to the handoff (about 9 minutes)
+cd server && python -m pytest -q --slow
+
+# iOS: if xcode-select points at the Command Line Tools, prefix with DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
+# build for the simulator (no signing needed)
 xcodebuild -project ios/AyuIntake.xcodeproj -scheme AyuIntake -destination 'generic/platform=iOS Simulator' build
-# to run it: xcrun simctl list devices available, then -destination 'platform=iOS Simulator,name=<an iPhone listed>'
+# unit tests (AyuIntakeTests) and UI tests (AyuIntakeUITests, demo mode, stand-in mic)
+xcodebuild test -project ios/AyuIntake.xcodeproj -scheme AyuIntake -destination 'platform=iOS Simulator,name=iPhone 17'
+# add -only-testing:AyuIntakeTests for the unit tests alone
+# screenshots of every screen and state
+bash scripts/ios_screenshots.sh docs/screenshots/after "iPhone 17" light large
 
 # rebuild demo mode and patient scripts after engine or DTO changes
 python scripts/make_offline_demo.py --protocols server/protocols --out ios/AyuIntake
@@ -60,8 +69,8 @@ for l in en hi mr es; do python scripts/make_patient_script.py ios/AyuIntake/Dem
 - **User-facing text and docs:** plain, peer-to-peer English with no em dashes. They should read as written by a person.
 - **Hindi, Marathi and Spanish strings** are unreviewed machine or generator output. Don't present them as reviewed.
 
-## Known gaps (as of 2 Dec 2026)
-- **Never compiled.** The Swift code has never been compiled; it was written without a Swift toolchain. Expect some compile errors on the first build.
+## Known gaps (as of 4 Dec 2026)
+- **Compiled and tested on the simulator only.** The app builds clean and its unit and UI tests pass on the iOS simulator. Nothing has run on a physical iPhone yet: the real microphone, AirPods, calls and Siri interruptions are untested.
 - **GPU path not run.** The Unsloth GPU path hasn't been run on a real pod. It uses the same loading code as notebook 3.
 - **Untrained complaints and Spanish.** The v2 adapter was trained on 28 of the 96 complaints and no Spanish; v3 (notebooks in `training/`) fixes that once trained.
 - **Fever and Headache.** Ayu v3.1 has no protocol for either, so those stay "also mentioned" findings.

@@ -35,6 +35,10 @@ Free provisioning limits to know about:
 
 If Xcode refuses to open the project (very old Xcode), make a new iOS App project in Xcode called AyuIntake (SwiftUI, Swift), delete its `ContentView.swift` and `AyuIntakeApp.swift`, drag everything inside `ios/AyuIntake/` into it, and add the keys from `ios/AyuIntake-Info.plist` and a microphone usage description in the target's **Info** tab.
 
+### Optional: run the app's tests
+
+In Xcode pick an iPhone simulator and press **⌘U**. That runs the unit tests and the UI tests, which click through whole intakes in demo mode with a stand-in microphone (about 35 to 40 minutes; the four-language test alone takes about 25). The README's Tests section has the command-line version, the server tests, and a script that takes screenshots of every screen.
+
 ---
 
 ## 2. Test the live path on your Mac for free (optional, about 10 minutes)
@@ -171,19 +175,19 @@ python scripts/make_patient_script.py ios/AyuIntake/DemoLibrary_hi.json demo/pat
 1. **New patient**: pick the patient's language (English, हिन्दी, मराठी, Español), then the main complaint from the searchable list of all 96.
    - Complaints that don't fit the patient's age or sex are marked. Picking one sets a patient it fits.
    - **Also ask about another complaint** adds more, asked in that order.
-   - Set age (0 means under 1 year) and sex, then tap **Start intake**.
+   - Set age (0 means under 1 year) and sex, then tap **Start intake** (it stays at the bottom of the screen).
 2. **Consent**: read or translate the short script (in Spanish it is shown in Spanish, with the English under it). "Patient agrees" turns on the mic. "Patient says no" runs the same questions with the mic hidden, so the health worker taps every answer.
 3. **Interview**: the question shows in the patient's language with the English underneath (the speaker button reads it aloud).
    - Tap the mic, let the patient answer, tap again to stop (30 seconds at most).
    - The model's answer comes back as highlighted chips with a sparkle, plus what it heard. Fix anything by tapping, fill or correct the value field, then **Save answer**.
-   - **Doesn't know**, **Declined** and **Skip** are recorded as different things. **End visit** marks the rest as "not asked".
+   - **Doesn't know**, **Declined** and **Skip** are recorded as different things. At the largest text sizes they share one menu (⋯) next to **Save answer**. **End visit** marks the rest as "not asked".
    - When the patient mentions another problem ("my back hurts too"), a **Patient also mentioned** card offers the matching Ayu complaint: Back pain here. Tap it (or **Add all**) and the engine asks that protocol after the current complaint's questions, in the order mentioned, before the history sections.
      - The model only reports what it heard. The engine matches it to a protocol and decides the questions; you decide whether to add it.
      - The **+** button at the top left adds any complaint by hand.
      - Ayu v3.1 has no Fever or Headache protocol, so those stay "also mentioned" findings.
    - The title shows which complaint the current question belongs to, and the header lists the visit's complaints in order.
    - Under the proposal you see model time and round-trip time for that answer.
-4. **Handoff**: red flags at the top, the structured note, **Draft the HPI with the model** (a separate request, takes up to about a minute), every answer with its status and whether the model's answer was kept, and the session stats. **Share the note** sends the text to your Mac by AirDrop for the slides.
+4. **Handoff**: red flags at the top, the structured note, **Draft the HPI with the model** (a separate request, takes up to about a minute), every answer with its status and whether the model's answer was kept, and the session stats. **Share the note** sends the text to your Mac by AirDrop for the slides. **New patient** (top right) starts over.
 
 Server-side timing for every turn goes to `/workspace/ayu-data/logs/turns.jsonl` (never the words). For the results slides:
 
