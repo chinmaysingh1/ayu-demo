@@ -52,11 +52,27 @@
 - **Confident wrong-option errors.** Fine-tuned 1.3%, baseline 3.0%.
 - **Error types.** Errors were ASR slips on short English answers, self-corrections, and paraphrased "Other" values.
 
+## v3 evaluation (7 Dec 2026, adapter `lora_ayu_intake_v3`, Colab L4)
+Trained on dataset v2.1 (93 complaints, 3 history modules, 4 languages; Ear pain, Toothache and Red eye held out). 150 random rows per split, the same rows for both models. Per-turn files and scripts: `evaluation/`.
+
+| Metric (%) | Unseen questions: base | Unseen questions: fine-tuned | Held-out protocols: base | Held-out protocols: fine-tuned |
+|---|---|---|---|---|
+| Valid JSON | 100 | 100 | 100 | 100 |
+| Status | 98.0 | 100 | 99.3 | 100 |
+| Options exact | 96.0 | 100 | 94.0 | 99.3 |
+| Values exact | 96.0 | 100 | 92.0 | 98.7 |
+| Full turn exact | 92.7 | 100 | 88.7 | 98.7 |
+| Other findings exact | 91.3 | 100 | 90.0 | 99.3 |
+
+- **Significance.** Every discordant turn favored the fine-tuned model (11/11 and 15/15); exact McNemar P < .001 for each split.
+- **Confident wrong-option errors.** Fine-tuned 0.3% (1/300), baseline 4.0% (12/300).
+- **Errors.** The fine-tuned model's 3 errors were all held-out Ear pain turns: "Other" chosen instead of "Other (describe)", "Metformin for sugar" kept as a value, and Hindi "yes" heard as "cough" and listed as a finding.
+
 ## Decisions
 - **Hosting and cost.** The fine-tuned model runs on a RunPod 24 GB GPU (RTX A5000 at about $0.27/hr is enough). The budget is about $25 of credit, plus Colab Pay As You Go for training.
 - **App.** Native SwiftUI, not Expo, because the developer has Xcode, an M4 MacBook Air and an iPhone, and no Android device. Free Apple ID signing (7-day expiry).
 - **Multi-complaint visits.** Mentioned complaints are suggested and added with one tap by the health worker, not automatically.
-- **Adapter versions.** A Spanish- and all-protocol-trained adapter is `lora_ayu_intake_v3`; v2 is kept.
+- **Adapter versions.** `lora_ayu_intake_v3`, trained on every complaint but the 3 held out and on Spanish, is the current adapter (7 Dec 2026); v2 is kept.
 - **Next step.** On-device inference (LiteRT-LM) is a stretch goal.
 - **Separate codebase, not in this repo.** Patches add a mic button to Intelehealth's own Android FHW app plus a backend microservice (`ayu-voice-demo-kit.zip`).
 

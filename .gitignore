@@ -7,3 +7,8 @@ server/logs/
 .DS_Store
 xcuserdata/
 *.xcuserstate
+
+# Adapter weights and the base tokenizer are too big for GitHub (see lora_ayu_intake_v3/README.md)
+lora_ayu_intake_*/adapter_model.safetensors
+lora_ayu_intake_*/tokenizer.json
+lora_ayu_intake_*/checkpoint-*/

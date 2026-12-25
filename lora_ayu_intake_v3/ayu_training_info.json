@@ -1,0 +1,20 @@
+{
+ "training_manifest_sha256": "a102623ddb676c1afe335684011872e07b1b486e2f825dafeee5487ad68888e7",
+ "protocol_commit": "8172eabe7381605ac401197a10a6ed99b012c42d",
+ "base_model": "unsloth/gemma-4-E4B-it",
+ "lora_r": 16,
+ "learning_rate": 0.0001,
+ "max_steps": null,
+ "languages": [
+  "en",
+  "hi",
+  "mr",
+  "es"
+ ],
+ "protocol_set": "all",
+ "holdout": [
+  "Ear pain",
+  "Toothache",
+  "Red eye"
+ ]
+}

@@ -7,6 +7,19 @@ These are the Colab notebooks and modules from the training project, updated in 
 
 The `.py` files and `ayu_protocol_es.json` are the same files the server uses (`server/`).
 
+## The trained adapter: lora_ayu_intake_v3 (7 Dec 2026)
+
+Notebook 2 trained `lora_ayu_intake_v3` with these notebooks' defaults on a Colab L4: dataset version 2.1, 12,592 training clips, 93 complaints and the 3 history modules, all four languages, with Ear pain, Toothache and Red eye held out. Its config and training record are in [`../lora_ayu_intake_v3/`](../lora_ayu_intake_v3/README.md). The dataset manifest for this build records that the pilot overlap check did not run.
+
+On the same 150 synthetic turns per split, the base model zero-shot and v3 scored:
+
+| Split | Base, full turn exact | v3, full turn exact |
+|---|---|---|
+| New questions, trained protocols | 139/150 (92.7%) | 150/150 (100%) |
+| Held-out protocols | 133/150 (88.7%) | 148/150 (98.7%) |
+
+Every discordant turn favored v3 (exact McNemar P < .001 for each split). The per-turn files and the scripts that compute these numbers are in [`../evaluation/`](../evaluation/README.md). Because this adapter kept the holdout, it has never seen the 3 held-out protocols; for an adapter you ship, set `HOLDOUT = ()` and retrain.
+
 | File | Version | What changed for Spanish |
 |---|---|---|
 | `01_protocols_and_synthetic_data.ipynb` | v2.1 | `PROTOCOL_SET = "all"` by default (every complaint). Writes `ayu_protocol_es.json` to Drive next to the modules and generates Spanish answers with two Mexican Spanish voices. Step 7 has a `LANGS` setting. The manifest records the translation file and its hash. |
@@ -55,11 +68,11 @@ The pilot evaluates Spanish too. Once you train on Spanish, report pilot Spanish
 
 ## Two ways to use Spanish
 
-1. **Keep the v2 adapter (no retraining).** The server and app already ask Spanish questions in Spanish. The v2 adapter has seen the same prompt layout in Hindi and Marathi but never Spanish wording, so this is zero-shot. Try it with `scripts/run_scripted_intake.py --lang es` before relying on it.
-2. **Train v3** (every complaint, four languages, mentioned complaints). Upload these three notebooks to Colab in place of the old ones.
+1. **Use v3 (trained; recommended).** It was trained on Spanish along with the other three languages and was fully correct on 71 of 72 Spanish test turns. To retrain it (every complaint, four languages, mentioned complaints), upload these three notebooks to Colab in place of the old ones.
    1. Run notebook 1 on a CPU runtime: about 2 to 3 hours, most of it text-to-speech.
    2. Run notebook 2 on a GPU (L4 recommended): about 1,575 training steps, roughly three times the v2 run. It saves `My Drive/ayu_gemma4/lora_ayu_intake_v3`.
    3. Download that folder as a zip, upload it to the pod and rerun `runpod/setup_pod.sh`. The setup picks the newest adapter. Then run `start_server.sh`.
+2. **Keep the v2 adapter.** The server and app ask Spanish questions in Spanish either way. The v2 adapter has seen the same prompt layout in Hindi and Marathi but never Spanish wording, so Spanish is zero-shot. Try it with `scripts/run_scripted_intake.py --lang es` before relying on it.
 
 ## Before anyone relies on the Spanish
 

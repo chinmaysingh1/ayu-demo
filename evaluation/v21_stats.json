@@ -1,0 +1,208 @@
+{
+ "rows": 15685,
+ "sections": 96,
+ "signatures": {
+  "train": 1051,
+  "val": 50,
+  "test": 102,
+  "test_unseen": 36
+ },
+ "partition_lang": {
+  "train": {
+   "en": 3153,
+   "hi": 3138,
+   "mr": 3150,
+   "es": 3153
+  },
+  "val": {
+   "en": 150,
+   "hi": 150,
+   "mr": 150,
+   "es": 150
+  },
+  "test_seen": {
+   "en": 209,
+   "hi": 208,
+   "mr": 209,
+   "es": 209
+  },
+  "test": {
+   "en": 306,
+   "hi": 306,
+   "mr": 306,
+   "es": 306
+  },
+  "test_unseen": {
+   "en": 108,
+   "hi": 108,
+   "mr": 108,
+   "es": 108
+  }
+ },
+ "status_by_partition": {
+  "train": {
+   "answered": 11132,
+   "unknown": 632,
+   "unclear": 476,
+   "declined": 354
+  },
+  "val": {
+   "answered": 544,
+   "declined": 15,
+   "unknown": 24,
+   "unclear": 17
+  },
+  "test_seen": {
+   "unknown": 36,
+   "answered": 745,
+   "unclear": 31,
+   "declined": 23
+  },
+  "test": {
+   "unknown": 51,
+   "answered": 1095,
+   "unclear": 53,
+   "declined": 25
+  },
+  "test_unseen": {
+   "declined": 11,
+   "answered": 398,
+   "unknown": 14,
+   "unclear": 9
+  }
+ },
+ "status": {
+  "answered": 13914,
+  "unknown": 757,
+  "unclear": 586,
+  "declined": 428
+ },
+ "findings_rows": 1621,
+ "config": {
+  "n_per_signature": 3,
+  "core_min_sections": 3,
+  "val_frac": 0.05,
+  "test_frac": 0.08,
+  "test_seen_frac": 0.2,
+  "p_unknown": 0.05,
+  "p_declined": 0.02,
+  "p_declined_sensitive": 0.08,
+  "p_unclear": 0.04,
+  "p_correction": 0.06,
+  "p_finding": 0.12,
+  "p_hedge": 0.25,
+  "p_range": 0.15,
+  "seed": 13,
+  "findings": "v2.1",
+  "p_second_finding": 0.3
+ },
+ "v2_config": {
+  "n_per_signature": 3,
+  "core_min_sections": 3,
+  "val_frac": 0.05,
+  "test_frac": 0.08,
+  "test_seen_frac": 0.2,
+  "p_unknown": 0.05,
+  "p_declined": 0.02,
+  "p_declined_sensitive": 0.08,
+  "p_unclear": 0.04,
+  "p_correction": 0.06,
+  "p_finding": 0.12,
+  "p_hedge": 0.25,
+  "p_range": 0.15,
+  "seed": 13,
+  "findings": "v2",
+  "p_second_finding": 0.3
+ },
+ "checks": [
+  [
+   "uid unique",
+   15685,
+   0
+  ],
+  [
+   "target JSON parses and passes the engine's validation",
+   15685,
+   0
+  ],
+  [
+   "status-specific shape (no values unless answered)",
+   15685,
+   0
+  ],
+  [
+   "transcript equals the spoken utterance, non-empty, < 300 chars",
+   15685,
+   0
+  ],
+  [
+   "prompt is exactly what build_user_text produces",
+   15685,
+   0
+  ],
+  [
+   "English rows contain no Devanagari",
+   3926,
+   0
+  ],
+  [
+   "Hindi / Marathi rows are Devanagari apart from acronyms and digits",
+   7833,
+   0
+  ],
+  [
+   "Hindi / Marathi prompts never show English text as the local question",
+   7810,
+   0
+  ],
+  [
+   "no placeholder or corrupted label text spoken",
+   15685,
+   0
+  ],
+  [
+   "unprompted finding is not one of the question's own options",
+   15685,
+   0
+  ],
+  [
+   "every signature sits in exactly one partition",
+   1239,
+   0
+  ],
+  [
+   "row partition equals its signature's assigned partition",
+   15685,
+   0
+  ],
+  [
+   "test_unseen questions never occur in a training protocol",
+   432,
+   0
+  ],
+  [
+   "no training row comes from a held-out protocol",
+   15253,
+   0
+  ],
+  [
+   "test_seen wording differs from every training row of the same question",
+   835,
+   0
+  ],
+  [
+   "Spanish rows contain no Devanagari",
+   3926,
+   0
+  ],
+  [
+   "Spanish prompts never show the English question as the Spanish one",
+   3926,
+   0
+  ]
+ ],
+ "voices_es": [
+  "es-MX-DaliaNeural",
+  "es-MX-JorgeNeural"
+ ]
+}

@@ -14,7 +14,7 @@ To have Claude Code compile, test and polish the code and app, follow [CLAUDE_CO
 iPhone (SwiftUI)  ── HTTPS, X-API-Key ──▶  RunPod pod, port 8000 (FastAPI)
   records AAC 16 kHz                         ffmpeg → 16 kHz mono
   chips to confirm / fix                      ayu_engine: protocol turns, prompts, validation, red flags
-  demo mode (no network)                      Gemma 4 E4B 4-bit + lora_ayu_intake_v2 (Unsloth)
+  demo mode (no network)                      Gemma 4 E4B 4-bit + lora_ayu_intake_v3 (Unsloth)
   "patient also mentioned" card                matches mentioned symptoms to Ayu complaints
 ```
 
@@ -45,7 +45,9 @@ The model proposes, the protocol engine decides what is valid and what comes nex
 | `runpod/` | `setup_pod.sh` (once per pod), `start_server.sh`, `serve.sh`, `stop_server.sh`. |
 | `scripts/` | Command-line tools (table below). |
 | `demo/` | `patient_scripts/<lang>/`: a printable patient script for every complaint, with an index. |
-| `training/` | The three Colab notebooks and shared modules, updated for Spanish, with a README on what changed and how to train a Spanish-aware adapter (v3). |
+| `training/` | The three Colab notebooks and shared modules. Notebook 2 trained the current adapter, `lora_ayu_intake_v3`, on 93 of the 96 complaints in all four languages (3 held out for testing). |
+| `lora_ayu_intake_v3/` | The v3 adapter's config and training record. The 147 MB weights are too big for GitHub; see its README. |
+| `evaluation/` | The v3 evaluation: every scored turn for the base and fine-tuned models, the scripts that compute the results, and the figures. |
 
 ## Scripts
 
@@ -69,7 +71,7 @@ Set in `/workspace/ayu-data/env.sh` on the pod (written by `setup_pod.sh`):
 |---|---|---|
 | `AYU_API_KEY` | random | Required in the `X-API-Key` header. |
 | `AYU_BACKEND` | `unsloth` | `stub` runs without a model (for testing). |
-| `AYU_ADAPTER_DIR` | `/workspace/ayu-data/lora_ayu_intake_v2` (or `_v3`) | Empty means the base model zero-shot. |
+| `AYU_ADAPTER_DIR` | The newest adapter `setup_pod.sh` finds, such as `/workspace/ayu-data/lora_ayu_intake_v3` | Empty means the base model zero-shot. |
 | `AYU_PROTOCOLS_DIR` | `/workspace/ayu-data/protocols` | Ayu protocols at commit 8172eab. |
 | `AYU_HPI_MAX_TOKENS` | 400 | Lower it if the HPI request hits the 100 s proxy limit. |
 | `AYU_SESSION_TTL_MIN` | 180 | Idle sessions are dropped after this. |
@@ -111,7 +113,23 @@ The UI tests drive the app with Debug-only launch arguments (`ios/AyuIntake/Laun
 
 The Ayu protocols ship English, Hindi and Marathi. Spanish wording comes from `server/ayu_protocol_es.json`, keyed by the English label. It is a machine translation that still needs native-speaker and clinical review.
 
-English, Hindi and Marathi prompts are byte-identical to the ones `lora_ayu_intake_v2` was trained on. A Spanish-trained adapter is optional; see `training/README.md`.
+English, Hindi and Marathi prompts are byte-identical to the ones both adapters were trained on. `lora_ayu_intake_v3` was also trained on Spanish, and `lora_ayu_intake_v2` never saw it.
+
+## Results (v3 adapter)
+
+The fine-tuned model was scored against the base model, zero-shot, on the same 150 synthetic turns per split (7 Dec 2026):
+
+| Split | Base model, full turn exact | v3, full turn exact |
+|---|---|---|
+| New questions, trained protocols | 139/150 (92.7%) | 150/150 (100%) |
+| Held-out protocols (Ear pain, Toothache, Red eye) | 133/150 (88.7%) | 148/150 (98.7%) |
+
+- **Paired comparison:** every discordant turn favored v3 (exact McNemar P < .001 for each split).
+- **Statuses:** v3 gave the right status on all 300 turns.
+- **Confident wrong options:** these fell from 4.0% to 0.3% of turns.
+- **By language:** v3 was fully correct on 82/82 English, 70/71 Hindi, 75/75 Marathi and 71/72 Spanish turns.
+
+All speech was synthetic, so these numbers say nothing yet about real voices or clinic noise. The per-turn files, subgroups, error list and scripts are in [`evaluation/`](evaluation/README.md).
 
 ## Status
 

@@ -1,0 +1,56 @@
+{
+ "base": {
+  "n": 300,
+  "by_mode": {
+   "multi": {
+    "n": 128,
+    "full": 114
+   },
+   "single": {
+    "n": 163,
+    "full": 150
+   },
+   "value": {
+    "n": 9,
+    "full": 8
+   }
+  },
+  "mention": {
+   "n": 27,
+   "findings_exact": 7
+  },
+  "no_mention": {
+   "n": 273,
+   "spurious_finding": 8
+  },
+  "full_strict": 272,
+  "full_lenient": 282
+ },
+ "ft": {
+  "n": 300,
+  "by_mode": {
+   "multi": {
+    "n": 128,
+    "full": 128
+   },
+   "single": {
+    "n": 163,
+    "full": 161
+   },
+   "value": {
+    "n": 9,
+    "full": 9
+   }
+  },
+  "mention": {
+   "n": 27,
+   "findings_exact": 27
+  },
+  "no_mention": {
+   "n": 273,
+   "spurious_finding": 1
+  },
+  "full_strict": 298,
+  "full_lenient": 299
+ }
+}

@@ -1,0 +1,2091 @@
+json_ok,status_ok,selection_exact,values_ok,findings_exact,lang,mode,gold_status,section,utterance,gold,raw,errors
+1,1,1,1,1,mr,multi,answered,Neck pain,रात्री घाम येणे.,"{""transcript"": ""रात्री घाम येणे."", ""status"": ""answered"", ""selected"": [9], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""रात्री घाम येणे"",
+  ""status"": ""answered"",
+  ""selected"": [
+    9
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,0,0,1,es,multi,answered,Pain in upper limb,Ninguno. También he estado vomitando.,"{""transcript"": ""Ninguno. También he estado vomitando."", ""status"": ""answered"", ""selected"": [13], ""values"": {}, ""other_findings"": [""Vomiting""]}","```json
+{
+  ""transcript"": ""Ninguno. También he estado vomitando."",
+  ""status"": ""answered"",
+  ""selected"": [
+    13,
+    12
+  ],
+  ""values"": {
+    ""12"": ""vomiting""
+  },
+  ""other_findings"": [
+    ""vomiting""
+  ]
+}
+```",an exclusive option (e.g. 'None') cannot be combined with others
+1,1,1,1,1,es,multi,answered,Back pain,"Eh, yo diría que postura.","{""transcript"": ""Eh, yo diría que postura."", ""status"": ""answered"", ""selected"": [4], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""yo diria que postura"",
+  ""status"": ""answered"",
+  ""selected"": [
+    4
+  ],
+  ""values"": {
+    ""1"": ""unknown"",
+    ""2"": ""unknown"",
+    ""3"": ""unknown"",
+    ""4"": ""unknown"",
+    ""5"": ""unknown"",
+    ""6"": ""unknown"",
+    ""7"": ""unknown""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,single,answered,Hip pain,"Well, both hips, I think.","{""transcript"": ""Well, both hips, I think."", ""status"": ""answered"", ""selected"": [3], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""Well, both hips I think."",
+  ""status"": ""answered"",
+  ""selected"": [
+    3
+  ],
+  ""values"": {
+    ""1"": ""Left hip"",
+    ""2"": ""Right hip"",
+    ""3"": ""Both hips""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,multi,answered,Stridor,"हम्म, मुझे लगता है, मुंह से सांस लेना और सीने में दर्द।","{""transcript"": ""हम्म, मुझे लगता है, मुंह से सांस लेना और सीने में दर्द।"", ""status"": ""answered"", ""selected"": [3, 9], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""हम्मा मुझे लगता है मुंह से सांस लेना और सीने में दर्द"",
+  ""status"": ""answered"",
+  ""selected"": [
+    3,
+    9
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,multi,unknown,Skin rash,"No estoy seguro, no sabría decirle.","{""transcript"": ""No estoy seguro, no sabría decirle."", ""status"": ""unknown"", ""selected"": [], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""No estoy seguro, no sabría decirle."",
+  ""status"": ""unknown"",
+  ""selected"": [],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,multi,answered,Pain in upper limb,"Umm, none.","{""transcript"": ""Umm, none."", ""status"": ""answered"", ""selected"": [8], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""um nun"",
+  ""status"": ""answered"",
+  ""selected"": [
+    8
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,multi,unclear,Irregular periods,"¿Me lo repite, por favor?","{""transcript"": ""¿Me lo repite, por favor?"", ""status"": ""unclear"", ""selected"": [], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""Me lo repite, por favor"",
+  ""status"": ""unclear"",
+  ""selected"": [],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,multi,answered,Ringing in ear,"जी, कान में दर्द।","{""transcript"": ""जी, कान में दर्द।"", ""status"": ""answered"", ""selected"": [5], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""जी कान में दर्द"",
+  ""status"": ""answered"",
+  ""selected"": [
+    5
+  ],
+  ""values"": {
+    ""1"": ""none"",
+    ""2"": ""none"",
+    ""3"": ""none"",
+    ""4"": ""none"",
+    ""5"": ""yes"",
+    ""6"": ""none"",
+    ""7"": ""none"",
+    ""8"": ""none"",
+    ""9"": ""none"",
+    ""10"": ""none""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,single,unknown,Muscle weakness (paralysis),I don't remember.,"{""transcript"": ""I don't remember."", ""status"": ""unknown"", ""selected"": [], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""I don't remember."",
+  ""status"": ""unknown"",
+  ""selected"": [],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,value,answered,Social & Family History,"10 किंवा 11 महिन्यांपासून, डॉक्टर.","{""transcript"": ""10 किंवा 11 महिन्यांपासून, डॉक्टर."", ""status"": ""answered"", ""selected"": [1], ""values"": {""1"": ""10-11 months""}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""दहाकिंवा अकरा महिन्यांपासून"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""10 or 11 months""
+  },
+  ""other_findings"": []
+}
+```",
+1,0,1,1,1,hi,single,unknown,Elbow pain,पता नहीं।,"{""transcript"": ""पता नहीं।"", ""status"": ""unknown"", ""selected"": [8], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""पता नहीं"",
+  ""status"": ""answered"",
+  ""selected"": [
+    8
+  ],
+  ""values"": {
+    ""8"": ""Don't know""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,single,answered,Stridor,"Suddenly, doctor.","{""transcript"": ""Suddenly, doctor."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""Suddenly, doctor."",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Suddenly""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,single,answered,Difficulty swallowing,"Pues, dolor intermitente, doctor.","{""transcript"": ""Pues, dolor intermitente, doctor."", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""pues dolor intermitente doctor"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""1"": ""Constant pain (Dolor constante)"",
+    ""2"": ""Intermittent pain (comes & goes) (Dolor intermitente (va y viene))""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,single,answered,Hoarseness of voice,I'd say morning.,"{""transcript"": ""I'd say morning."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""I'd say morning"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Morning""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,single,answered,Difficulty swallowing,Yo diría que dolor constante. También tengo tos.,"{""transcript"": ""Yo diría que dolor constante. También tengo tos."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": [""Cough""]}","```json
+{
+  ""transcript"": ""Yo de dia que dolor constante. También tengo tos."",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Constant pain (Dolor constante)""
+  },
+  ""other_findings"": [
+    ""cough""
+  ]
+}
+```",
+1,1,1,1,1,en,single,answered,Dark urine,I'd say foul smell.,"{""transcript"": ""I'd say foul smell."", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""I'd say foul smell"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""1"": ""Normal"",
+    ""2"": ""Foul smell"",
+    ""3"": ""Sweet smell"",
+    ""4"": ""Fishy smell"",
+    ""5"": ""Musty smell"",
+    ""6"": ""Don't know""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,multi,answered,Eye pain,"Pues, disminución de la vista.","{""transcript"": ""Pues, disminución de la vista."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""pues disminución de la vista."",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Decreased vision (Disminución de la vista)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,single,answered,Tiredness,"Eh, empeorando, doctor.","{""transcript"": ""Eh, empeorando, doctor."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""eh empeorando doctor"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Worsening (Empeorando)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,single,answered,Difficulty swallowing,I'd say recurrent.,"{""transcript"": ""I'd say recurrent."", ""status"": ""answered"", ""selected"": [3], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""I'd say recurrent"",
+  ""status"": ""answered"",
+  ""selected"": [
+    3
+  ],
+  ""values"": {
+    ""1"": ""Increasing"",
+    ""2"": ""Decreasing"",
+    ""3"": ""Recurrent"",
+    ""4"": ""No change""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,single,answered,Itching of skin,Yo diría que en todo el cuerpo.,"{""transcript"": ""Yo diría que en todo el cuerpo."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""Yo diría que en todo el cuerpo."",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""All over body (En todo el cuerpo)""
+  },
+  ""other_findings"": []
+}
+```",
+1,0,1,1,1,es,single,unknown,Dark urine,"No estoy seguro, no sabría decirle.","{""transcript"": ""No estoy seguro, no sabría decirle."", ""status"": ""unknown"", ""selected"": [6], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""No estoy seguro, no sabría decirle."",
+  ""status"": ""answered"",
+  ""selected"": [
+    6
+  ],
+  ""values"": {
+    ""1"": ""Normal"",
+    ""2"": ""Foul smell (Mal olor)"",
+    ""3"": ""Sweet smell (Olor dulce)"",
+    ""4"": ""Fishy smell (Olor a pescado)"",
+    ""5"": ""Musty smell (Olor a humedad)"",
+    ""6"": ""Don't know (No sabe)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,single,answered,Constipation,कडक.,"{""transcript"": ""कडक."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""कडक"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Hard""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,multi,unclear,Jaw pain,क्या?,"{""transcript"": ""क्या?"", ""status"": ""unclear"", ""selected"": [], ""values"": {}, ""other_findings"": []}","{""transcript"": ""क्या"", ""status"": ""unclear"", ""selected"": [], ""values"": {}, ""other_findings"": []}",
+1,1,1,1,1,mr,single,answered,Parotid swelling,"बघा, मान, डॉक्टर.","{""transcript"": ""बघा, मान, डॉक्टर."", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""बघा मान डॉक्टर"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""2"": ""Neck""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,single,unknown,Wrist pain,आठवत नाही.,"{""transcript"": ""आठवत नाही."", ""status"": ""unknown"", ""selected"": [], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""आठवत नाही"",
+  ""status"": ""unknown"",
+  ""selected"": [],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,multi,unclear,Dark urine,My son brought me here.,"{""transcript"": ""My son brought me here."", ""status"": ""unclear"", ""selected"": [], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""My son brought me here."",
+  ""status"": ""unclear"",
+  ""selected"": [],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,single,answered,Muscle pain,"जी, बाएं।","{""transcript"": ""जी, बाएं।"", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""जी बाएं"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Left""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,single,answered,Painful swallowing,Recurrent.,"{""transcript"": ""Recurrent."", ""status"": ""answered"", ""selected"": [3], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""recurrent"",
+  ""status"": ""answered"",
+  ""selected"": [
+    3
+  ],
+  ""values"": {
+    ""1"": ""Increasing"",
+    ""2"": ""Decreasing"",
+    ""3"": ""Recurrent"",
+    ""4"": ""No change""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,multi,unclear,Jaundice,Mi hijo fue el que me trajo.,"{""transcript"": ""Mi hijo fue el que me trajo."", ""status"": ""unclear"", ""selected"": [], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""Mi hijo fue el que me trajo."",
+  ""status"": ""unclear"",
+  ""selected"": [],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,multi,unknown,Dry skin,No lo sé.,"{""transcript"": ""No lo sé."", ""status"": ""unknown"", ""selected"": [], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""No lo sé."",
+  ""status"": ""unknown"",
+  ""selected"": [],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,single,answered,Vomiting,"जी, जोर से।","{""transcript"": ""जी, जोर से।"", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""जी, जोर से।"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Forceful (जोर से)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,multi,answered,Painful swallowing,आम्ल घशा-तोंडात येणे आणि तोंडात पांढरे ठिपके.,"{""transcript"": ""आम्ल घशा-तोंडात येणे आणि तोंडात पांढरे ठिपके."", ""status"": ""answered"", ""selected"": [7, 8], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""आम्ल घशात तोंडात येणे आणि तोंडात पांढरे ठिपके"",
+  ""status"": ""answered"",
+  ""selected"": [
+    7,
+    8
+  ],
+  ""values"": {
+    ""7"": ""Acid reflux"",
+    ""8"": ""White patches in mouth""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,multi,answered,Swelling,"Pues, axila y ingle, doctor.","{""transcript"": ""Pues, axila y ingle, doctor."", ""status"": ""answered"", ""selected"": [12, 19], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""pues axila y ingle doctor"",
+  ""status"": ""answered"",
+  ""selected"": [
+    12,
+    19
+  ],
+  ""values"": {
+    ""12"": ""Underarm"",
+    ""19"": ""Groin""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,single,answered,Hip pain,"बायां कूल्हा। नहीं, माफ़ कीजिए, दोनों कूल्हे।","{""transcript"": ""बायां कूल्हा। नहीं, माफ़ कीजिए, दोनों कूल्हे।"", ""status"": ""answered"", ""selected"": [3], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""बाया कूल्हा. नहीं, माफ़ कीजिए, दोनों कूल्हे है।"",
+  ""status"": ""answered"",
+  ""selected"": [
+    3
+  ],
+  ""values"": {
+    ""1"": ""Left hip (बायां कूल्हा)"",
+    ""2"": ""Right hip (दाहिना कूल्हा)"",
+    ""3"": ""Both hips (दोनों कूल्हे)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,multi,answered,Burns,"जखमांमधून पू वाहणे, असं वाटतं.","{""transcript"": ""जखमांमधून पू वाहणे, असं वाटतं."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""जखमांमधून पू वाहणे असं वाटतं"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Yes""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,single,answered,Vomiting,"6 वेळा आणि त्यापेक्षा जास्त, असं वाटतं.","{""transcript"": ""6 वेळा आणि त्यापेक्षा जास्त, असं वाटतं."", ""status"": ""answered"", ""selected"": [3], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""सहा वेआ आणि त्यापेक्षा जास्त असे वाटतं"",
+  ""status"": ""answered"",
+  ""selected"": [
+    3
+  ],
+  ""values"": {
+    ""1"": ""Once or twice (एकदा किंवा दोनदा)"",
+    ""2"": ""3 to 5 times (3 ते 5 वेळा)"",
+    ""3"": ""6 times and above (6 वेळा आणि त्यापेक्षा जास्त)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,single,answered,Ankle swelling,"देखिए, टखने के जोड़ पर मोड़ना।","{""transcript"": ""देखिए, टखने के जोड़ पर मोड़ना।"", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""देखिए टखने के जोड़ पर मोड़ना"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Bending at ankle joint (टखने के जोड़ पर मोड़ना)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,single,answered,Dark urine,Siempre.,"{""transcript"": ""Siempre."", ""status"": ""answered"", ""selected"": [5], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""siempre"",
+  ""status"": ""answered"",
+  ""selected"": [
+    5
+  ],
+  ""values"": {
+    ""1"": ""Morning (Mañana)"",
+    ""2"": ""Afternoon (Tarde)"",
+    ""3"": ""Evening (Atardecer)"",
+    ""4"": ""Night (Noche)"",
+    ""5"": ""Always (Siempre)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,multi,answered,Oral ulcer,"None, doctor.","{""transcript"": ""None, doctor."", ""status"": ""answered"", ""selected"": [11], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""nun doctor"",
+  ""status"": ""answered"",
+  ""selected"": [
+    11
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,single,answered,Absence of menstruation,"Umm, yes.","{""transcript"": ""Umm, yes."", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""um yes"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""1"": ""Not applicable"",
+    ""2"": ""Yes"",
+    ""3"": ""No""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,single,answered,Slow healing wound,"Umm, yes, doctor.","{""transcript"": ""Umm, yes, doctor."", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""um yes doctor"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""1"": ""No"",
+    ""2"": ""Yes""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,multi,answered,Jaw pain,Yo diría que hinchazón delante del oído.,"{""transcript"": ""Yo diría que hinchazón delante del oído."", ""status"": ""answered"", ""selected"": [9], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""Yo diría que hinchazón delante del oído."",
+  ""status"": ""answered"",
+  ""selected"": [
+    9
+  ],
+  ""values"": {
+    ""1"": ""unknown"",
+    ""2"": ""unknown"",
+    ""3"": ""unknown"",
+    ""4"": ""unknown"",
+    ""5"": ""unknown"",
+    ""6"": ""unknown"",
+    ""7"": ""unknown"",
+    ""8"": ""unknown"",
+    ""9"": ""unknown"",
+    ""10"": ""unknown""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,multi,unclear,Eye pain,काय?,"{""transcript"": ""काय?"", ""status"": ""unclear"", ""selected"": [], ""values"": {}, ""other_findings"": []}","{""transcript"": ""काय"", ""status"": ""unclear"", ""selected"": [], ""values"": {}, ""other_findings"": []}",
+1,1,1,1,1,mr,multi,answered,Jaundice,"अं, स्नायू दुखणे, असं वाटतं.","{""transcript"": ""अं, स्नायू दुखणे, असं वाटतं."", ""status"": ""answered"", ""selected"": [3], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""स्नायू दुखणे असं वाटतं"",
+  ""status"": ""answered"",
+  ""selected"": [
+    3
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,0,mr,multi,answered,Burns,सुजलेले ओठ आणि श्वास लागणे धाप लागणे आणि आघात झाल्याचा इतिहास पूर्वघटना. पोट पण दुखतं.,"{""transcript"": ""सुजलेले ओठ आणि श्वास लागणे धाप लागणे आणि आघात झाल्याचा इतिहास पूर्वघटना. पोट पण दुखतं."", ""status"": ""answered"", ""selected"": [3, 6, 7], ""values"": {}, ""other_findings"": [""Abdominal pain""]}","```json
+{
+  ""transcript"": ""सुजलेले ओठ आणि श्वास लागणे धाप लागणे आणि आघात झाल्याचा इतिहास पूर्वघटना ओठ पण दुखतं"",
+  ""status"": ""answered"",
+  ""selected"": [
+    3,
+    6,
+    7
+  ],
+  ""values"": {
+    ""3"": ""Swollen lips"",
+    ""6"": ""Shortness of breath"",
+    ""7"": ""History of trauma""
+  },
+  ""other_findings"": [
+    ""Lips pain""
+  ]
+}
+```",
+1,1,1,1,1,mr,multi,answered,Double vision,"अं, गिळण्यास त्रास होणे, डॉक्टर.","{""transcript"": ""अं, गिळण्यास त्रास होणे, डॉक्टर."", ""status"": ""answered"", ""selected"": [4], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""आणि घेण्यास त्रास होणे"",
+  ""status"": ""answered"",
+  ""selected"": [
+    4
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,value,answered,Past Medical History,Yo diría que hace 11 horas.,"{""transcript"": ""Yo diría que hace 11 horas."", ""status"": ""answered"", ""selected"": [1], ""values"": {""1"": ""11 hours""}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""yo diria que hace once horas"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""11 hours""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,single,answered,Elbow pain,Dolor que se dispara.,"{""transcript"": ""Dolor que se dispara."", ""status"": ""answered"", ""selected"": [7], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""dolor que se dispara"",
+  ""status"": ""answered"",
+  ""selected"": [
+    7
+  ],
+  ""values"": {
+    ""1"": ""Burning pain (Dolor ardiente)"",
+    ""2"": ""Sharp pain (Dolor agudo)"",
+    ""3"": ""Stabbing pain (Dolor punzante)"",
+    ""4"": ""Pressure pain (Dolor a la presión)"",
+    ""5"": ""Dull aching pain (Dolor sordo)"",
+    ""6"": ""Throbbing pain (Dolor pulsátil)"",
+    ""7"": ""Shooting pain (Dolor que se dispara)"",
+    ""8"": ""Don't know (No sabe)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,single,answered,Eye pain,"मला वाटतं, डोळ्याची शस्त्रक्रिया.","{""transcript"": ""मला वाटतं, डोळ्याची शस्त्रक्रिया."", ""status"": ""answered"", ""selected"": [4], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""मला वाटतं डोळ्याची शस्त्रक्रिया"",
+  ""status"": ""answered"",
+  ""selected"": [
+    4
+  ],
+  ""values"": {
+    ""1"": ""None (काहीही नाही)"",
+    ""2"": ""Eye injury (डोळ्याला इजा)"",
+    ""3"": ""Foreign body (बाह्य वस्तू)"",
+    ""4"": ""Eye surgery (डोळ्याची शस्त्रक्रिया)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,multi,unknown,Difficulty swallowing,पता नहीं।,"{""transcript"": ""पता नहीं।"", ""status"": ""unknown"", ""selected"": [], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""पता नहीं।"",
+  ""status"": ""unknown"",
+  ""selected"": [],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,0,mr,multi,answered,Vertigo,"काहीही नाही, असं वाटतं. पायांना सूज पण आहे. कंबर पण दुखते.","{""transcript"": ""काहीही नाही, असं वाटतं. पायांना सूज पण आहे. कंबर पण दुखते."", ""status"": ""answered"", ""selected"": [9], ""values"": {}, ""other_findings"": [""Leg swelling"", ""Back pain""]}","```json
+{
+  ""transcript"": ""काहीही नाही असं वाटतं पायांना सूज पण आहे कंबर पण दुखते"",
+  ""status"": ""answered"",
+  ""selected"": [
+    9
+  ],
+  ""values"": {},
+  ""other_findings"": [
+    ""swelling in legs"",
+    ""back pain""
+  ]
+}
+```",
+1,1,1,1,1,hi,single,answered,Painful urination,"जी, अंत में।","{""transcript"": ""जी, अंत में।"", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""जी अंत में"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""1"": ""At the begining"",
+    ""2"": ""At the end"",
+    ""3"": ""Throughout""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,single,answered,Dark urine,"अं, दुपारी, असं वाटतं.","{""transcript"": ""अं, दुपारी, असं वाटतं."", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""दुपारी असं वाटतं"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""1"": ""Morning (सकाळी)"",
+    ""2"": ""Afternoon (दुपारी)"",
+    ""3"": ""Evening (संध्याकाळी)"",
+    ""4"": ""Night (रात्री)"",
+    ""5"": ""Always (नेहमी)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,single,answered,Cough,"अं, जास्त.","{""transcript"": ""अं, जास्त."", ""status"": ""answered"", ""selected"": [3], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""जास्त"",
+  ""status"": ""answered"",
+  ""selected"": [
+    3
+  ],
+  ""values"": {
+    ""1"": ""Scanty (Small) (कमी)"",
+    ""2"": ""Moderate (मध्यम)"",
+    ""3"": ""Large (Copious) (जास्त (प्रचंड))""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,multi,answered,Jaundice,"उलट्या होणे आणि छातीत जळजळ, डॉक्टर.","{""transcript"": ""उलट्या होणे आणि छातीत जळजळ, डॉक्टर."", ""status"": ""answered"", ""selected"": [2, 4], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""उलट्या होणे आणि छातीत जळजळ डॉक्टर"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2,
+    4
+  ],
+  ""values"": {
+    ""1"": ""no"",
+    ""2"": ""yes"",
+    ""3"": ""no"",
+    ""4"": ""yes"",
+    ""5"": ""no"",
+    ""6"": ""no"",
+    ""7"": ""no"",
+    ""8"": ""no"",
+    ""9"": ""no"",
+    ""10"": ""no"",
+    ""11"": ""no""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,single,answered,Stridor,"बघा, हळूहळू, डॉक्टर.","{""transcript"": ""बघा, हळूहळू, डॉक्टर."", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""बघा हळू हळू डॉक्टर"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""2"": ""Slowly""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,multi,answered,Skin rash,"खाजवणे आणि धूळ आणि उन्हात गेल्याने, असं वाटतं.","{""transcript"": ""खाजवणे आणि धूळ आणि उन्हात गेल्याने, असं वाटतं."", ""status"": ""answered"", ""selected"": [1, 3, 4], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""खाजवणे आणि धूळ आणि उन्हात गेल्याने असे वाटतं"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1,
+    3,
+    4
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,multi,answered,Dark urine,"अतिसार, डॉक्टर.","{""transcript"": ""अतिसार, डॉक्टर."", ""status"": ""answered"", ""selected"": [3], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""अतिसार डॉक्टर"",
+  ""status"": ""answered"",
+  ""selected"": [
+    3
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,0,0,hi,multi,answered,Irregular periods,"देखिए, माहवारी से पहले तनाव और अन्य, कुछ अलग है, समझा नहीं सकते, डॉक्टर साहब।","{""transcript"": ""देखिए, माहवारी से पहले तनाव और अन्य, कुछ अलग है, समझा नहीं सकते, डॉक्टर साहब।"", ""status"": ""answered"", ""selected"": [4, 5], ""values"": {""5"": ""Something else, not clearly described""}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""dekhi mahwari se pehle tanav aur anya kuch alag hai samjha nahi sakte doctor sahab"",
+  ""status"": ""answered"",
+  ""selected"": [
+    4,
+    5
+  ],
+  ""values"": {
+    ""5"": ""other""
+  },
+  ""other_findings"": [
+    ""other""
+  ]
+}
+```",
+1,1,1,1,1,en,single,unknown,Vomiting,"I'm not sure, I don't know.","{""transcript"": ""I'm not sure, I don't know."", ""status"": ""unknown"", ""selected"": [], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""I'm not sure, I don't know."",
+  ""status"": ""unknown"",
+  ""selected"": [],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,single,answered,Incontinence of urine,"तीन आणि त्यापेक्षा जास्त, असं वाटतं.","{""transcript"": ""तीन आणि त्यापेक्षा जास्त, असं वाटतं."", ""status"": ""answered"", ""selected"": [3], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""तीन आणि त्यापेक्षा जास्त असं वाटतं"",
+  ""status"": ""answered"",
+  ""selected"": [
+    3
+  ],
+  ""values"": {
+    ""1"": ""Once (एकदा)"",
+    ""2"": ""Twice (दोनदा)"",
+    ""3"": ""Three & above (तीन आणि त्यापेक्षा जास्त)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,multi,unknown,Depressed mood,पता नहीं।,"{""transcript"": ""पता नहीं।"", ""status"": ""unknown"", ""selected"": [], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""पता नहीं"",
+  ""status"": ""unknown"",
+  ""selected"": [],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,single,answered,Vomiting,"एक या दो बार, डॉक्टर साहब। गर्दन में भी दर्द है।","{""transcript"": ""एक या दो बार, डॉक्टर साहब। गर्दन में भी दर्द है।"", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": [""Neck pain""]}","```json
+{
+  ""transcript"": ""एक या दो बार डॉक्टर साहब गर्दन में भी दर्द है"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Once or twice""
+  },
+  ""other_findings"": [
+    ""neck pain""
+  ]
+}
+```",
+1,1,1,1,1,es,multi,answered,Jaw pain,"Eh, encías que sangran, creo.","{""transcript"": ""Eh, encías que sangran, creo."", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""Encías que sangran, creo."",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""2"": ""Yes""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,multi,answered,Vertigo,"Lying down, doctor.","{""transcript"": ""Lying down, doctor."", ""status"": ""answered"", ""selected"": [3], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""lying down doctor"",
+  ""status"": ""answered"",
+  ""selected"": [
+    3
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,0,mr,multi,answered,Dry skin,"बघा, ठराविक औषधे आणि घाम येणे, डॉक्टर. खोकला पण आहे.","{""transcript"": ""बघा, ठराविक औषधे आणि घाम येणे, डॉक्टर. खोकला पण आहे."", ""status"": ""answered"", ""selected"": [1, 7], ""values"": {}, ""other_findings"": [""Cough""]}","```json
+{
+  ""transcript"": ""ठराविक औषधे आणि घाम येणे डॉक्टर."",
+  ""status"": ""answered"",
+  ""selected"": [
+    1,
+    7
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,single,answered,Vomiting,"जी, 6 बार या उससे ज्यादा।","{""transcript"": ""जी, 6 बार या उससे ज्यादा।"", ""status"": ""answered"", ""selected"": [3], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""जी छह बार या उससे ज्यादा"",
+  ""status"": ""answered"",
+  ""selected"": [
+    3
+  ],
+  ""values"": {
+    ""3"": ""6 times and above""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,value,answered,Social & Family History,"हम्म, मुझे लगता है, लगभग 10।","{""transcript"": ""हम्म, मुझे लगता है, लगभग 10।"", ""status"": ""answered"", ""selected"": [1], ""values"": {""1"": ""about 10""}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""हम्म मुझे लगता है लगभग 10"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""about 10""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,single,unknown,Incontinence of urine,I don't remember.,"{""transcript"": ""I don't remember."", ""status"": ""unknown"", ""selected"": [], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""I don't remember"",
+  ""status"": ""unknown"",
+  ""selected"": [],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,multi,answered,Painful swallowing,"Pues, no, no tengo nada de esto.","{""transcript"": ""Pues, no, no tengo nada de esto."", ""status"": ""answered"", ""selected"": [10], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""pues no no tengo nada de esto"",
+  ""status"": ""answered"",
+  ""selected"": [
+    10
+  ],
+  ""values"": {
+    ""1"": ""none"",
+    ""2"": ""none"",
+    ""3"": ""none"",
+    ""4"": ""none"",
+    ""5"": ""none"",
+    ""6"": ""none"",
+    ""7"": ""none"",
+    ""8"": ""none"",
+    ""9"": ""none"",
+    ""10"": ""none""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,single,answered,Dark urine,"मला वाटतं, नेहमी.","{""transcript"": ""मला वाटतं, नेहमी."", ""status"": ""answered"", ""selected"": [5], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""मला वाटतं नेहमी"",
+  ""status"": ""answered"",
+  ""selected"": [
+    5
+  ],
+  ""values"": {
+    ""1"": ""Morning (सकाळी)"",
+    ""2"": ""Afternoon (दुपारी)"",
+    ""3"": ""Evening (संध्याकाळी)"",
+    ""4"": ""Night (रात्री)"",
+    ""5"": ""Always (नेहमी)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,single,answered,Menstrual & Obstetric History,"Eh, no, doctor.","{""transcript"": ""Eh, no, doctor."", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""e no doctor"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""1"": ""Sí (primer embarazo, primigesta)"",
+    ""2"": ""No (multigesta)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,multi,answered,Jaundice,"Heartburn, doctor.","{""transcript"": ""Heartburn, doctor."", ""status"": ""answered"", ""selected"": [4], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""heartburn doctor"",
+  ""status"": ""answered"",
+  ""selected"": [
+    4
+  ],
+  ""values"": {
+    ""1"": ""none"",
+    ""2"": ""none"",
+    ""3"": ""none"",
+    ""4"": ""yes"",
+    ""5"": ""none"",
+    ""6"": ""none"",
+    ""7"": ""none"",
+    ""8"": ""none"",
+    ""9"": ""none"",
+    ""10"": ""none"",
+    ""11"": ""none""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,value,answered,Past Medical History,"Umm, about 8 years.","{""transcript"": ""Umm, about 8 years."", ""status"": ""answered"", ""selected"": [1], ""values"": {""1"": ""about 8 years""}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""am about eight years"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""about 8 years""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,multi,answered,Eye pain,"हम्म, इनमें से कोई नहीं है।","{""transcript"": ""हम्म, इनमें से कोई नहीं है।"", ""status"": ""answered"", ""selected"": [9], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""हम इनमें से कोई नहीं है।"",
+  ""status"": ""answered"",
+  ""selected"": [
+    9
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,single,answered,Incontinence of urine,"दोनदा, असं वाटतं.","{""transcript"": ""दोनदा, असं वाटतं."", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""दोनदा असं वाटतं"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""1"": ""Once (एकदा)"",
+    ""2"": ""Twice (दोनदा)"",
+    ""3"": ""Three & above (तीन आणि त्यापेक्षा जास्त)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,single,answered,Double vision,"हम्म, मुझे लगता है, सिर की चोट।","{""transcript"": ""हम्म, मुझे लगता है, सिर की चोट।"", ""status"": ""answered"", ""selected"": [4], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""हाँ मुझे लगता है सिर की चोट"",
+  ""status"": ""answered"",
+  ""selected"": [
+    4
+  ],
+  ""values"": {
+    ""4"": ""Head injury""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,multi,answered,Double vision,"देखिए, कोई नहीं।","{""transcript"": ""देखिए, कोई नहीं।"", ""status"": ""answered"", ""selected"": [15], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""देखिए कोई नहीं"",
+  ""status"": ""answered"",
+  ""selected"": [
+    15
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,single,unknown,Double vision,No me acuerdo.,"{""transcript"": ""No me acuerdo."", ""status"": ""unknown"", ""selected"": [], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""No me acuerdo."",
+  ""status"": ""unknown"",
+  ""selected"": [],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,single,answered,Back pain,"सतत होणारी मंद वेदना, असं वाटतं.","{""transcript"": ""सतत होणारी मंद वेदना, असं वाटतं."", ""status"": ""answered"", ""selected"": [4], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""सत होणारी मंद वेदना असं वाटतं"",
+  ""status"": ""answered"",
+  ""selected"": [
+    4
+  ],
+  ""values"": {
+    ""1"": ""Burning pain (वेदनेत होणारी जळजळ)"",
+    ""2"": ""Sharp pain (टोचल्यासारखी वेदना)"",
+    ""3"": ""Tearing pain (असह्य वेदना)"",
+    ""4"": ""Dull aching pain (सतत होणारी मंद वेदना)"",
+    ""5"": ""Don't know (माहिती नाही)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,single,answered,Hip pain,"हम्म, मुझे लगता है, बायां कूल्हा।","{""transcript"": ""हम्म, मुझे लगता है, बायां कूल्हा।"", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""हम्मा मुझे लगता है बाया कूल्हा"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Left hip (बायां कूल्हा)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,0,hi,multi,answered,Ringing in ear,"हम्म, जी, बार-बार गिरना। गर्दन में भी दर्द है। दूसरे जोड़ों में भी दर्द है।","{""transcript"": ""हम्म, जी, बार-बार गिरना। गर्दन में भी दर्द है। दूसरे जोड़ों में भी दर्द है।"", ""status"": ""answered"", ""selected"": [9], ""values"": {}, ""other_findings"": [""Neck pain"", ""Joint pain""]}","```json
+{
+  ""transcript"": ""हम्मा जी बार बार गिरना गर्दन में भी दर्द है दूसरे जोड़ों में भी दर्द है"",
+  ""status"": ""answered"",
+  ""selected"": [
+    9
+  ],
+  ""values"": {
+    ""9"": ""Frequent falls""
+  },
+  ""other_findings"": [
+    ""neck pain"",
+    ""pain in other joints""
+  ]
+}
+```",
+1,1,1,1,1,es,single,answered,Chest tightness,Yo diría que no.,"{""transcript"": ""Yo diría que no."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""Yo diría que no."",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""No""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,single,answered,Dark urine,"हम्म, मुझे लगता है, सुबह।","{""transcript"": ""हम्म, मुझे लगता है, सुबह।"", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""हम्म, मुझे लगता है सुबह"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Morning (सुबह)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,single,declined,Difficulty breathing,I'd rather not say.,"{""transcript"": ""I'd rather not say."", ""status"": ""declined"", ""selected"": [], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""I'd rather not say."",
+  ""status"": ""declined"",
+  ""selected"": [],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,single,answered,Difficulty swallowing,"अं, वाढत आहे, असं वाटतं.","{""transcript"": ""अं, वाढत आहे, असं वाटतं."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""आण वाढत आहे असं वाटतं"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Increasing""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,multi,answered,Back pain,"बघा, खोकणे, असं वाटतं.","{""transcript"": ""बघा, खोकणे, असं वाटतं."", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""बघा खोकणे असं वाटतं"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""1"": """",
+    ""2"": ""Coughing (खोकणे)"",
+    ""3"": """",
+    ""4"": """",
+    ""5"": """",
+    ""6"": """",
+    ""7"": """"
+  },
+  ""other_findings"": []
+}
+```",
+1,0,0,0,1,hi,multi,answered,Vertigo,"जी, आराम और अन्य, कुछ अलग है, समझा नहीं सकते।","{""transcript"": ""जी, आराम और अन्य, कुछ अलग है, समझा नहीं सकते।"", ""status"": ""answered"", ""selected"": [1, 8], ""values"": {""8"": ""Something else, not clearly described""}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""जी आराम और अन्य कुछ अलग है समझा नहीं सकते"",
+  ""status"": ""unclear"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```","with status unclear, selected must be empty"
+1,1,1,1,1,es,multi,answered,Oedema,"Dolor de espalda, creo.","{""transcript"": ""Dolor de espalda, creo."", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""dolor de espalda, creo"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,multi,answered,Swelling,विश्रांती आणि विशिष्ट औषधे. कंबर पण दुखते.,"{""transcript"": ""विश्रांती आणि विशिष्ट औषधे. कंबर पण दुखते."", ""status"": ""answered"", ""selected"": [1, 7], ""values"": {}, ""other_findings"": [""Back pain""]}","```json
+{
+  ""transcript"": ""विश्रांती आणि विशिष्ट औषधे"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1,
+    7
+  ],
+  ""values"": {
+    ""7"": ""certain medication""
+  },
+  ""other_findings"": [
+    ""back pain""
+  ]
+}
+```",
+1,1,1,1,1,en,single,answered,Hoarseness of voice,"Well, I'd say slowly.","{""transcript"": ""Well, I'd say slowly."", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""well i'd say slowly"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""1"": ""Suddenly"",
+    ""2"": ""Slowly""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,multi,answered,Swelling,"Ice pack and certain medication, doctor.","{""transcript"": ""Ice pack and certain medication, doctor."", ""status"": ""answered"", ""selected"": [2, 7], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""Ice pack and certain medication, doctor."",
+  ""status"": ""answered"",
+  ""selected"": [
+    2,
+    7
+  ],
+  ""values"": {
+    ""7"": ""certain medication""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,single,answered,Eye pain,Foreign body.,"{""transcript"": ""Foreign body."", ""status"": ""answered"", ""selected"": [3], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""foreign body"",
+  ""status"": ""answered"",
+  ""selected"": [
+    3
+  ],
+  ""values"": {
+    ""1"": ""None"",
+    ""2"": ""Eye injury"",
+    ""3"": ""Foreign body"",
+    ""4"": ""Eye surgery""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,single,answered,Ear discharge,"बघा, मला वाटतं, वास नाही.","{""transcript"": ""बघा, मला वाटतं, वास नाही."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""बघा, मला वाटतं वास नाही."",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""No smell""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,value,answered,Social & Family History,"10, डॉक्टर.","{""transcript"": ""10, डॉक्टर."", ""status"": ""answered"", ""selected"": [1], ""values"": {""1"": ""10""}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""दहा डॉक्टर"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""10""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,multi,answered,Pain in upper limb,"श्वास घेण्यास त्रास होणे आणि वजन कमी होणे, असं वाटतं.","{""transcript"": ""श्वास घेण्यास त्रास होणे आणि वजन कमी होणे, असं वाटतं."", ""status"": ""answered"", ""selected"": [6, 8], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""श्वास घेण्यास त्रास होणे आणि वजन कमी होणे"",
+  ""status"": ""answered"",
+  ""selected"": [
+    6,
+    8
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,0,1,es,value,answered,Past Medical History,"Desde hace 3 días, creo.","{""transcript"": ""Desde hace 3 días, creo."", ""status"": ""answered"", ""selected"": [1], ""values"": {""1"": ""3 days""}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""Desde hace tres días, creo."",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""about 3 days""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,single,answered,Hip pain,"Eh, dolor intermitente, creo.","{""transcript"": ""Eh, dolor intermitente, creo."", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""e dolor intermitente, creo."",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""2"": ""Intermittent pain (comes & goes)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,single,unknown,Painful urination,No me acuerdo.,"{""transcript"": ""No me acuerdo."", ""status"": ""unknown"", ""selected"": [], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""No me acuerdo."",
+  ""status"": ""unknown"",
+  ""selected"": [],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,single,declined,Slow healing wound,I don't want to answer that.,"{""transcript"": ""I don't want to answer that."", ""status"": ""declined"", ""selected"": [], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""I don't want to answer that."",
+  ""status"": ""declined"",
+  ""selected"": [],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,0,es,single,answered,Muscle pain,"Derecho, creo. También se me hinchan las piernas.","{""transcript"": ""Derecho, creo. También se me hinchan las piernas."", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": [""Leg swelling""]}","```json
+{
+  ""transcript"": ""Derecho, creo. También se me hinchan las piernas."",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""1"": ""Left (Izquierdo)"",
+    ""2"": ""Right (Derecho)"",
+    ""3"": ""Both sides (Ambos lados)""
+  },
+  ""other_findings"": [
+    ""swollen legs""
+  ]
+}
+```",
+1,1,1,1,1,en,single,answered,Cough,"Umm, causing incontinence, I think.","{""transcript"": ""Umm, causing incontinence, I think."", ""status"": ""answered"", ""selected"": [4], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""um causing incontinence i think"",
+  ""status"": ""answered"",
+  ""selected"": [
+    4
+  ],
+  ""values"": {
+    ""1"": ""Mild"",
+    ""2"": ""Affecting work"",
+    ""3"": ""Disturbing sleep"",
+    ""4"": ""Causing incontinence""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,multi,answered,Jaundice,"मुझे लगता है, कोई नहीं।","{""transcript"": ""मुझे लगता है, कोई नहीं।"", ""status"": ""answered"", ""selected"": [11], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""मुझे लगता है कोई नहीं।"",
+  ""status"": ""answered"",
+  ""selected"": [
+    11
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,0,0,1,mr,multi,unknown,Depressed mood,नक्की माहीत नाही.,"{""transcript"": ""नक्की माहीत नाही."", ""status"": ""unknown"", ""selected"": [], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""नक्की माहित नाही"",
+  ""status"": ""unknown"",
+  ""selected"": [
+    5
+  ],
+  ""values"": {
+    ""1"": ""Morning (सकाळी)"",
+    ""2"": ""Afternoon (दुपारी)"",
+    ""3"": ""Evening (संध्याकाळी)"",
+    ""4"": ""Night (रात्री)"",
+    ""5"": ""None of these (यापैकी काहीही नाही)""
+  },
+  ""other_findings"": []
+}
+```","with status unknown, only a ""Don't know"" option may be selected (got [5])"
+1,1,1,1,1,en,multi,answered,Skin rash,"Well, dust, I think.","{""transcript"": ""Well, dust, I think."", ""status"": ""answered"", ""selected"": [3], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""dust i think"",
+  ""status"": ""answered"",
+  ""selected"": [
+    3
+  ],
+  ""values"": {
+    ""3"": ""dust""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,0,en,value,answered,Social & Family History,"Well, I'd say 1. I feel weak. My skin itches too.","{""transcript"": ""Well, I'd say 1. I feel weak. My skin itches too."", ""status"": ""answered"", ""selected"": [1], ""values"": {""1"": ""1""}, ""other_findings"": [""Weakness"", ""Itching of skin""]}","```json
+{
+  ""transcript"": ""Well, I'd say one. I feel weak. My skin itches too."",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""1""
+  },
+  ""other_findings"": [
+    ""feels weak"",
+    ""skin itches""
+  ]
+}
+```",
+1,1,1,1,1,en,multi,answered,Leg pain,"Well, I'd say redness and deformity and stiffness.","{""transcript"": ""Well, I'd say redness and deformity and stiffness."", ""status"": ""answered"", ""selected"": [2, 3, 4], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""well i'd say redness and deformity and stiffness"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2,
+    3,
+    4
+  ],
+  ""values"": {
+    ""1"": ""Swelling"",
+    ""2"": ""Redness"",
+    ""3"": ""Deformity"",
+    ""4"": ""Stiffness"",
+    ""5"": ""None""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,multi,answered,Double vision,"जी, वजन घटना।","{""transcript"": ""जी, वजन घटना।"", ""status"": ""answered"", ""selected"": [12], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""जी वजन घटना"",
+  ""status"": ""answered"",
+  ""selected"": [
+    12
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,multi,answered,Eye pain,"कोई नहीं, डॉक्टर साहब।","{""transcript"": ""कोई नहीं, डॉक्टर साहब।"", ""status"": ""answered"", ""selected"": [9], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""कोई नहीं डॉक्टर साहब"",
+  ""status"": ""answered"",
+  ""selected"": [
+    9
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,single,answered,Ankle swelling,"Al estirar el tobillo, doctor.","{""transcript"": ""Al estirar el tobillo, doctor."", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""al estirar el tobillo, doctor."",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""1"": ""Bending at ankle joint (Al doblar el tobillo)"",
+    ""2"": ""Stretching ankle joint (Al estirar el tobillo)"",
+    ""3"": ""Standing position (Al estar de pie)"",
+    ""4"": ""None (Ninguno)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,single,answered,Hip pain,"देखिए, कभी आने वाला और कभी जाने वाला दर्द, डॉक्टर साहब।","{""transcript"": ""देखिए, कभी आने वाला और कभी जाने वाला दर्द, डॉक्टर साहब।"", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""देखिए कभी आने वाला और कभी जाने वाला दर्द डॉक्टर साहब"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""1"": ""Constant pain (लगातार दर्द)"",
+    ""2"": ""Intermittent pain (comes & goes) (कभी आने वाला और कभी जाने वाला दर्द)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,multi,answered,Depressed mood,"Eh, atardecer, doctor.","{""transcript"": ""Eh, atardecer, doctor."", ""status"": ""answered"", ""selected"": [3], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""a atardecer, doctor."",
+  ""status"": ""answered"",
+  ""selected"": [
+    3
+  ],
+  ""values"": {
+    ""1"": ""None"",
+    ""2"": ""None"",
+    ""3"": ""Evening"",
+    ""4"": ""None"",
+    ""5"": ""None""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,single,answered,Elbow pain,"बघा, दबाव वेदना, डॉक्टर.","{""transcript"": ""बघा, दबाव वेदना, डॉक्टर."", ""status"": ""answered"", ""selected"": [4], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""बघा, दाब वेदना डॉक्टर."",
+  ""status"": ""answered"",
+  ""selected"": [
+    4
+  ],
+  ""values"": {
+    ""4"": ""Pressure pain""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,multi,answered,Nasal congestion,"हम्म, जी, थकान।","{""transcript"": ""हम्म, जी, थकान।"", ""status"": ""answered"", ""selected"": [7], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""अम्मा जी थकान"",
+  ""status"": ""answered"",
+  ""selected"": [
+    7
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,single,answered,Dizziness,"No, I think.","{""transcript"": ""No, I think."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""No, I think"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""No""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,multi,answered,Painful periods,"उभे, असं वाटतं.","{""transcript"": ""उभे, असं वाटतं."", ""status"": ""answered"", ""selected"": [5], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""उभे असं वाटतं"",
+  ""status"": ""answered"",
+  ""selected"": [
+    5
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,multi,unknown,Difficulty swallowing,No me acuerdo.,"{""transcript"": ""No me acuerdo."", ""status"": ""unknown"", ""selected"": [], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""No me acuerdo."",
+  ""status"": ""unknown"",
+  ""selected"": [],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,single,answered,Elbow pain,चुभने जैसा दर्द।,"{""transcript"": ""चुभने जैसा दर्द।"", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""चुभने जैसा दर्द"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""1"": ""Burning pain (जलन जैसा दर्द)"",
+    ""2"": ""Sharp pain (चुभने जैसा दर्द)"",
+    ""3"": ""Stabbing pain (तीव्र चुभने वाला दर्द)"",
+    ""4"": ""Pressure pain (दबाव वाला दर्द)"",
+    ""5"": ""Dull aching pain (धीमा-धीमा दर्द)"",
+    ""6"": ""Throbbing pain (धड़कता हुआ दर्द)"",
+    ""7"": ""Shooting pain (अचानक तेज दर्द)"",
+    ""8"": ""Don't know (पता नहीं)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,multi,answered,Bloating,"बघा, अस्वस्थता आणि घट्टपणा, डॉक्टर.","{""transcript"": ""बघा, अस्वस्थता आणि घट्टपणा, डॉक्टर."", ""status"": ""answered"", ""selected"": [2, 4], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""बघा अस्वस्थता आणि घट्टपणा डॉक्टर"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2,
+    4
+  ],
+  ""values"": {
+    ""1"": ""Fullness (गच्चपणा)"",
+    ""2"": ""Discomfort (अस्वस्थता)"",
+    ""3"": ""Distention (ताणल्यासारखे वाटणे)"",
+    ""4"": ""Tightness (घट्टपणा)"",
+    ""5"": ""Don't know (माहिती नाही)"",
+    ""6"": ""None of these (यापैकी काहीही नाही)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,value,answered,Past Medical History,"Eh, yo diría que de 3 a 4 meses.","{""transcript"": ""Eh, yo diría que de 3 a 4 meses."", ""status"": ""answered"", ""selected"": [1], ""values"": {""1"": ""3-4 months""}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""yo diria que de tres a cuatro meses"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""3 to 4 months""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,0,0,en,multi,answered,Urinary frequency,"Well, certain foods, it is worse in the evening, I think.","{""transcript"": ""Well, certain foods, it is worse in the evening, I think."", ""status"": ""answered"", ""selected"": [4], ""values"": {""4"": ""Worse in the evening""}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""certain foods"",
+  ""status"": ""answered"",
+  ""selected"": [
+    4
+  ],
+  ""values"": {
+    ""4"": ""certain foods""
+  },
+  ""other_findings"": [
+    ""worsens in the evening""
+  ]
+}
+```",
+1,1,1,1,1,mr,multi,answered,Ankle swelling,"अं, पायाच्या सांध्याला सूज येणे, असं वाटतं.","{""transcript"": ""अं, पायाच्या सांध्याला सूज येणे, असं वाटतं."", ""status"": ""answered"", ""selected"": [7], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""आं, पायाच्या सांध्याला सूज येणे असं वाटतं"",
+  ""status"": ""answered"",
+  ""selected"": [
+    7
+  ],
+  ""values"": {
+    ""7"": ""Swelling of toe joints""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,multi,answered,Depressed mood,"Anxiety, I think.","{""transcript"": ""Anxiety, I think."", ""status"": ""answered"", ""selected"": [5], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""anxiety i think"",
+  ""status"": ""answered"",
+  ""selected"": [
+    5
+  ],
+  ""values"": {
+    ""1"": ""none"",
+    ""2"": ""none"",
+    ""3"": ""none"",
+    ""4"": ""none"",
+    ""5"": ""yes"",
+    ""6"": ""none""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,0,1,0,en,multi,answered,Double vision,Palpitations. My stomach hurts too. I also get short of breath.,"{""transcript"": ""Palpitations. My stomach hurts too. I also get short of breath."", ""status"": ""answered"", ""selected"": [10], ""values"": {}, ""other_findings"": [""Abdominal pain"", ""Difficulty breathing""]}","```json
+{
+  ""transcript"": ""Palpitations. My stomach hurts too. I also get short of breath."",
+  ""status"": ""answered"",
+  ""selected"": [
+    10,
+    7,
+    14
+  ],
+  ""values"": {
+    ""14"": ""stomach hurts""
+  },
+  ""other_findings"": [
+    ""short of breath""
+  ]
+}
+```",
+1,1,1,1,1,hi,value,answered,Past Medical History,"मुझे लगता है, 12 घंटों से।","{""transcript"": ""मुझे लगता है, 12 घंटों से।"", ""status"": ""answered"", ""selected"": [1], ""values"": {""1"": ""12 hours""}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""मुझे लगता है 12 घंटों से।"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""12 hours""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,0,hi,single,answered,Depressed mood,"मुझे लगता है, कोई बदलाव नहीं। दूसरे जोड़ों में भी दर्द है।","{""transcript"": ""मुझे लगता है, कोई बदलाव नहीं। दूसरे जोड़ों में भी दर्द है।"", ""status"": ""answered"", ""selected"": [4], ""values"": {}, ""other_findings"": [""Joint pain""]}","```json
+{
+  ""transcript"": ""मुझे लगता है कोई बदलाव नहीं। दूसरे जोड़ों में भी दर्द है।"",
+  ""status"": ""answered"",
+  ""selected"": [
+    4
+  ],
+  ""values"": {
+    ""1"": ""Increasing (बढ़ता हुआ)"",
+    ""2"": ""Decreasing (घटता हुआ)"",
+    ""3"": ""Recurrent (बार-बार होना)"",
+    ""4"": ""No change (कोई बदलाव नहीं)""
+  },
+  ""other_findings"": [
+    ""pain in other joints""
+  ]
+}
+```",
+1,1,1,1,1,en,multi,unknown,Nasal congestion,I don't remember.,"{""transcript"": ""I don't remember."", ""status"": ""unknown"", ""selected"": [], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""I don't remember"",
+  ""status"": ""unknown"",
+  ""selected"": [],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,multi,answered,Depressed mood,Noche.,"{""transcript"": ""Noche."", ""status"": ""answered"", ""selected"": [4], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""noche"",
+  ""status"": ""answered"",
+  ""selected"": [
+    4
+  ],
+  ""values"": {
+    ""1"": ""None"",
+    ""2"": ""None"",
+    ""3"": ""None"",
+    ""4"": ""Yes"",
+    ""5"": ""None""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,multi,answered,Back pain,"Umm, I'd say lifting objects.","{""transcript"": ""Umm, I'd say lifting objects."", ""status"": ""answered"", ""selected"": [3], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""I'd say lifting objects."",
+  ""status"": ""answered"",
+  ""selected"": [
+    3
+  ],
+  ""values"": {
+    ""1"": """",
+    ""2"": """",
+    ""3"": ""Lifting objects"",
+    ""4"": """",
+    ""5"": """",
+    ""6"": """",
+    ""7"": """"
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,0,mr,multi,answered,Ankle swelling,"ताणता येत नाही, डॉक्टर. पोट पण दुखतं.","{""transcript"": ""ताणता येत नाही, डॉक्टर. पोट पण दुखतं."", ""status"": ""answered"", ""selected"": [7], ""values"": {}, ""other_findings"": [""Abdominal pain""]}","```json
+{
+  ""transcript"": ""ताणता येत नाही डॉक्टर पोट पण दुखतं"",
+  ""status"": ""answered"",
+  ""selected"": [
+    7
+  ],
+  ""values"": {
+    ""1"": ""no"",
+    ""2"": ""no"",
+    ""3"": ""no"",
+    ""4"": ""no"",
+    ""5"": ""no"",
+    ""6"": ""no"",
+    ""7"": ""yes"",
+    ""8"": ""no""
+  },
+  ""other_findings"": [
+    ""stomach pain""
+  ]
+}
+```",
+1,1,1,1,1,en,single,declined,Dry mouth,I'd rather not say.,"{""transcript"": ""I'd rather not say."", ""status"": ""declined"", ""selected"": [], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""I'd rather not say."",
+  ""status"": ""declined"",
+  ""selected"": [],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,single,answered,Double vision,कोणताही नाही.,"{""transcript"": ""कोणताही नाही."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""कोढही नाही"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,multi,answered,Depressed mood,"Umm, low mood, I think.","{""transcript"": ""Umm, low mood, I think."", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""um low mood i think"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""1"": ""no"",
+    ""2"": ""yes"",
+    ""3"": ""no"",
+    ""4"": ""no"",
+    ""5"": ""no"",
+    ""6"": ""no""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,multi,answered,Ringing in ear,"No, no tengo nada de esto.","{""transcript"": ""No, no tengo nada de esto."", ""status"": ""answered"", ""selected"": [10], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""No, no tengo nada de esto."",
+  ""status"": ""answered"",
+  ""selected"": [
+    10
+  ],
+  ""values"": {
+    ""1"": ""no"",
+    ""2"": ""no"",
+    ""3"": ""no"",
+    ""4"": ""no"",
+    ""5"": ""no"",
+    ""6"": ""no"",
+    ""7"": ""no"",
+    ""8"": ""no"",
+    ""9"": ""no"",
+    ""10"": ""yes""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,multi,answered,Dry skin,"Supuración, doctor.","{""transcript"": ""Supuración, doctor."", ""status"": ""answered"", ""selected"": [8], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""supuración, doctor."",
+  ""status"": ""answered"",
+  ""selected"": [
+    8
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,0,hi,multi,answered,Burns,"मुझे लगता है, सांस लेने में कठिनाई।","{""transcript"": ""मुझे लगता है, सांस लेने में कठिनाई।"", ""status"": ""answered"", ""selected"": [6], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""मुझे लगता है सांस लेने में कठिनाई"",
+  ""status"": ""answered"",
+  ""selected"": [
+    6
+  ],
+  ""values"": {
+    ""1"": ""unknown"",
+    ""2"": ""unknown"",
+    ""3"": ""unknown"",
+    ""4"": ""unknown"",
+    ""5"": ""unknown"",
+    ""6"": ""unknown"",
+    ""7"": ""unknown"",
+    ""8"": ""unknown""
+  },
+  ""other_findings"": [
+    ""shortness of breath""
+  ]
+}
+```",
+1,1,0,1,0,es,multi,answered,Ankle swelling,"No puede caminar y no puede estirarlo, doctor. También me mareo. También me dan dolores de cabeza.","{""transcript"": ""No puede caminar y no puede estirarlo, doctor. También me mareo. También me dan dolores de cabeza."", ""status"": ""answered"", ""selected"": [2, 7], ""values"": {}, ""other_findings"": [""Dizziness"", ""Headache""]}","```json
+{
+  ""transcript"": ""No puede caminar y no puede estirarlo, doctor. También me mareo. También me dan dolores de cabeza."",
+  ""status"": ""answered"",
+  ""selected"": [
+    1,
+    7
+  ],
+  ""values"": {
+    ""1"": ""Walking with a limp (Cojea al caminar)"",
+    ""2"": ""Unable to walk (No puede caminar)"",
+    ""3"": ""Unable to run (No puede correr)"",
+    ""4"": ""Unable to climb (No puede subir)"",
+    ""5"": ""Unable to bear weight (No puede apoyar el peso)"",
+    ""6"": ""Unable to fold (No puede doblarlo)"",
+    ""7"": ""Unable to stretch (No puede estirarlo)"",
+    ""8"": ""None (Ninguno)""
+  },
+  ""other_findings"": [
+    ""dizziness"",
+    ""headaches""
+  ]
+}
+```",
+1,1,1,1,1,es,multi,answered,Vertigo,"Pues, dormir, creo.","{""transcript"": ""Pues, dormir, creo."", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""pues dormir creo"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,multi,answered,Painful periods,दबाव.,"{""transcript"": ""दबाव."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""दबाव"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,multi,answered,Dark urine,"मुझे लगता है, कुछ खाद्य पदार्थ।","{""transcript"": ""मुझे लगता है, कुछ खाद्य पदार्थ।"", ""status"": ""answered"", ""selected"": [4], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""मुझे लगता है कुछ खाद्य पदार्थ"",
+  ""status"": ""answered"",
+  ""selected"": [
+    4
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,single,answered,Chest tightness,"Sí... bueno, en realidad no.","{""transcript"": ""Sí... bueno, en realidad no."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""Si, bueno, en realidad no."",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""No""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,single,answered,Elbow pain,"जळजळ वेदना, डॉक्टर.","{""transcript"": ""जळजळ वेदना, डॉक्टर."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""जळजळ वेदना डॉक्टर"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Burning pain (जळजळ वेदना)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,single,answered,Constipation,कठोर के बाद दस्त ढीला मल।,"{""transcript"": ""कठोर के बाद दस्त ढीला मल।"", ""status"": ""answered"", ""selected"": [4], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""कठोर के बाद दस्त ढीला मल"",
+  ""status"": ""answered"",
+  ""selected"": [
+    4
+  ],
+  ""values"": {
+    ""1"": ""Hard (कठोर)"",
+    ""2"": ""Soft (नरम)"",
+    ""3"": ""Lumpy (गाँठदार)"",
+    ""4"": ""Hard followed by loose stools (कठोर के बाद दस्त/ ढीला मल)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,0,1,1,hi,multi,answered,Irregular periods,"अधिक माहवारी और माहवारी में ऐंठन और माहवारी से पहले तनाव, डॉक्टर साहब। खांसी भी है।","{""transcript"": ""अधिक माहवारी और माहवारी में ऐंठन और माहवारी से पहले तनाव, डॉक्टर साहब। खांसी भी है।"", ""status"": ""answered"", ""selected"": [2, 3, 4], ""values"": {}, ""other_findings"": [""Cough""]}","```json
+{
+  ""transcript"": ""अधिक माहवारी और माहवारी में ऐंठन और माहवारी से पहले तनाव डॉक्टर साहब खांसी भी है"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2,
+    3,
+    4,
+    5
+  ],
+  ""values"": {
+    ""5"": ""cough""
+  },
+  ""other_findings"": [
+    ""cough""
+  ]
+}
+```",
+1,1,1,1,1,es,multi,answered,Missed period,Vómitos.,"{""transcript"": ""Vómitos."", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""Vómitos"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,single,answered,Painful swallowing,"मुझे लगता है, घटता हुआ।","{""transcript"": ""मुझे लगता है, घटता हुआ।"", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""मुझे लगता है घटता हुआ।"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""1"": ""Increasing (बढ़ता हुआ)"",
+    ""2"": ""Decreasing (घटता हुआ)"",
+    ""3"": ""Recurrent (बार-बार होना)"",
+    ""4"": ""No change (कोई बदलाव नहीं)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,single,answered,Double vision,"Eh, yo diría que horizontal.","{""transcript"": ""Eh, yo diría que horizontal."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""yo diria que horizontal"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Horizontal (side by side)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,multi,answered,Slow healing wound,"Pues, úlceras en las piernas.","{""transcript"": ""Pues, úlceras en las piernas."", ""status"": ""answered"", ""selected"": [3], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""pues úlceras en las piernas"",
+  ""status"": ""answered"",
+  ""selected"": [
+    3
+  ],
+  ""values"": {
+    ""1"": ""none"",
+    ""2"": ""none"",
+    ""3"": ""yes"",
+    ""4"": ""none"",
+    ""5"": ""none"",
+    ""6"": ""none"",
+    ""7"": ""none"",
+    ""8"": ""none"",
+    ""9"": ""none"",
+    ""10"": ""none""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,single,answered,Parotid swelling,"बघा, मला वाटतं, अचानक.","{""transcript"": ""बघा, मला वाटतं, अचानक."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""बघा मला वाटतं अचानक"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Suddenly (अचानक)""
+  },
+  ""other_findings"": []
+}
+```",

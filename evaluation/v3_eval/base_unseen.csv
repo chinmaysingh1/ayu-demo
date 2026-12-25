@@ -1,0 +1,2127 @@
+json_ok,status_ok,selection_exact,values_ok,findings_exact,lang,mode,gold_status,section,utterance,gold,raw,errors
+1,1,1,1,1,hi,single,answered,Toothache,"हम्म, मुझे लगता है, सिर।","{""transcript"": ""हम्म, मुझे लगता है, सिर।"", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""हाँ मुझे लगता है सिर"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,single,answered,Red eye,"एलर्जी उत्पन्न करने वाले तत्वों के संपर्क में आने के बाद, डॉक्टर साहब।","{""transcript"": ""एलर्जी उत्पन्न करने वाले तत्वों के संपर्क में आने के बाद, डॉक्टर साहब।"", ""status"": ""answered"", ""selected"": [3], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""एलर्जी उत्पन्न करने वाले तत्वों के संपर्क में आने के बाद डॉक्टर साहब"",
+  ""status"": ""answered"",
+  ""selected"": [
+    3
+  ],
+  ""values"": {
+    ""1"": ""Morning (सुबह)"",
+    ""2"": ""Evening (शाम)"",
+    ""3"": ""After exposure to allergens (एलर्जी उत्पन्न करने वाले तत्वों के संपर्क में आने के बाद)"",
+    ""4"": ""None (कोई नहीं)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,single,answered,Toothache,Yo diría que lesión.,"{""transcript"": ""Yo diría que lesión."", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""Yo diría que lesión."",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""1"": ""None (Ninguno)"",
+    ""2"": ""Injury (Lesión)"",
+    ""3"": ""Dental procedure (Tratamiento dental)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,single,answered,Ear pain,दोन्ही कान.,"{""transcript"": ""दोन्ही कान."", ""status"": ""answered"", ""selected"": [3], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""दोन्ही कान"",
+  ""status"": ""answered"",
+  ""selected"": [
+    3
+  ],
+  ""values"": {
+    ""1"": ""Left ear"",
+    ""2"": ""Right ear"",
+    ""3"": ""Both ears""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,multi,answered,Ear pain,"Well, None of those, no.","{""transcript"": ""Well, None of those, no."", ""status"": ""answered"", ""selected"": [11], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""well none of those no"",
+  ""status"": ""answered"",
+  ""selected"": [
+    11
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,single,answered,Toothache,Yo diría que noche.,"{""transcript"": ""Yo diría que noche."", ""status"": ""answered"", ""selected"": [4], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""Yo diria que noche."",
+  ""status"": ""answered"",
+  ""selected"": [
+    4
+  ],
+  ""values"": {
+    ""1"": ""Morning (Mañana)"",
+    ""2"": ""Afternoon (Tarde)"",
+    ""3"": ""Evening (Atardecer)"",
+    ""4"": ""Night (Noche)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,single,answered,Toothache,"मला वाटतं, येतो आणि जातो.","{""transcript"": ""मला वाटतं, येतो आणि जातो."", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""मला वाटतं येतो आणि जातो."",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""1"": ""Constant (स्थिर)"",
+    ""2"": ""Intermittent (comes & goes) (मधूनमधून (येतो आणि जातो))""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,single,answered,Toothache,"चोट, डॉक्टर साहब।","{""transcript"": ""चोट, डॉक्टर साहब।"", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""चोट डॉक्टर साहब"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""1"": ""None (कोई नहीं)"",
+    ""2"": ""Injury (चोट)"",
+    ""3"": ""Dental procedure (दंत (चिकित्सा) प्रक्रिया)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,single,answered,Red eye,"मुझे लगता है, कोई बदलाव नहीं।","{""transcript"": ""मुझे लगता है, कोई बदलाव नहीं।"", ""status"": ""answered"", ""selected"": [4], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""मुझे लगता है कोई बदलाव नहीं।"",
+  ""status"": ""answered"",
+  ""selected"": [
+    4
+  ],
+  ""values"": {
+    ""1"": ""Increasing (बढ़ रहा है)"",
+    ""2"": ""Decreasing (घट रहा है)"",
+    ""3"": ""Recurrent (बार-बार)"",
+    ""4"": ""No change (कोई बदलाव नहीं)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,single,answered,Ear pain,No.,"{""transcript"": ""No."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""No"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""No""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,single,answered,Toothache,"जी, आता-जाता है।","{""transcript"": ""जी, आता-जाता है।"", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""जी आता जाता है।"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""2"": ""Intermittent (comes & goes) (रुक-रुक कर (आता-जाता है))""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,single,answered,Toothache,"देखिए, अचानक तेज दर्द।","{""transcript"": ""देखिए, अचानक तेज दर्द।"", ""status"": ""answered"", ""selected"": [3], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""देखिए अचानक तेज दर्द"",
+  ""status"": ""answered"",
+  ""selected"": [
+    3
+  ],
+  ""values"": {
+    ""1"": ""Sharp pain (चुभने वाला दर्द)"",
+    ""2"": ""Pressure pain (दबाव वाला दर्द)"",
+    ""3"": ""Shooting pain (अचानक तेज दर्द)"",
+    ""4"": ""Stabbing pain (चीरे जैसा दर्द)"",
+    ""5"": ""Burning pain (जलन वाला दर्द)"",
+    ""6"": ""Dull aching pain (धीमा दर्द)"",
+    ""7"": ""Throbbing pain (धड़कने वाला दर्द)"",
+    ""8"": ""Don't know (पता नहीं)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,multi,answered,Toothache,Ninguno.,"{""transcript"": ""Ninguno."", ""status"": ""answered"", ""selected"": [11], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""Ninguno."",
+  ""status"": ""answered"",
+  ""selected"": [
+    11
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,0,0,1,hi,single,answered,Ear pain,"दांत... असल में, सिर।","{""transcript"": ""दांत... असल में, सिर।"", ""status"": ""answered"", ""selected"": [4], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""दांत असल में सिर"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2,
+    4
+  ],
+  ""values"": {
+    ""1"": ""Mouth"",
+    ""2"": ""Teeth"",
+    ""3"": ""Face"",
+    ""4"": ""Head"",
+    ""5"": ""Neck"",
+    ""6"": ""Throat""
+  },
+  ""other_findings"": []
+}
+```",this question takes exactly one option
+1,1,1,1,1,mr,single,answered,Toothache,"अं, सकाळ, असं वाटतं.","{""transcript"": ""अं, सकाळ, असं वाटतं."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""सकाळ असं वाटतं"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Morning (सकाळ)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,multi,answered,Ear pain,"Tragar, doctor.","{""transcript"": ""Tragar, doctor."", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""tragar doctor"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,0,1,en,single,answered,Ear pain,"Yes, amlodipine for BP, doctor.","{""transcript"": ""Yes, amlodipine for BP, doctor."", ""status"": ""answered"", ""selected"": [2], ""values"": {""2"": ""Amlodipine""}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""Yes, amlodipine for bp, doctor."",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""2"": ""amlodipine for bp""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,multi,answered,Red eye,"फोटोफोबिया, डॉक्टर.","{""transcript"": ""फोटोफोबिया, डॉक्टर."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""फोटोफोबिया डॉक्टर"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""yes""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,single,answered,Red eye,"None, I think.","{""transcript"": ""None, I think."", ""status"": ""answered"", ""selected"": [4], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""nun i think"",
+  ""status"": ""answered"",
+  ""selected"": [
+    4
+  ],
+  ""values"": {
+    ""1"": ""Morning"",
+    ""2"": ""Evening"",
+    ""3"": ""After exposure to allergens"",
+    ""4"": ""None""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,multi,answered,Ear pain,"None, doctor.","{""transcript"": ""None, doctor."", ""status"": ""answered"", ""selected"": [10], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""nun doctor"",
+  ""status"": ""answered"",
+  ""selected"": [
+    10
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,single,answered,Red eye,"मुझे लगता है, अचानक।","{""transcript"": ""मुझे लगता है, अचानक।"", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""मुझे लगता है अचानक"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Suddenly (अचानक)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,multi,answered,Red eye,"Well, blurring of vision.","{""transcript"": ""Well, blurring of vision."", ""status"": ""answered"", ""selected"": [3], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""blurring of vision"",
+  ""status"": ""answered"",
+  ""selected"": [
+    3
+  ],
+  ""values"": {
+    ""1"": """",
+    ""2"": """",
+    ""3"": ""blurring of vision"",
+    ""4"": """",
+    ""5"": """",
+    ""6"": """",
+    ""7"": """",
+    ""8"": """",
+    ""9"": """"
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,multi,answered,Ear pain,"अं, कानाच्या पाळीला सूज, डॉक्टर.","{""transcript"": ""अं, कानाच्या पाळीला सूज, डॉक्टर."", ""status"": ""answered"", ""selected"": [3], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""कानाच्या पाळीला सूज डॉक्टर"",
+  ""status"": ""answered"",
+  ""selected"": [
+    3
+  ],
+  ""values"": {
+    ""3"": ""Swelling of earlobe""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,0,1,1,mr,single,answered,Toothache,"वाढत आहे. नाही, चुकलं, आवर्ती.","{""transcript"": ""वाढत आहे. नाही, चुकलं, आवर्ती."", ""status"": ""answered"", ""selected"": [3], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""वाढत आहे."",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Increasing""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,multi,answered,Red eye,"Well, resting the eyes and eye drops, doctor.","{""transcript"": ""Well, resting the eyes and eye drops, doctor."", ""status"": ""answered"", ""selected"": [1, 3], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""Well, resting the eyes and eye drops, doctor."",
+  ""status"": ""answered"",
+  ""selected"": [
+    1,
+    3
+  ],
+  ""values"": {
+    ""1"": ""Resting the eyes"",
+    ""2"": ""Cold compresses"",
+    ""3"": ""Eye drops"",
+    ""4"": ""None""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,0,1,mr,single,answered,Toothache,"मला वाटतं, होय, बीपीसाठी अॅम्लोडिपिन.","{""transcript"": ""मला वाटतं, होय, बीपीसाठी अॅम्लोडिपिन."", ""status"": ""answered"", ""selected"": [2], ""values"": {""2"": ""Amlodipine""}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""मला वाटतं होय बीपी साठी आयमलोडिप"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""2"": ""I amlodipine for BP""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,0,0,0,hi,single,answered,Ear pain,"हम्म, अन्य, घर का काम ठीक से नहीं हो पाता।","{""transcript"": ""हम्म, अन्य, घर का काम ठीक से नहीं हो पाता।"", ""status"": ""answered"", ""selected"": [2], ""values"": {""2"": ""Hard to do housework""}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""हम्म अन्य घर का काम ठीक से नहीं हो पाता"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Other""
+  },
+  ""other_findings"": [
+    ""cannot do household chores properly""
+  ]
+}
+```",
+1,1,1,1,1,en,single,answered,Toothache,"Umm, suddenly, I think.","{""transcript"": ""Umm, suddenly, I think."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""um suddenly i think"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Suddenly""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,multi,answered,Ear pain,"No, I don't have any of these.","{""transcript"": ""No, I don't have any of these."", ""status"": ""answered"", ""selected"": [10], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""No, I don't have any of these."",
+  ""status"": ""answered"",
+  ""selected"": [
+    10
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,multi,answered,Red eye,"Umm, I'd say wind and smoke and dust.","{""transcript"": ""Umm, I'd say wind and smoke and dust."", ""status"": ""answered"", ""selected"": [2, 3, 4], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""wind and smoke and dust"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2,
+    3,
+    4
+  ],
+  ""values"": {
+    ""2"": ""wind"",
+    ""3"": ""smoke"",
+    ""4"": ""dust""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,single,answered,Ear pain,"Severe pain, doctor.","{""transcript"": ""Severe pain, doctor."", ""status"": ""answered"", ""selected"": [3], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""Severe pain, doctor."",
+  ""status"": ""answered"",
+  ""selected"": [
+    3
+  ],
+  ""values"": {
+    ""1"": ""Mild pain (1 to < 3)"",
+    ""2"": ""Moderate pain (3 to < 5)"",
+    ""3"": ""Severe pain (5 to < 7)"",
+    ""4"": ""Very severe pain (7 to < 9)"",
+    ""5"": ""Worst pain possible (9 to 10)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,multi,answered,Red eye,"No, I don't have any of these.","{""transcript"": ""No, I don't have any of these."", ""status"": ""answered"", ""selected"": [7], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""No, I don't have any of these."",
+  ""status"": ""answered"",
+  ""selected"": [
+    7
+  ],
+  ""values"": {
+    ""1"": ""No"",
+    ""2"": ""No"",
+    ""3"": ""No"",
+    ""4"": ""No"",
+    ""5"": ""No"",
+    ""6"": ""No"",
+    ""7"": ""Yes""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,single,answered,Toothache,"Umm, right lower teeth, I think.","{""transcript"": ""Umm, right lower teeth, I think."", ""status"": ""answered"", ""selected"": [6], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""um right lower teeth i think"",
+  ""status"": ""answered"",
+  ""selected"": [
+    6
+  ],
+  ""values"": {
+    ""6"": ""Right lower teeth""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,single,answered,Toothache,"Constant, doctor.","{""transcript"": ""Constant, doctor."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""Constant, doctor."",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Constant""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,multi,answered,Toothache,"Sensibilidad en los dientes, creo.","{""transcript"": ""Sensibilidad en los dientes, creo."", ""status"": ""answered"", ""selected"": [4], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""sensibilidad en los dientes, creo."",
+  ""status"": ""answered"",
+  ""selected"": [
+    4
+  ],
+  ""values"": {
+    ""4"": ""Tooth sensitivity""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,multi,answered,Ear pain,"जी, निगलना।","{""transcript"": ""जी, निगलना।"", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""जी निगलना"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,single,answered,Toothache,"Throbbing pain, doctor.","{""transcript"": ""Throbbing pain, doctor."", ""status"": ""answered"", ""selected"": [7], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""throbbing pain doctor"",
+  ""status"": ""answered"",
+  ""selected"": [
+    7
+  ],
+  ""values"": {
+    ""1"": ""Sharp pain"",
+    ""2"": ""Pressure pain"",
+    ""3"": ""Shooting pain"",
+    ""4"": ""Stabbing pain"",
+    ""5"": ""Burning pain"",
+    ""6"": ""Dull aching pain"",
+    ""7"": ""Throbbing pain"",
+    ""8"": ""Don't know""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,0,1,0,mr,multi,answered,Toothache,"मला वाटतं, चघळणे.","{""transcript"": ""मला वाटतं, चघळणे."", ""status"": ""answered"", ""selected"": [6], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""मला वाटतं झळणे"",
+  ""status"": ""answered"",
+  ""selected"": [
+    11
+  ],
+  ""values"": {
+    ""11"": ""chills""
+  },
+  ""other_findings"": [
+    ""chills""
+  ]
+}
+```",
+1,1,1,1,1,hi,single,answered,Toothache,अचानक।,"{""transcript"": ""अचानक।"", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""अचानक"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Suddenly (अचानक)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,single,answered,Red eye,"Slowly, doctor.","{""transcript"": ""Slowly, doctor."", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""Slowly, doctor."",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""1"": ""Suddenly"",
+    ""2"": ""Slowly""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,single,answered,Red eye,"जी, दाईं।","{""transcript"": ""जी, दाईं।"", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""जी दाईं"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""1"": ""Left eye (बाईं)"",
+    ""2"": ""Right eye (दाईं)"",
+    ""3"": ""Both eyes (दोनों ओर)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,single,answered,Ear pain,"नाही, डॉक्टर.","{""transcript"": ""नाही, डॉक्टर."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""नाही डॉक्टर"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""No""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,multi,answered,Toothache,"मला वाटतं, दाताची संवेदनशीलता.","{""transcript"": ""मला वाटतं, दाताची संवेदनशीलता."", ""status"": ""answered"", ""selected"": [4], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""मला वाटतं दाताची संवेदनशीलता"",
+  ""status"": ""answered"",
+  ""selected"": [
+    4
+  ],
+  ""values"": {
+    ""1"": ""no"",
+    ""2"": ""no"",
+    ""3"": ""no"",
+    ""4"": ""yes"",
+    ""5"": ""no"",
+    ""6"": ""no"",
+    ""7"": ""no"",
+    ""8"": ""no""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,multi,answered,Red eye,"None, doctor.","{""transcript"": ""None, doctor."", ""status"": ""answered"", ""selected"": [10], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""nun doctor"",
+  ""status"": ""answered"",
+  ""selected"": [
+    10
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,multi,answered,Toothache,"Alimentos ácidos, doctor.","{""transcript"": ""Alimentos ácidos, doctor."", ""status"": ""answered"", ""selected"": [5], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""Alimentos ácidos, doctor."",
+  ""status"": ""answered"",
+  ""selected"": [
+    5
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,single,answered,Toothache,"Umm, recurrent, I think.","{""transcript"": ""Umm, recurrent, I think."", ""status"": ""answered"", ""selected"": [3], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""am recurrent i think"",
+  ""status"": ""answered"",
+  ""selected"": [
+    3
+  ],
+  ""values"": {
+    ""1"": ""Increasing"",
+    ""2"": ""Decreasing"",
+    ""3"": ""Recurrent"",
+    ""4"": ""No change""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,multi,answered,Ear pain,"Umm, No, I don't have any of these.","{""transcript"": ""Umm, No, I don't have any of these."", ""status"": ""answered"", ""selected"": [11], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""um no i don't have any of these"",
+  ""status"": ""answered"",
+  ""selected"": [
+    11
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,single,declined,Ear pain,मला याचं उत्तर द्यायचं नाही.,"{""transcript"": ""मला याचं उत्तर द्यायचं नाही."", ""status"": ""declined"", ""selected"": [], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""मला याचे उत्तर द्यायचे नाही."",
+  ""status"": ""declined"",
+  ""selected"": [],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,multi,unclear,Toothache,फिर से बोलिए?,"{""transcript"": ""फिर से बोलिए?"", ""status"": ""unclear"", ""selected"": [], ""values"": {}, ""other_findings"": []}","{""transcript"": ""फिर से बोलिए"", ""status"": ""unclear"", ""selected"": [], ""values"": {}, ""other_findings"": []}",
+1,1,1,1,0,mr,single,answered,Ear pain,"हळूहळू, असं वाटतं. दम पण लागतो.","{""transcript"": ""हळूहळू, असं वाटतं. दम पण लागतो."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": [""Difficulty breathing""]}","```json
+{
+  ""transcript"": ""हळू हळू असं वाटतं."",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Slowly (हळूहळू)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,single,answered,Ear pain,"El peor dolor posible, doctor.","{""transcript"": ""El peor dolor posible, doctor."", ""status"": ""answered"", ""selected"": [5], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""el peor dolor posible, doctor"",
+  ""status"": ""answered"",
+  ""selected"": [
+    5
+  ],
+  ""values"": {
+    ""1"": ""Mild pain (1 to < 3) (Dolor leve (de 1 a menos de 3))"",
+    ""2"": ""Moderate pain (3 to < 5) (Dolor moderado (de 3 a menos de 5))"",
+    ""3"": ""Severe pain (5 to < 7) (Dolor fuerte (de 5 a menos de 7))"",
+    ""4"": ""Very severe pain (7 to < 9) (Dolor muy fuerte (de 7 a menos de 9))"",
+    ""5"": ""Worst pain possible (9 to 10) (El peor dolor posible (de 9 a 10))""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,multi,answered,Red eye,"अं, डोळ्यांना विश्रांती, डॉक्टर.","{""transcript"": ""अं, डोळ्यांना विश्रांती, डॉक्टर."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""डोळ्यांना विश्रांती डॉक्टर"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Resting the eyes (डोळ्यांना विश्रांती)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,single,answered,Toothache,"None, doctor.","{""transcript"": ""None, doctor."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""None, doctor."",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""None""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,multi,answered,Red eye,"जी, आई ड्रॉप्स।","{""transcript"": ""जी, आई ड्रॉप्स।"", ""status"": ""answered"", ""selected"": [3], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""आई ड्रॉप्स"",
+  ""status"": ""answered"",
+  ""selected"": [
+    3
+  ],
+  ""values"": {
+    ""1"": ""Resting the eyes"",
+    ""2"": ""Cold compresses"",
+    ""3"": ""Eye drops"",
+    ""4"": ""None""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,0,mr,single,answered,Red eye,"अं, बाहेरील बाजू, डॉक्टर. गुडघा पण दुखतो.","{""transcript"": ""अं, बाहेरील बाजू, डॉक्टर. गुडघा पण दुखतो."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": [""Knee pain""]}","```json
+{
+  ""transcript"": ""बाहेरील बाजू डॉक्टर"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Outer side (बाहेरील बाजू)""
+  },
+  ""other_findings"": [
+    ""pain in the forehead""
+  ]
+}
+```",
+1,1,1,1,1,mr,single,answered,Red eye,"बघा, अचानक, असं वाटतं.","{""transcript"": ""बघा, अचानक, असं वाटतं."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""बघा अचानक असं वाटतं"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Suddenly (अचानक)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,single,declined,Ear pain,I'd rather not say.,"{""transcript"": ""I'd rather not say."", ""status"": ""declined"", ""selected"": [], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""I'd rather not say"",
+  ""status"": ""declined"",
+  ""selected"": [],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,0,en,single,answered,Red eye,Suddenly. I also have fever. I can't sleep at night.,"{""transcript"": ""Suddenly. I also have fever. I can't sleep at night."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": [""Fever"", ""Difficulty sleeping""]}","```json
+{
+  ""transcript"": ""Suddenly. I also have fever. I can't sleep at night."",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Suddenly""
+  },
+  ""other_findings"": [
+    ""fever"",
+    ""can't sleep at night""
+  ]
+}
+```",
+1,1,1,1,1,en,single,answered,Toothache,I'd say afternoon.,"{""transcript"": ""I'd say afternoon."", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""I'd say afternoon."",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""1"": ""Morning"",
+    ""2"": ""Afternoon"",
+    ""3"": ""Evening"",
+    ""4"": ""Night""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,single,unknown,Toothache,I don't remember.,"{""transcript"": ""I don't remember."", ""status"": ""unknown"", ""selected"": [], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""I don't remember"",
+  ""status"": ""unknown"",
+  ""selected"": [],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,multi,answered,Ear pain,"हम्म, सुनने में परेशानी और कान की चोट का इतिहास, डॉक्टर साहब।","{""transcript"": ""हम्म, सुनने में परेशानी और कान की चोट का इतिहास, डॉक्टर साहब।"", ""status"": ""answered"", ""selected"": [5, 6], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""सुनने में परेशानी और कान की चोट का इतिहास डॉक्टर साहब"",
+  ""status"": ""answered"",
+  ""selected"": [
+    5,
+    6
+  ],
+  ""values"": {
+    ""5"": ""yes"",
+    ""6"": ""yes""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,0,es,single,answered,Toothache,"De repente. No, perdón, poco a poco. También me duele el estómago.","{""transcript"": ""De repente. No, perdón, poco a poco. También me duele el estómago."", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": [""Abdominal pain""]}","```json
+{
+  ""transcript"": ""De repente. No, perdón, poco a poco. También me duele el estómago."",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""1"": ""Suddenly (De repente)"",
+    ""2"": ""Slowly (Poco a poco)""
+  },
+  ""other_findings"": [
+    ""stomach ache""
+  ]
+}
+```",
+1,1,1,1,1,en,multi,answered,Red eye,"Well, resting the eyes and cold compresses, doctor.","{""transcript"": ""Well, resting the eyes and cold compresses, doctor."", ""status"": ""answered"", ""selected"": [1, 2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""well resting the eyes and cold compresses doctor"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1,
+    2
+  ],
+  ""values"": {
+    ""1"": ""Resting the eyes"",
+    ""2"": ""Cold compresses"",
+    ""3"": ""Eye drops"",
+    ""4"": ""None""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,0,mr,single,answered,Ear pain,"बघा, जळजळ वेदना, डॉक्टर. उलट्या पण होतायत.","{""transcript"": ""बघा, जळजळ वेदना, डॉक्टर. उलट्या पण होतायत."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": [""Vomiting""]}","```json
+{
+  ""transcript"": ""बघा जळजळ वेदना डॉक्टर उलट्या पड होतायत"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Burning pain (जळजळ वेदना)""
+  },
+  ""other_findings"": [
+    ""pain occurs when lying on the opposite side""
+  ]
+}
+```",
+1,1,1,1,1,en,single,answered,Ear pain,"Yes, doctor.","{""transcript"": ""Yes, doctor."", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""Yes, doctor."",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""1"": ""No"",
+    ""2"": ""Yes""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,multi,answered,Toothache,"Umm, neck pain, I think.","{""transcript"": ""Umm, neck pain, I think."", ""status"": ""answered"", ""selected"": [7], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""um neck pain i think"",
+  ""status"": ""answered"",
+  ""selected"": [
+    7
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,single,answered,Ear pain,"देखिए, मुंह।","{""transcript"": ""देखिए, मुंह।"", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""देखिए मुंह हर"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Mouth (मुंह)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,multi,answered,Ear pain,"Fullness in ear, I think.","{""transcript"": ""Fullness in ear, I think."", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""Fullness in ear, I think."",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""2"": ""Fullness in ear""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,single,answered,Ear pain,"Increasing, I think.","{""transcript"": ""Increasing, I think."", ""status"": ""answered"", ""selected"": [3], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""Increasing, I think"",
+  ""status"": ""answered"",
+  ""selected"": [
+    3
+  ],
+  ""values"": {
+    ""3"": """"
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,multi,answered,Toothache,"Bad breath, I think.","{""transcript"": ""Bad breath, I think."", ""status"": ""answered"", ""selected"": [3], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""Bad breath, I think."",
+  ""status"": ""answered"",
+  ""selected"": [
+    3
+  ],
+  ""values"": {
+    ""1"": ""unknown"",
+    ""2"": ""unknown"",
+    ""3"": ""yes"",
+    ""4"": ""unknown"",
+    ""5"": ""unknown"",
+    ""6"": ""unknown"",
+    ""7"": ""unknown"",
+    ""8"": ""unknown""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,multi,answered,Toothache,"Well, I'd say warm compress.","{""transcript"": ""Well, I'd say warm compress."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""well i'd say warm compress"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""warm compress""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,single,answered,Ear pain,"Eh, dolor fuerte.","{""transcript"": ""Eh, dolor fuerte."", ""status"": ""answered"", ""selected"": [3], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""e dolor fuerte"",
+  ""status"": ""answered"",
+  ""selected"": [
+    3
+  ],
+  ""values"": {
+    ""1"": ""Mild pain (1 to < 3) (Dolor leve (de 1 a menos de 3))"",
+    ""2"": ""Moderate pain (3 to < 5) (Dolor moderado (de 3 a menos de 5))"",
+    ""3"": ""Severe pain (5 to < 7) (Dolor fuerte (de 5 a menos de 7))"",
+    ""4"": ""Very severe pain (7 to < 9) (Dolor muy fuerte (de 7 a menos de 9))"",
+    ""5"": ""Worst pain possible (9 to 10) (El peor dolor posible (de 9 a 10))""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,single,answered,Ear pain,"असहनीय दर्द, डॉक्टर साहब।","{""transcript"": ""असहनीय दर्द, डॉक्टर साहब।"", ""status"": ""answered"", ""selected"": [5], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""असहनीय दर्द डॉक्टर साहब"",
+  ""status"": ""answered"",
+  ""selected"": [
+    5
+  ],
+  ""values"": {
+    ""1"": ""Mild pain (1 to < 3) (हल्का दर्द (1 से < 3))"",
+    ""2"": ""Moderate pain (3 to < 5) (मामूली से थोड़ा ज्यादा दर्द (3 से < 5))"",
+    ""3"": ""Severe pain (5 to < 7) (गंभीर दर्द (5 से < 7))"",
+    ""4"": ""Very severe pain (7 to < 9) (बहुत गंभीर दर्द (7 से < 9))"",
+    ""5"": ""Worst pain possible (9 to 10) (असहनीय दर्द (9 से 10))""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,single,answered,Toothache,"बघा, हळू हळू.","{""transcript"": ""बघा, हळू हळू."", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""बघा हळू हळू"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""2"": ""Slowly""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,single,unclear,Toothache,काय?,"{""transcript"": ""काय?"", ""status"": ""unclear"", ""selected"": [], ""values"": {}, ""other_findings"": []}","{""transcript"": ""काय"", ""status"": ""unclear"", ""selected"": [], ""values"": {}, ""other_findings"": []}",
+1,1,1,1,1,es,single,answered,Toothache,"Intermitente, creo.","{""transcript"": ""Intermitente, creo."", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""Intermitente, creo."",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""1"": ""Constant (Constante)"",
+    ""2"": ""Intermittent (comes & goes) (Intermitente (va y viene))""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,multi,answered,Ear pain,"बघा, सरळ बसणे.","{""transcript"": ""बघा, सरळ बसणे."", ""status"": ""answered"", ""selected"": [5], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""बघा सरळ बसणे"",
+  ""status"": ""answered"",
+  ""selected"": [
+    5
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,0,1,es,single,answered,Ear pain,"Sí, metformina para el azúcar.","{""transcript"": ""Sí, metformina para el azúcar."", ""status"": ""answered"", ""selected"": [2], ""values"": {""2"": ""Metformin""}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""Si, metformina para el azucar."",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""2"": ""Metformin for sugar""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,single,answered,Red eye,"कोई नहीं, डॉक्टर साहब। खांसी भी है।","{""transcript"": ""कोई नहीं, डॉक्टर साहब। खांसी भी है।"", ""status"": ""answered"", ""selected"": [4], ""values"": {}, ""other_findings"": [""Cough""]}","```json
+{
+  ""transcript"": ""कोई नहीं डॉक्टर साहब खांसी भी है"",
+  ""status"": ""answered"",
+  ""selected"": [
+    4
+  ],
+  ""values"": {
+    ""1"": ""Morning (सुबह)"",
+    ""2"": ""Evening (शाम)"",
+    ""3"": ""After exposure to allergens (एलर्जी उत्पन्न करने वाले तत्वों के संपर्क में आने के बाद)"",
+    ""4"": ""None (कोई नहीं)""
+  },
+  ""other_findings"": [
+    ""cough""
+  ]
+}
+```",
+1,1,1,1,1,hi,single,answered,Ear pain,"देखिए, नहीं, डॉक्टर साहब।","{""transcript"": ""देखिए, नहीं, डॉक्टर साहब।"", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""देखिए नहीं डॉक्टर साहब"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""No""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,multi,unknown,Ear pain,पता नहीं।,"{""transcript"": ""पता नहीं।"", ""status"": ""unknown"", ""selected"": [], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""पता नहीं।"",
+  ""status"": ""unknown"",
+  ""selected"": [],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,multi,answered,Red eye,"Humo, doctor.","{""transcript"": ""Humo, doctor."", ""status"": ""answered"", ""selected"": [3], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""Humo, doctor."",
+  ""status"": ""answered"",
+  ""selected"": [
+    3
+  ],
+  ""values"": {
+    ""3"": ""Smoke""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,multi,answered,Red eye,I'd say cold weather and wind and dust.,"{""transcript"": ""I'd say cold weather and wind and dust."", ""status"": ""answered"", ""selected"": [1, 2, 4], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""cold weather and wind and dust"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1,
+    2,
+    4
+  ],
+  ""values"": {
+    ""1"": ""cold weather"",
+    ""2"": ""wind"",
+    ""3"": null,
+    ""4"": ""dust"",
+    ""5"": null,
+    ""6"": null,
+    ""7"": null
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,multi,answered,Toothache,"Umm, None of those, no.","{""transcript"": ""Umm, None of those, no."", ""status"": ""answered"", ""selected"": [8], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""um none of those no"",
+  ""status"": ""answered"",
+  ""selected"": [
+    8
+  ],
+  ""values"": {
+    ""1"": ""no"",
+    ""2"": ""no"",
+    ""3"": ""no"",
+    ""4"": ""no"",
+    ""5"": ""no"",
+    ""6"": ""no"",
+    ""7"": ""no"",
+    ""8"": ""yes""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,single,answered,Red eye,"संध्याकाळ, असं वाटतं.","{""transcript"": ""संध्याकाळ, असं वाटतं."", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""संध्याकाळ असं वाटतं"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""1"": ""Morning (सकाळ)"",
+    ""2"": ""Evening (संध्याकाळ)"",
+    ""3"": ""After exposure to allergens (ऍलर्जीनच्या संपर्कात आल्यानंतर)"",
+    ""4"": ""None (काहीही नाही)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,single,answered,Red eye,"Eh, disminuyendo, creo.","{""transcript"": ""Eh, disminuyendo, creo."", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""y disminuyendo creo"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""1"": ""Increasing (Aumentando)"",
+    ""2"": ""Decreasing (Disminuyendo)"",
+    ""3"": ""Recurrent (Recurrente)"",
+    ""4"": ""No change (Sin cambios)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,single,answered,Red eye,"हम्म, मुझे लगता है, घट रहा है।","{""transcript"": ""हम्म, मुझे लगता है, घट रहा है।"", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""हाँ माँ, मुझे लगता है घट रहा है।"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""1"": ""Increasing (बढ़ रहा है)"",
+    ""2"": ""Decreasing (घट रहा है)"",
+    ""3"": ""Recurrent (बार-बार)"",
+    ""4"": ""No change (कोई बदलाव नहीं)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,single,answered,Toothache,"Umm, no, I think.","{""transcript"": ""Umm, no, I think."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""um no i think"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""No""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,single,answered,Ear pain,"जी, नहीं।","{""transcript"": ""जी, नहीं।"", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""जी नहीं है"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""No""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,multi,answered,Toothache,"Nada de eso, no.","{""transcript"": ""Nada de eso, no."", ""status"": ""answered"", ""selected"": [12], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""Nada de eso, no."",
+  ""status"": ""answered"",
+  ""selected"": [
+    12
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,multi,answered,Red eye,"Pues, ninguno.","{""transcript"": ""Pues, ninguno."", ""status"": ""answered"", ""selected"": [4], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""pues ninguno"",
+  ""status"": ""answered"",
+  ""selected"": [
+    4
+  ],
+  ""values"": {
+    ""1"": ""false"",
+    ""2"": ""false"",
+    ""3"": ""false"",
+    ""4"": ""true""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,0,1,hi,single,answered,Toothache,"हां, डाइक्लोफेनाक की गोली।","{""transcript"": ""हां, डाइक्लोफेनाक की गोली।"", ""status"": ""answered"", ""selected"": [2], ""values"": {""2"": ""Diclofenac tablets""}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""हां डाइक्लोफेनाक की गोली"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""2"": ""Diclofenac tablet""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,multi,answered,Red eye,"Vómitos y dolor de garganta, creo.","{""transcript"": ""Vómitos y dolor de garganta, creo."", ""status"": ""answered"", ""selected"": [3, 6], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""vómitos y dolor de garganta"",
+  ""status"": ""answered"",
+  ""selected"": [
+    3,
+    6
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,single,unknown,Toothache,आठवत नाही.,"{""transcript"": ""आठवत नाही."", ""status"": ""unknown"", ""selected"": [], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""आठवत नाही"",
+  ""status"": ""unknown"",
+  ""selected"": [],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,0,1,0,mr,multi,answered,Toothache,"अं, गिळण्यास त्रास होतो.","{""transcript"": ""अं, गिळण्यास त्रास होतो."", ""status"": ""answered"", ""selected"": [9], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""अम, दाढ्यात त्रास होतो."",
+  ""status"": ""answered"",
+  ""selected"": [
+    10
+  ],
+  ""values"": {
+    ""10"": ""toothache""
+  },
+  ""other_findings"": [
+    ""toothache""
+  ]
+}
+```",
+1,1,1,1,1,hi,multi,answered,Ear pain,"कान के लोब में सूजन, डॉक्टर साहब।","{""transcript"": ""कान के लोब में सूजन, डॉक्टर साहब।"", ""status"": ""answered"", ""selected"": [3], ""values"": {}, ""other_findings"": []}","```json
+{
+""transcript"": ""कान के लोब में सूजन डॉक्टर साहब"",
+""status"": ""answered"",
+""selected"": [
+3],
+""values"": {
+""1"": ""no"",
+""2"": ""no"",
+""3"": ""yes"",
+""4"": ""no"",
+""5"": ""no"",
+""6"": ""no"",
+""7"": ""no"",
+""8"": ""no"",
+""9"": ""no"",
+""10"": ""no"",
+""11"": ""no"",
+""12"": ""no"",
+""13"": ""no"",
+""14"": ""no""
+},
+""other_findings"": []
+}
+```",
+1,1,1,0,0,hi,single,answered,Ear pain,"देखिए, हां, केमिस्ट से कोई गोली ली थी, नाम याद नहीं, डॉक्टर साहब।","{""transcript"": ""देखिए, हां, केमिस्ट से कोई गोली ली थी, नाम याद नहीं, डॉक्टर साहब।"", ""status"": ""answered"", ""selected"": [2], ""values"": {""2"": ""Tablet from chemist, name not known""}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""देखिए खां केमिस्ट से कोई गोली ली थी नाम याद नहीं डॉक्टर साहब"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""2"": ""Yes""
+  },
+  ""other_findings"": [
+    ""took a pill from chemist, name not remembered""
+  ]
+}
+```",
+1,1,1,1,1,es,single,answered,Ear pain,Dolor constante.,"{""transcript"": ""Dolor constante."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""dolor constante"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Constant pain (Dolor constante)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,single,answered,Ear pain,"Umm, I'd say no.","{""transcript"": ""Umm, I'd say no."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""um i'd say no"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""No""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,single,answered,Ear pain,Dolor intermitente.,"{""transcript"": ""Dolor intermitente."", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""Dolor intermitente"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""1"": ""Constant pain (Dolor constante)"",
+    ""2"": ""Intermittent pain (comes & goes) (Dolor intermitente (va y viene))""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,0,hi,single,answered,Ear pain,"मुझे लगता है, दोनों कान। बुखार भी है। त्वचा में खुजली भी है।","{""transcript"": ""मुझे लगता है, दोनों कान। बुखार भी है। त्वचा में खुजली भी है।"", ""status"": ""answered"", ""selected"": [3], ""values"": {}, ""other_findings"": [""Fever"", ""Itching of skin""]}","```json
+{
+  ""transcript"": ""मुझे लगता है दोनों कान। बुखार भी है। त्वचा में खुजली भी है।"",
+  ""status"": ""answered"",
+  ""selected"": [
+    3
+  ],
+  ""values"": {
+    ""1"": ""Left ear (बायां कान)"",
+    ""2"": ""Right ear (दायां कान)"",
+    ""3"": ""Both ears (दोनों कान)""
+  },
+  ""other_findings"": [
+    ""fever"",
+    ""skin itching""
+  ]
+}
+```",
+1,1,0,0,1,en,multi,answered,Red eye,"Well, dust and certain allergens, it gets worse when it is cold, I think.","{""transcript"": ""Well, dust and certain allergens, it gets worse when it is cold, I think."", ""status"": ""answered"", ""selected"": [4, 6], ""values"": {""6"": ""Worse in cold weather""}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""Well, dust and certain allergens it gets worse when it is cold, I think."",
+  ""status"": ""answered"",
+  ""selected"": [
+    1,
+    3,
+    4,
+    6
+  ],
+  ""values"": {
+    ""1"": ""Cold weather"",
+    ""3"": ""Smoke"",
+    ""4"": ""Dust"",
+    ""6"": ""Certain allergens""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,single,answered,Red eye,"Umm, after exposure to allergens, I think.","{""transcript"": ""Umm, after exposure to allergens, I think."", ""status"": ""answered"", ""selected"": [3], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""after exposure to allergens i think"",
+  ""status"": ""answered"",
+  ""selected"": [
+    3
+  ],
+  ""values"": {
+    ""1"": ""Morning"",
+    ""2"": ""Evening"",
+    ""3"": ""After exposure to allergens"",
+    ""4"": ""None""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,single,answered,Toothache,"रुक-रुक कर। नहीं, माफ़ कीजिए, निरंतर।","{""transcript"": ""रुक-रुक कर। नहीं, माफ़ कीजिए, निरंतर।"", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""रुक-रुक कर नहीं माफ कीजिए निरंतर"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Constant (निरंतर)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,single,answered,Ear pain,"Dolor ardiente, creo.","{""transcript"": ""Dolor ardiente, creo."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""Dolor ardiente, creo."",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Burning pain (Dolor ardiente)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,single,answered,Ear pain,Dolor leve.,"{""transcript"": ""Dolor leve."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""dolor leve"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Mild pain (1 to < 3) (Dolor leve (de 1 a menos de 3))""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,multi,answered,Ear pain,"बघा, मला वाटतं, काहीही नाही.","{""transcript"": ""बघा, मला वाटतं, काहीही नाही."", ""status"": ""answered"", ""selected"": [6], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""बघा मला वाटतं काहीही नाही"",
+  ""status"": ""answered"",
+  ""selected"": [
+    6
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,single,answered,Ear pain,"देखिए, मुझे लगता है, अन्य।","{""transcript"": ""देखिए, मुझे लगता है, अन्य।"", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""देखिए मुझे लगता है अन्य"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Other""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,single,answered,Ear pain,डावा कान.,"{""transcript"": ""डावा कान."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""डावा कान"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Left ear""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,multi,answered,Red eye,"Comezón y cambio en la vista, doctor.","{""transcript"": ""Comezón y cambio en la vista, doctor."", ""status"": ""answered"", ""selected"": [1, 6], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""comezón y cambio en la vista, doctor"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1,
+    6
+  ],
+  ""values"": {
+    ""1"": ""Itching (Comezón)"",
+    ""6"": ""Change in vision (Cambio en la vista)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,multi,answered,Red eye,"Watery discharge, doctor. There is also swelling. I also have a cough.","{""transcript"": ""Watery discharge, doctor. There is also swelling. I also have a cough."", ""status"": ""answered"", ""selected"": [4], ""values"": {}, ""other_findings"": [""Swelling"", ""Cough""]}","```json
+{
+  ""transcript"": ""Watery discharge, doctor. There is also swelling. I also have a cough."",
+  ""status"": ""answered"",
+  ""selected"": [
+    4
+  ],
+  ""values"": {
+    ""1"": ""not mentioned"",
+    ""2"": ""not mentioned"",
+    ""3"": ""not mentioned"",
+    ""4"": ""watery discharge"",
+    ""5"": ""not mentioned"",
+    ""6"": ""not mentioned"",
+    ""7"": ""not mentioned""
+  },
+  ""other_findings"": [
+    ""swelling"",
+    ""cough""
+  ]
+}
+```",
+1,1,1,1,1,mr,single,answered,Toothache,"मला वाटतं, डोके.","{""transcript"": ""मला वाटतं, डोके."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""मला वाटतं डोके"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Head""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,0,0,1,hi,single,answered,Toothache,"बार-बार होना... असल में, घटता हुआ।","{""transcript"": ""बार-बार होना... असल में, घटता हुआ।"", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""बार बार होना। असल में घटता हुआ।"",
+  ""status"": ""answered"",
+  ""selected"": [
+    3,
+    2
+  ],
+  ""values"": {
+    ""1"": ""Increasing (बढ़ता हुआ)"",
+    ""2"": ""Decreasing (घटता हुआ)"",
+    ""3"": ""Recurrent (बार-बार होना)"",
+    ""4"": ""No change (कोई बदलाव नहीं)""
+  },
+  ""other_findings"": []
+}
+```",this question takes exactly one option
+1,1,1,0,1,es,multi,answered,Ear pain,"Eh, otro, algo distinto, es difícil de explicar, doctor.","{""transcript"": ""Eh, otro, algo distinto, es difícil de explicar, doctor."", ""status"": ""answered"", ""selected"": [10], ""values"": {""10"": ""Something else, not clearly described""}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""eh otro, algo distinto, es difícil de explicar, doctor."",
+  ""status"": ""answered"",
+  ""selected"": [
+    10
+  ],
+  ""values"": {
+    ""10"": ""something different, difficult to explain""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,0,hi,single,answered,Toothache,"मुझे लगता है, कोई बदलाव नहीं। पेट में भी दर्द है।","{""transcript"": ""मुझे लगता है, कोई बदलाव नहीं। पेट में भी दर्द है।"", ""status"": ""answered"", ""selected"": [4], ""values"": {}, ""other_findings"": [""Abdominal pain""]}","```json
+{
+  ""transcript"": ""मुझे लगता है कोई बदलाव नहीं है। पेट में भी दर्द है।"",
+  ""status"": ""answered"",
+  ""selected"": [
+    4
+  ],
+  ""values"": {
+    ""1"": ""Increasing (बढ़ता हुआ)"",
+    ""2"": ""Decreasing (घटता हुआ)"",
+    ""3"": ""Recurrent (बार-बार होना)"",
+    ""4"": ""No change (कोई बदलाव नहीं)""
+  },
+  ""other_findings"": [
+    ""stomach pain""
+  ]
+}
+```",
+1,1,1,1,1,en,multi,answered,Ear pain,"Umm, ear discharge and vertigo, I think.","{""transcript"": ""Umm, ear discharge and vertigo, I think."", ""status"": ""answered"", ""selected"": [1, 12], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""um yeah discharge and vertigo i think"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1,
+    12
+  ],
+  ""values"": {
+    ""1"": ""yes"",
+    ""12"": ""yes""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,single,answered,Ear pain,"Mouth, doctor.","{""transcript"": ""Mouth, doctor."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""Mouth, doctor."",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Mouth""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,0,1,en,single,answered,Toothache,"Umm, yes, amlodipine for BP.","{""transcript"": ""Umm, yes, amlodipine for BP."", ""status"": ""answered"", ""selected"": [2], ""values"": {""2"": ""Amlodipine""}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""um yes i am loratidine for bp"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""2"": ""loratidine for bp""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,single,answered,Toothache,"Eh, tratamiento dental, doctor.","{""transcript"": ""Eh, tratamiento dental, doctor."", ""status"": ""answered"", ""selected"": [3], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""y tratamiento dental doctor"",
+  ""status"": ""answered"",
+  ""selected"": [
+    3
+  ],
+  ""values"": {
+    ""1"": ""None (Ninguno)"",
+    ""2"": ""Injury (Lesión)"",
+    ""3"": ""Dental procedure (Tratamiento dental)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,0,1,0,mr,multi,answered,Toothache,"चेहऱ्यावरील वेदना आणि उलट्या होणे, असं वाटतं. सकाळी सांधे आखडतात. खोकला पण आहे.","{""transcript"": ""चेहऱ्यावरील वेदना आणि उलट्या होणे, असं वाटतं. सकाळी सांधे आखडतात. खोकला पण आहे."", ""status"": ""answered"", ""selected"": [3, 5], ""values"": {}, ""other_findings"": [""Morning stiffness"", ""Cough""]}","```json
+{
+  ""transcript"": ""चेहऱ्यावरील वेदना आणि उलट्या होणे असे वाटतं. सकाळी सांधे आखडतात. खोकलापण आहे."",
+  ""status"": ""answered"",
+  ""selected"": [
+    3,
+    5,
+    10
+  ],
+  ""values"": {
+    ""10"": ""cough""
+  },
+  ""other_findings"": [
+    ""joint stiffness in the morning"",
+    ""cough""
+  ]
+}
+```",
+1,1,0,0,1,mr,multi,declined,Ear pain,याबद्दल काही सांगायचं नाही.,"{""transcript"": ""याबद्दल काही सांगायचं नाही."", ""status"": ""declined"", ""selected"": [], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""या बद्दल काही सांगायचं नाही"",
+  ""status"": ""declined"",
+  ""selected"": [
+    11
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```","with status declined, selected must be empty"
+1,1,1,1,1,en,multi,answered,Toothache,"Warm compress, doctor.","{""transcript"": ""Warm compress, doctor."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""Warm compress doctor"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Warm compress""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,single,answered,Red eye,"बघा, कमी होत आहे.","{""transcript"": ""बघा, कमी होत आहे."", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""बघा कमी होत आहे"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""1"": ""Increasing (वाढत आहे)"",
+    ""2"": ""Decreasing (कमी होत आहे)"",
+    ""3"": ""Recurrent (वारंवार होत आहे)"",
+    ""4"": ""No change (कोणताही बदल नाही)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,single,answered,Toothache,"Well, I'd say pressure pain.","{""transcript"": ""Well, I'd say pressure pain."", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""Well, I'd say pressure pain."",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""1"": ""Sharp pain"",
+    ""2"": ""Pressure pain"",
+    ""3"": ""Shooting pain"",
+    ""4"": ""Stabbing pain"",
+    ""5"": ""Burning pain"",
+    ""6"": ""Dull aching pain"",
+    ""7"": ""Throbbing pain"",
+    ""8"": ""Don't know""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,single,answered,Ear pain,"बघा, मला वाटतं, सर्वात वाईट वेदना.","{""transcript"": ""बघा, मला वाटतं, सर्वात वाईट वेदना."", ""status"": ""answered"", ""selected"": [5], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""बघा मला वाटतं सर्वात वाईट वेदना"",
+  ""status"": ""answered"",
+  ""selected"": [
+    5
+  ],
+  ""values"": {
+    ""1"": ""Mild pain (1 to < 3) (सौम्य वेदना (1 ते < 3))"",
+    ""2"": ""Moderate pain (3 to < 5) (मध्यम वेदना (3 ते < 5))"",
+    ""3"": ""Severe pain (5 to < 7) (तीव्र वेदना (5 ते < 7))"",
+    ""4"": ""Very severe pain (7 to < 9) (तीव्र वेदना (7 ते < 9))"",
+    ""5"": ""Worst pain possible (9 to 10) (सर्वात वाईट वेदना (9 ते 10))""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,multi,answered,Red eye,"Eh, yo diría que descansar los ojos y compresas frías y gotas para los ojos.","{""transcript"": ""Eh, yo diría que descansar los ojos y compresas frías y gotas para los ojos."", ""status"": ""answered"", ""selected"": [1, 2, 3], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""yo diria que descansar los ojos y compresas frias y gotas para los ojos"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1,
+    2,
+    3
+  ],
+  ""values"": {
+    ""1"": ""Resting the eyes (Descansar los ojos)"",
+    ""2"": ""Cold compresses (Compresas frías)"",
+    ""3"": ""Eye drops (Gotas para los ojos)"",
+    ""4"": ""None (Ninguno)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,multi,answered,Ear pain,Yo diría que presionar el oído.,"{""transcript"": ""Yo diría que presionar el oído."", ""status"": ""answered"", ""selected"": [4], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""Yo diria que presionar el oido."",
+  ""status"": ""answered"",
+  ""selected"": [
+    4
+  ],
+  ""values"": {
+    ""4"": ""Applying pressure on ear""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,single,unknown,Toothache,No lo sé.,"{""transcript"": ""No lo sé."", ""status"": ""unknown"", ""selected"": [], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""No no se."",
+  ""status"": ""unknown"",
+  ""selected"": [],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,single,declined,Red eye,याबद्दल काही सांगायचं नाही.,"{""transcript"": ""याबद्दल काही सांगायचं नाही."", ""status"": ""declined"", ""selected"": [], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""या बद्दल काही सांगायचं नाही."",
+  ""status"": ""declined"",
+  ""selected"": [],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,0,hi,single,answered,Toothache,"मुझे लगता है, दाएं ऊपरी दांत। त्वचा में खुजली भी है।","{""transcript"": ""मुझे लगता है, दाएं ऊपरी दांत। त्वचा में खुजली भी है।"", ""status"": ""answered"", ""selected"": [5], ""values"": {}, ""other_findings"": [""Itching of skin""]}","```json
+{
+  ""transcript"": ""मुझे लगता है दाएं ऊपरी दांत त्वचा में खुजली भी है।"",
+  ""status"": ""answered"",
+  ""selected"": [
+    5
+  ],
+  ""values"": {
+    ""5"": ""Right upper teeth""
+  },
+  ""other_findings"": [
+    ""skin itching""
+  ]
+}
+```",
+1,1,1,1,1,mr,multi,answered,Red eye,कोल्ड कॉम्प्रेसेस.,"{""transcript"": ""कोल्ड कॉम्प्रेसेस."", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""कोल्ड कॉम्प्रेसेस"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""1"": """",
+    ""2"": ""Cold compresses"",
+    ""3"": """",
+    ""4"": """"
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,multi,answered,Red eye,"Eh, descansar los ojos y compresas frías y gotas para los ojos, creo.","{""transcript"": ""Eh, descansar los ojos y compresas frías y gotas para los ojos, creo."", ""status"": ""answered"", ""selected"": [1, 2, 3], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""descansar los ojos y compresas frías y gotas para los ojos"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1,
+    2,
+    3
+  ],
+  ""values"": {
+    ""1"": ""Resting the eyes (Descansar los ojos)"",
+    ""2"": ""Cold compresses (Compresas frías)"",
+    ""3"": ""Eye drops (Gotas para los ojos)"",
+    ""4"": ""None (Ninguno)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,single,answered,Ear pain,अचानक.,"{""transcript"": ""अचानक."", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""अचानक"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""1"": ""Slowly (हळूहळू)"",
+    ""2"": ""Suddenly (अचानक)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,multi,answered,Ear pain,"मला वाटतं, मळमळ आणि चक्कर येणे.","{""transcript"": ""मला वाटतं, मळमळ आणि चक्कर येणे."", ""status"": ""answered"", ""selected"": [6, 8], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""मला वाटतं मळमळ आणि चक्कर येणे"",
+  ""status"": ""answered"",
+  ""selected"": [
+    6,
+    8
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,single,answered,Red eye,"हम्म, बाहरी हिस्सा, डॉक्टर साहब।","{""transcript"": ""हम्म, बाहरी हिस्सा, डॉक्टर साहब।"", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""हम बाहरी हिस्सा डॉक्टर साहब"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Outer side (बाहरी हिस्सा)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,single,answered,Ear pain,"हम्म, जी, दांत।","{""transcript"": ""हम्म, जी, दांत।"", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""हां जी दांत"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""1"": ""Mouth"",
+    ""2"": ""Teeth"",
+    ""3"": ""Face"",
+    ""4"": ""Head"",
+    ""5"": ""Neck"",
+    ""6"": ""Throat""
+  },
+  ""other_findings"": []
+}
+```",
+1,0,1,1,1,es,single,unknown,Toothache,No me acuerdo.,"{""transcript"": ""No me acuerdo."", ""status"": ""unknown"", ""selected"": [8], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""No me acuerdo."",
+  ""status"": ""answered"",
+  ""selected"": [
+    8
+  ],
+  ""values"": {
+    ""1"": ""Sharp pain (Dolor agudo)"",
+    ""2"": ""Pressure pain (Dolor a la presión)"",
+    ""3"": ""Shooting pain (Dolor que se dispara)"",
+    ""4"": ""Stabbing pain (Dolor punzante)"",
+    ""5"": ""Burning pain (Dolor ardiente)"",
+    ""6"": ""Dull aching pain (Dolor sordo)"",
+    ""7"": ""Throbbing pain (Dolor pulsátil)"",
+    ""8"": ""Don't know (No sabe)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,single,answered,Ear pain,"लगातार दर्द, डॉक्टर साहब।","{""transcript"": ""लगातार दर्द, डॉक्टर साहब।"", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""लगातार दर्द डॉक्टर साहब"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Constant pain (लगातार दर्द)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,multi,answered,Red eye,"Itching, doctor.","{""transcript"": ""Itching, doctor."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""Itching, doctor."",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Itching""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,0,en,multi,answered,Toothache,"Well, cold climate and sweets, doctor. I also get headaches.","{""transcript"": ""Well, cold climate and sweets, doctor. I also get headaches."", ""status"": ""answered"", ""selected"": [2, 4], ""values"": {}, ""other_findings"": [""Headache""]}","```json
+{
+  ""transcript"": ""Well, cold climate and sweets, doctor. I also get headaches."",
+  ""status"": ""answered"",
+  ""selected"": [
+    2,
+    4
+  ],
+  ""values"": {},
+  ""other_findings"": [
+    ""headaches""
+  ]
+}
+```",
+1,1,1,1,1,en,single,answered,Red eye,"Evening, I think.","{""transcript"": ""Evening, I think."", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""Evening, I think"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""1"": ""Morning"",
+    ""2"": ""Evening"",
+    ""3"": ""After exposure to allergens"",
+    ""4"": ""None""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,single,answered,Red eye,"Umm, increasing, I think.","{""transcript"": ""Umm, increasing, I think."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""um increasing i think"",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Increasing""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,single,answered,Ear pain,"Umm, decreasing, I think.","{""transcript"": ""Umm, decreasing, I think."", ""status"": ""answered"", ""selected"": [4], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""am decreasing i think"",
+  ""status"": ""answered"",
+  ""selected"": [
+    4
+  ],
+  ""values"": {
+    ""4"": ""decreasing""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,mr,single,answered,Red eye,काहीही नाही.,"{""transcript"": ""काहीही नाही."", ""status"": ""answered"", ""selected"": [4], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""काहीही नाही"",
+  ""status"": ""answered"",
+  ""selected"": [
+    4
+  ],
+  ""values"": {
+    ""1"": ""Morning (सकाळ)"",
+    ""2"": ""Evening (संध्याकाळ)"",
+    ""3"": ""After exposure to allergens (ऍलर्जीनच्या संपर्कात आल्यानंतर)"",
+    ""4"": ""None (काहीही नाही)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,single,answered,Ear pain,"Eh, oído derecho, creo.","{""transcript"": ""Eh, oído derecho, creo."", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""e oido derecho creo"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""1"": ""Left ear (Oído izquierdo)"",
+    ""2"": ""Right ear (Oído derecho)"",
+    ""3"": ""Both ears (Ambos oídos)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,es,single,answered,Toothache,Disminuyendo.,"{""transcript"": ""Disminuyendo."", ""status"": ""answered"", ""selected"": [2], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""disminuyendo"",
+  ""status"": ""answered"",
+  ""selected"": [
+    2
+  ],
+  ""values"": {
+    ""1"": ""Increasing (Aumentando)"",
+    ""2"": ""Decreasing (Disminuyendo)"",
+    ""3"": ""Recurrent (Recurrente)"",
+    ""4"": ""No change (Sin cambios)""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,hi,multi,answered,Red eye,खांसी और शरीर में दर्द।,"{""transcript"": ""खांसी और शरीर में दर्द।"", ""status"": ""answered"", ""selected"": [5, 8], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""खांसी और शरीर में दर्द"",
+  ""status"": ""answered"",
+  ""selected"": [
+    5,
+    8
+  ],
+  ""values"": {},
+  ""other_findings"": []
+}
+```",
+1,1,1,1,1,en,single,answered,Ear pain,"Both ears, doctor.","{""transcript"": ""Both ears, doctor."", ""status"": ""answered"", ""selected"": [3], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""both ears doctor"",
+  ""status"": ""answered"",
+  ""selected"": [
+    3
+  ],
+  ""values"": {
+    ""1"": ""Left ear"",
+    ""2"": ""Right ear"",
+    ""3"": ""Both ears""
+  },
+  ""other_findings"": []
+}
+```",
+1,1,1,1,0,hi,multi,unclear,Red eye,मेरा बेटा मुझे यहाँ लाया है।,"{""transcript"": ""मेरा बेटा मुझे यहाँ लाया है।"", ""status"": ""unclear"", ""selected"": [], ""values"": {}, ""other_findings"": []}","{""transcript"": ""मेरा बेटा मुझे यहां लाया है।"", ""status"": ""unclear"", ""selected"": [], ""values"": {}, ""other_findings"": [""""]}",
+1,1,1,1,1,es,single,answered,Red eye,"Ojo izquierdo, creo.","{""transcript"": ""Ojo izquierdo, creo."", ""status"": ""answered"", ""selected"": [1], ""values"": {}, ""other_findings"": []}","```json
+{
+  ""transcript"": ""Ojo izquierdo, creo."",
+  ""status"": ""answered"",
+  ""selected"": [
+    1
+  ],
+  ""values"": {
+    ""1"": ""Left eye (Ojo izquierdo)""
+  },
+  ""other_findings"": []
+}
+```",

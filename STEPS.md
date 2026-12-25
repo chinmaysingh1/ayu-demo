@@ -3,10 +3,10 @@
 You end up with three things:
 
 1. **Ayu Intake**, a native SwiftUI app on your iPhone (four screens: patient setup, interview, handoff, settings, plus a consent step).
-2. **A FastAPI server on a RunPod GPU** running your fine-tuned Gemma 4 E4B (Unsloth 4-bit base plus `lora_ayu_intake_v2`) with the same `ayu_engine.py` / `ayu_infer.py` code as notebook 3.
+2. **A FastAPI server on a RunPod GPU** running your fine-tuned Gemma 4 E4B (Unsloth 4-bit base plus `lora_ayu_intake_v3`) with the same `ayu_engine.py` / `ayu_infer.py` code as notebook 3.
 3. **Python scripts** for setting up the pod, running a full scripted intake against it, recording a fallback demo and reporting latency.
 
-Every one of the **96 Ayu complaints** works: live, in demo mode and in the scripts. A visit can cover several complaints, chosen at the start or added when the patient mentions them. Intakes run in **English, Hindi, Marathi or Spanish**. The Spanish question text is a machine translation added by this project (`ayu_protocol_es.json`). It hasn't been reviewed yet: see `training/README.md` for what that means, and for training a Spanish-aware adapter (v3).
+Every one of the **96 Ayu complaints** works: live, in demo mode and in the scripts. A visit can cover several complaints, chosen at the start or added when the patient mentions them. Intakes run in **English, Hindi, Marathi or Spanish**. The Spanish question text is a machine translation added by this project (`ayu_protocol_es.json`). It hasn't been reviewed yet: see `training/README.md` for what that means. The v3 adapter was trained on all four languages; its results are in `evaluation/README.md`.
 
 Do the sections in order. Sections 1 and 2 cost nothing and need no GPU, so you can finish the app before renting anything.
 
@@ -59,7 +59,7 @@ The script prints a QR code. Point the iPhone camera at it, tap the **Ayu Intake
 
 ### 3a. Get the adapter from Google Drive
 
-In Google Drive, open `My Drive/ayu_gemma4/`, right-click the `lora_ayu_intake_v2` folder and choose **Download**. Drive gives you a zip such as `lora_ayu_intake_v2-20261202T....zip`. Keep it as a zip.
+In Google Drive, open `My Drive/ayu_gemma4/`, right-click the `lora_ayu_intake_v3` folder and choose **Download**. Drive gives you a zip such as `lora_ayu_intake_v3-20261207T....zip`. Keep it as a zip. (The older `lora_ayu_intake_v2` works the same way, but v3 is more accurate and was trained on Spanish.)
 
 (If you pushed the adapter to a private Hugging Face repo instead, skip the zip and see the note in 3d.)
 
@@ -91,7 +91,7 @@ cd /workspace && unzip -o -q ayu-demo.zip && bash ayu-demo/runpod/setup_pod.sh
 
 It installs ffmpeg, a Python environment with the same Unsloth / transformers pins as the notebooks, the Ayu protocols at the pinned commit (8172eab), unpacks the adapter, and creates `/workspace/ayu-data/env.sh` with a random API key. Expect 10 to 15 minutes. It prints the API key at the end.
 
-Adapter on Hugging Face instead of a zip: run `export HF_ADAPTER_REPO=yourname/lora_ayu_intake_v2 HF_TOKEN=hf_...` in the terminal first, then the setup command. The token is only used for that download and is not saved in any file.
+Adapter on Hugging Face instead of a zip: run `export HF_ADAPTER_REPO=yourname/lora_ayu_intake_v3 HF_TOKEN=hf_...` in the terminal first, then the setup command. The token is only used for that download and is not saved in any file.
 
 ### 3e. Start the server
 
@@ -103,7 +103,7 @@ The first start downloads the base model (5 to 10 minutes). When the model is lo
 
 ### 3f. Connect the phone
 
-Point the iPhone camera at the QR code in the JupyterLab terminal, tap the banner, and tap **Connect**. (Or copy the `ayuintake://` link on your Mac and use **Paste** in the app's Settings; Universal Clipboard carries it over.) Then in Settings tap **Test connection**: it should say "Connected" and show `lora_ayu_intake_v2 (data ...)` as the model. Turn demo mode off if it is on.
+Point the iPhone camera at the QR code in the JupyterLab terminal, tap the banner, and tap **Connect**. (Or copy the `ayuintake://` link on your Mac and use **Paste** in the app's Settings; Universal Clipboard carries it over.) Then in Settings tap **Test connection**: it should say "Connected" and show `lora_ayu_intake_v3 (data ...)` as the model. Turn demo mode off if it is on.
 
 ### 3g. Smoke test from your Mac
 
@@ -134,7 +134,7 @@ python scripts/run_scripted_intake.py --url ... --key ... --complaint all --lang
 
 That is 384 intakes, roughly 8 to 12 hours with the pod running, so start with `--lang en` (about 2 to 3 hours). It prints accuracy by language, joint and muscle versus all other complaints, and the lowest-scoring complaints. It also writes every question to `results.csv`.
 
-Spanish with the v2 adapter is zero-shot. Run `--lang es` a few times before you demo in Spanish, so you know how it does.
+The v3 adapter was trained on Spanish, but only on synthetic voices. Run `--lang es` a few times before you demo in Spanish, so you know how it does. (With the older v2 adapter, Spanish is zero-shot.)
 
 ### 3h. Stop the pod when you are done
 
@@ -142,15 +142,15 @@ In the RunPod console click **Stop** (not Terminate). A stopped pod only bills f
 
 If RunPod says the GPU is no longer available when you restart, deploy a new pod as in 3b and repeat 3c to 3f (about 20 minutes). The new pod has a new URL, so scan the new QR code.
 
-### 3i. Optional: a model trained on every complaint and on Spanish (v3)
+### 3i. Retraining the adapter (v3 is already trained)
 
-The v2 adapter was trained on 28 of the 96 complaints. It handles the rest through what it learned about the task, but it has never seen their questions.
+`lora_ayu_intake_v3` was trained on 93 of the 96 complaints in all four languages, with Ear pain, Toothache and Red eye held out for testing. The older v2 adapter covered 28 complaints and no Spanish. On 150 synthetic test turns per split, v3 was fully correct on 150/150 new questions and 148/150 held-out-protocol turns, against 139 and 133 for the base model. Details are in `evaluation/README.md`.
 
-The updated notebooks are in `training/`:
-- **Notebook 1** now generates answers for every complaint in all four languages, about 15,700 of them. It includes answers where the patient mentions another complaint, so the model learns to report those.
-- **Notebook 2** then saves `lora_ayu_intake_v3` next to your v2 adapter without touching it. Expect about three times the v2 training time; an L4 runtime helps.
+To retrain, use the notebooks in `training/`:
+- **Notebook 1** generates answers for every complaint in all four languages, about 15,700 of them. It includes answers where the patient mentions another complaint, so the model learns to report those.
+- **Notebook 2** trains and saves `lora_ayu_intake_v3` next to any v2 adapter without touching it (about 1,575 steps; an L4 runtime helps), then scores the base and fine-tuned models on the same turns.
 
-Upload the v3 zip to `/workspace` and run `setup_pod.sh` again, which picks the newest adapter. Then run `start_server.sh`. Test connection shows which adapter is loaded. Details are in `training/README.md`.
+Upload a new adapter zip to `/workspace` and run `setup_pod.sh` again, which picks the newest adapter. Then run `start_server.sh`. Test connection shows which adapter is loaded. Details are in `training/README.md`.
 
 ---
 
